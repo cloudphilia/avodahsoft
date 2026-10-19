@@ -150,7 +150,7 @@ FOOT = f'''</main>
       </div>
       <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/work">All apps</a></div>
       <div><h4>Company</h4><a href="/services">Services</a><a href="/studio">About</a><a href="/contact">Contact</a><a href="/contact?topic=Support">Support</a></div>
-      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a></div>
+      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a></div>
     </div>
     <div class="legal"><span>&copy; <span data-year>{YEAR}</span> Avodahsoft. All rights reserved.</span><span>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation.</span></div>
   </div>
@@ -523,7 +523,7 @@ LECTOR = f'''{app_hero("lector", "The church presenter that listens.",
     mac("/img/lector/bible.png", "Psalm 23 in Lector&rsquo;s Bible tab, with the verses most often read with it underneath"))}
 {trust("Private by design. <em>Nothing leaves the room.</em>",
     check_list(["Speech recognition runs on the Mac. The sermon is never sent anywhere to be understood.", "Four Bibles are on the disk and work with no internet: the King James, the American Standard, the Berean Standard and the World English Bible. Licensed translations arrive a verse at a time.", "The sermon write-up is off until the church turns it on, and the switch says plainly what leaves the computer when it does.", "The phone remote and the stage display run over the church&rsquo;s own Wi-Fi, with a PIN.", "Lector backs itself up every day into Documents, and the work comes back on a new computer from one file.", "No account, no analytics, no tracking. Nothing to sign up for."]),
-    f'{DOWNLOAD}<a class="btn btn-line" href="/contact?topic=Lector">Ask about Lector {ARR}</a>')}
+    f'{DOWNLOAD}<a class="btn btn-line" href="/lector/privacy">Privacy policy</a><a class="btn btn-line" href="/contact?topic=Lector">Ask about Lector {ARR}</a>')}
 <section class="section">
   <div class="wrap">
     {section_head("Specifications", "What you <em>need to know.</em>")}
@@ -811,7 +811,7 @@ def with_contents(body_html):
     return body_html, "".join(toc)
 
 
-def legal_page(path, app, kind, intro, body_html, image):
+def legal_page(path, app, kind, intro, body_html, image, terms=True):
     title = f"{app} {'privacy policy' if kind == 'privacy' else 'terms of use'}"
     other = ("terms", "Terms of use") if kind == "privacy" else ("privacy", "Privacy policy")
     body_html, toc = with_contents(body_html)
@@ -821,7 +821,7 @@ def legal_page(path, app, kind, intro, body_html, image):
     <p class="kicker reveal">{app} · Legal</p>
     <h1 class="words">{'Privacy policy' if kind == 'privacy' else 'Terms of use'}</h1>
     <p class="lead reveal" style="--i:2">{intro}</p>
-    <div class="doc-links reveal" style="--i:3"><a class="btn btn-line" href="/{app.lower()}/{other[0]}">{other[1]} {ARR}</a><a class="btn btn-line" href="/{app.lower()}">About {app}</a></div>
+    <div class="doc-links reveal" style="--i:3">{f'<a class="btn btn-line" href="/{app.lower()}/{other[0]}">{other[1]} {ARR}</a>' if terms else ''}<a class="btn btn-line" href="/{app.lower()}">About {app}</a></div>
   </div>
 </section>
 <section class="section flush-top">
@@ -1062,6 +1062,44 @@ KP_PRIVACY = f'''
 <p><b>Contact:</b> <a href="mailto:{MAIL}">{MAIL}</a></p>
 '''
 legal_page("/papersuite/privacy", "PaperSuite", "privacy", "PaperSuite holds your notes, documents and habits, so this page says plainly what stays on your iPhone, what leaves it when you choose, and how to delete it.", KP_PRIVACY, "/img/photos/night.jpg")
+
+LECTOR_UPDATED = "20 October 2026"
+LECTOR_PRIVACY = f"""
+<p class="meta">Last updated {LECTOR_UPDATED} &middot; Lector for Mac and Windows &middot; Made by Avodahsoft, Australia</p>
+<div class="callout"><b>In one paragraph.</b> Lector runs on your computer. The sermon is recognised there and never leaves it; your church&rsquo;s songs, slides, media and orders of service live in Lector&rsquo;s folder and in the backups it makes. There is no account, no advertising and no tracking. A few things do go out, each only for something you use: an online Bible, the optional sermon write-up, updates and the speech model. This page says exactly what, and why.</div>
+
+<h2>What stays on your computer</h2>
+<ul>
+  <li><b>What the microphone hears.</b> Speech is recognised on your computer. The sound never leaves it, and the words heard are kept only in memory for the current service.</li>
+  <li><b>Your church&rsquo;s work:</b> songs, slides, media, themes, orders of service, settings and sermon notes. They live in Lector&rsquo;s folder on your computer, and in the backups Lector makes into Documents &rsaquo; Lector Backups or a folder you choose. Something you delete waits in Recently deleted for 30 days, on your computer, in case you want it back.</li>
+  <li><b>A small log of problems</b> (something that would not save, a backup that failed), kept in Lector&rsquo;s folder so a problem can be found later. It never holds a key or anything said.</li>
+  <li>There is <b>no account and no sign-in</b>, no advertising, and no tracking or analytics.</li>
+</ul>
+
+<h2>What leaves your computer, and only for what you use</h2>
+<ul>
+  <li><b>Online Bibles (NIV, ESV and others).</b> When you show a translation Lector does not hold, it asks for that passage through Lector&rsquo;s online service, which passes the request to YouVersion or to the ESV API. Each request carries the reference, a random install number Lector made up when it was first opened, and Lector&rsquo;s version. The service counts requests per install and per network address each day, to keep within the providers&rsquo; limits; the address is scrambled with the day, so it cannot be read back, and each day&rsquo;s counts are deleted after a few days. No scripture text and nothing about you is kept.</li>
+  <li><b>API.Bible, with your church&rsquo;s own key.</b> If you add an API.Bible key, Lector asks API.Bible directly. As API.Bible requires, each passage shown is reported to its usage system with a random device number and a session number. Nothing else is sent.</li>
+  <li><b>The sermon write-up, only if you turn on &ldquo;Online summaries&rdquo;</b> (off unless you turn it on). The day&rsquo;s sermon transcript is then sent through Lector&rsquo;s online service to Google&rsquo;s Gemini (or Anthropic&rsquo;s Claude) to write the summary. Google&rsquo;s free tier may use what it receives to improve its products; the switch says so. Leave it off and nothing said leaves the computer.</li>
+  <li><b>Updates, the speech model and the service&rsquo;s status.</b> Lector checks for updates, downloads its speech model the first time it runs from Avodahsoft&rsquo;s download server, and asks Lector&rsquo;s online service about once an hour whether the online Bibles are available. These requests carry no information about you or your church.</li>
+  <li><b>Phones, iPads and streaming apps on your network.</b> If you turn on the web link, Lector serves its screens, stage display and remote to devices on your own network. Nothing goes to the internet; the remote needs a PIN.</li>
+  <li><b>Sharing.</b> Lector shares something only when you press Share or Export, and only to where you choose.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Lector is a tool for churches and their media teams. It is not directed at children and collects no personal information about anyone.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>Leave online Bibles unused and Lector works offline with the King James Version, the American Standard Version, the Berean Standard Bible and the World English Bible.</li>
+  <li>Leave &ldquo;Online summaries&rdquo; off.</li>
+  <li>Delete Lector&rsquo;s folder, and its backups, to remove everything it kept.</li>
+</ul>
+
+<h2>Changes and contact</h2>
+<p>If this page changes, the date at the top changes with it. Questions go to <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+"""
+legal_page("/lector/privacy", "Lector", "privacy", "Lector runs on your computer and keeps the sermon there. This page says what stays on the computer, what leaves it only for what you use, and how to remove everything it kept.", LECTOR_PRIVACY, "/img/photos/night.jpg", terms=False)
 
 KP_TERMS = f'''
 <p class="meta">Last updated {PAPERSUITE_UPDATED} &middot; PaperSuite for iPhone &middot; Operated by Avodahsoft, Australia</p>
