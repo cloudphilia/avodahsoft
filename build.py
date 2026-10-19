@@ -12,9 +12,9 @@ UPDATED = "2 October 2026"
 YEAR = "2026"
 ASSET_VERSION = "20261014n"
 # Lector ships from the download bucket, not the App Store; the page states the build it links to.
-LECTOR_VERSION = "0.3.0"
-LECTOR_SIZE = "252 MB"
-LECTOR_DMG = f"https://download.avodahsoft.com/lector/lector-{LECTOR_VERSION}.dmg"
+LECTOR_VERSION = "0.3.1"
+LECTOR_SIZE = "253 MB"
+LECTOR_DMG = f"https://download.avodahsoft.com/lector/Lector-{LECTOR_VERSION}.dmg"
 
 I = {
     "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--green)"><path d="M20 6 9 17l-5-5"/></svg>',

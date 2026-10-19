@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-macuser-Desktop-avodahsoft/74bf43ae-8420-40a0-8fe0-9bf1f28fd856/scratchpad/serve.py", "/Users/macuser/Desktop/avodahsoft/public", "8788"],
+      "port": 8788
+    }
+  ]
+}
