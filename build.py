@@ -6,11 +6,13 @@ ROOT = pathlib.Path(__file__).parent
 PUB = ROOT / "public"
 SITE = "https://avodahsoft.com"
 MAIL = "hello@avodahsoft.com"
+# Secret Place's own pages give the support address, as the app does.
+SUPPORT = "support@avodahsoft.com"
 APPSTORE = "https://apps.apple.com/app/id6809133057"
 KILOJO_STORE = "https://apps.apple.com/app/id6808453483"
 UPDATED = "2 October 2026"
 YEAR = "2026"
-ASSET_VERSION = "20261014n"
+ASSET_VERSION = "20261023a"
 # Lector ships from the download bucket, not the App Store; the page states the build it links to.
 LECTOR_VERSION = "0.3.1"
 LECTOR_SIZE = "253 MB"
@@ -48,6 +50,14 @@ I = {
     "learn": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
     "tag": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg>',
     "play": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>',
+    "book": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg>',
+    "heart": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>',
+    "sunrise": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8M4.9 10.9l1.4 1.4M2 18h2M20 18h2M19.1 10.9l-1.4 1.4M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>',
+    "headphones": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+    "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>',
+    "timer": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>',
+    "voice": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+    "podcast": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="1"/><path d="M11 17a1 1 0 0 1 2 0c0 .5-.34 3-.5 4.5a.5.5 0 0 1-1 0c-.16-1.5-.5-4-.5-4.5Z"/><path d="M8 14a5 5 0 1 1 8 0"/><path d="M17 18.5a9 9 0 1 0-10 0"/></svg>',
 }
 # Icons take the colour of the text around them and are hidden from screen readers.
 I = {k: re.sub(r' style="[^"]*"', "", v).replace("<svg ", '<svg aria-hidden="true" ', 1) for k, v in I.items()}
@@ -86,6 +96,10 @@ APPS = {
                    "tagline": "Every document, in one place.", "shot": ("/img/papersuite/03-notes.png", "PaperSuite notes: due today, pinned and today&rsquo;s reminders")},
     "lector": {"name": "Lector", "href": "/lector", "icon": "/img/lector/icon.png", "live": True, "where": "download", "dark": True,
                "tagline": "The church presenter that listens.", "screen": ("/img/lector/projector.png", "Romans 8:28 on the projector in Lector&rsquo;s Gold Leaf theme")},
+    # No screens yet: until there are, the app is shown by the verse it is named for.
+    "secretplace": {"name": "Secret Place", "href": "/secretplace", "icon": "/img/secretplace/icon.png", "live": False, "dark": True,
+                    "tagline": "A quiet place to read, pray and listen.",
+                    "verse": ("He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.", "Psalm 91:1, King James Version")},
 }
 
 
@@ -148,11 +162,11 @@ FOOT = f'''</main>
         <p>Avodahsoft designs and builds software for iPhone, iPad, Mac, Windows and the web, for clients and under its own name.</p>
         <a class="mail" href="mailto:{MAIL}">{MAIL}</a>
       </div>
-      <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/work">All apps</a></div>
+      <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/secretplace">Secret Place</a><a href="/work">All apps</a></div>
       <div><h4>Company</h4><a href="/services">Services</a><a href="/studio">About</a><a href="/contact">Contact</a><a href="/contact?topic=Support">Support</a></div>
-      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a></div>
+      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a><a href="/secretplace/privacy">Secret Place privacy</a></div>
     </div>
-    <div class="legal"><span>&copy; <span data-year>{YEAR}</span> Avodahsoft. All rights reserved.</span><span>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation.</span></div>
+    <div class="legal"><span>&copy; <span data-year>{YEAR}</span> Avodahsoft. All rights reserved.</span><span>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Android and Google Play are trademarks of Google LLC.</span></div>
   </div>
 </footer>
 <script src="/assets/site.js?v={ASSET_VERSION}" defer></script>
@@ -227,10 +241,18 @@ def stage(media, app=None, theme=""):
     return f'<div class="stage reveal{" " + theme if theme else ""}">{bar}{media}</div>'
 
 
-def tile(key, desc):
+def verse(text, ref, cls):
+    return f'<figure class="{cls}"><blockquote><p>{text}</p></blockquote><figcaption>{ref}</figcaption></figure>'
+
+
+def tile(key, desc, wide=False):
+    """An app's tile; `wide` spans the row, for an app that ends a row on its own."""
     a = APPS[key]
-    media = mac(*a["screen"]) if "screen" in a else phone(*a["shot"])
-    return f'''<a class="tile t-{key}{" dark" if a["dark"] else ""} reveal" href="{a["href"]}">
+    if "verse" in a:
+        media = verse(*a["verse"], "tile-verse")
+    else:
+        media = mac(*a["screen"]) if "screen" in a else phone(*a["shot"])
+    return f'''<a class="tile t-{key}{" dark" if a["dark"] else ""}{" wide" if wide else ""} reveal" href="{a["href"]}">
         <div class="tile-top"><img src="{a["icon"]}" alt="" width="48" height="48" loading="lazy">{chip(a["live"], a.get("where", "store"))}</div>
         <h3>{a["name"]}</h3>
         <p class="tagline">{a["tagline"]}</p>
@@ -321,7 +343,7 @@ def offers(cls=""):
     """What Avodahsoft does: client work, its own products and acquisitions first, then training."""
     return f'''<div class="offers{" " + cls if cls else ""}" data-stagger>
       <a class="offer reveal" href="/services#build"><span class="n">01</span><div><h3>Custom software development</h3><p>We design and engineer apps for iPhone, iPad, Mac, Windows and the web: product strategy, interface design, engineering, backend services and App Store release. Every engagement has a written scope, a fixed price and a working build every week.</p>{more("Start a project")}</div></a>
-      <a class="offer reveal" href="/work"><span class="n">02</span><div><h3>Our products</h3><p>We publish our own apps on the App Store. GigPal, Kilojo and Lector are available now, and PaperSuite is on the way. Each is designed, built and supported in-house, to the same standard as our client work.</p>{more("View our apps")}</div></a>
+      <a class="offer reveal" href="/work"><span class="n">02</span><div><h3>Our products</h3><p>We publish our own apps on the App Store. GigPal, Kilojo and Lector are available now, and PaperSuite and Secret Place are on the way. Each is designed, built and supported in-house, to the same standard as our client work.</p>{more("View our apps")}</div></a>
       <a class="offer reveal" href="/services#acquire"><span class="n">03</span><div><h3>App acquisitions</h3><p>Our apps are available to acquire, in whole or in part. Each sale includes the codebase, documentation, store listings and revenue history where it exists, with a managed transition for existing users.</p>{more("Enquire about acquisitions")}</div></a>
     </div>
     <a class="learn reveal" href="/services#training"><span class="n">04</span><div><h3>Training</h3><p>Practical training in app development for individuals and teams, taught from production apps: design, engineering and App Store release.</p></div>{more("Ask about training")}</a>'''
@@ -343,7 +365,7 @@ HOME = f'''
 <section>
   <div class="wrap">
     {stage(phones(("/img/gigpal/library.png", "GigPal library screen"), ("/img/gigpal/chords.png", "GigPal chord view following a song"), ("/img/gigpal/mixer.png", "GigPal stem mixer with vocals, piano, bass, drums and other")), app="gigpal", theme="t-gigpal")}
-    {facts(("2", "apps available on the App Store"), ("4", "products designed and built in-house"), ("5", "platforms: iPhone, iPad, Mac, Windows and the web"), ("End to end", "from first design to App Store release"))}
+    {facts(("2", "apps available on the App Store"), ("5", "products designed and built in-house"), ("5", "platforms: iPhone, iPad, Mac, Windows and the web"), ("End to end", "from first design to App Store release"))}
   </div>
 </section>
 
@@ -356,12 +378,13 @@ HOME = f'''
 
 <section class="section flush-top">
   <div class="wrap">
-    {section_head("Products", "Our apps. <em>Designed and built in-house.</em>", "GigPal and Kilojo are on the App Store, Lector is a free download for Mac, and PaperSuite is in App Review.")}
+    {section_head("Products", "Our apps. <em>Designed and built in-house.</em>", "GigPal and Kilojo are on the App Store, Lector is a free download for Mac, PaperSuite is in App Review, and Secret Place is coming to iPhone and Android.")}
     <div class="tiles" data-stagger>
       {tile("gigpal", "Split any song into vocals, piano, bass, drums and more, follow the chords as they play, change key and tempo, and rehearse with a metronome, tuner and recorder.")}
       {tile("kilojo", "Photograph a meal for calories and macros, scan a barcode for the manufacturer&rsquo;s figures, or enter it by hand. Every number stays editable.")}
       {tile("papersuite", "Notes, scanning, PDF filling and signing, conversion and merging, answers drawn from your own notes, and habits, in one app.")}
       {tile("lector", "Church presentation for Mac that hears the scripture being preached and has the verse on the screens in one tap, then runs the lyrics, slides, videos, stage display and stream. Free.")}
+      {tile("secretplace", "A free Christian devotional app for iPhone and Android. Four Bibles that work offline, the original Hebrew and Greek, notes, prayer, fasting and sermons, all kept on your phone.", wide=True)}
     </div>
   </div>
 </section>
@@ -382,7 +405,7 @@ HOME = f'''
 </section>
 {closing("Contact", "Have a project in mind? <em>Let&rsquo;s talk.</em>", "New products, acquisitions, training or support. Every enquiry receives a considered reply, usually within one business day.", f'<a class="btn btn-dark" href="/contact">Get in touch {ARR}</a><a class="btn btn-line" href="mailto:{MAIL}">{MAIL}</a>')}
 '''
-page("/", "Avodahsoft · Software for iPhone, iPad, Mac, Windows and the web", "Avodahsoft is a software company. We design and build apps for clients, publish our own on the App Store (GigPal, Kilojo, PaperSuite and Lector), and offer them for acquisition.", HOME)
+page("/", "Avodahsoft · Software for iPhone, iPad, Mac, Windows and the web", "Avodahsoft is a software company. We design and build apps for clients, publish our own on the App Store (GigPal, Kilojo, PaperSuite, Lector and Secret Place), and offer them for acquisition.", HOME)
 
 # ---------------------------------------------------------------- gigpal
 GIGPAL = f'''{app_hero("gigpal", "Practice like the band is in the room.",
@@ -635,6 +658,85 @@ KILOJO = f'''{app_hero("kilojo", "A food diary that reads your plate.",
 '''
 page("/kilojo", "Kilojo · A food diary that reads your plate", "Kilojo photographs a meal and estimates calories and macros, scans barcodes for the packet's own figures, and keeps every number editable. Available on the App Store for iPhone.", KILOJO, current="/work", image="/img/kilojo/icon.png", theme="t-kilojo")
 
+# ---------------------------------------------------------------- secret place
+# Not in the stores yet: both stores are named beside each other, marked as coming.
+STORES_SOON = ('<span class="btn btn-line btn-soon" aria-disabled="true">App Store <small>Coming soon</small></span>'
+               '<span class="btn btn-line btn-soon" aria-disabled="true">Google Play <small>Coming soon</small></span>')
+SECRETPLACE = f'''{app_hero("secretplace", "A quiet place to read, pray <em>and listen.</em>",
+    "Secret Place is a free Christian devotional app for iPhone and Android. The Bible and its study work without the internet, what you write stays on your phone, and there are no ads, no account and no subscription.",
+    f'{STORES_SOON}<a class="more" href="#features"><span>What it does</span>{ARR}</a>', ["iPhone", "Android"])}
+
+<section>
+  <div class="wrap">
+    {stage('<div class="emblem"><img src="/img/secretplace/icon.png" alt="" width="512" height="512">' + verse(*APPS["secretplace"]["verse"], "emblem-verse") + '</div>')}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {facts(("4", "Bibles on the phone, read with no internet"), ("114,380", "cross-references between verses"), ("732", "readings in Spurgeon&rsquo;s Morning and Evening"), ("0", "ads, accounts or subscriptions"))}
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    {section_head("Read and study", "The Bible, <em>down to the original words.</em>", "Four Bibles are built in and work anywhere. Beneath the English, the Hebrew and Greek are there for anyone who wants to look closer.")}
+    {features(
+        ("book", "Four Bibles, offline", "The King James Version, the Berean Standard Bible, the World English Bible and the American Standard Version. Search them, highlight, bookmark, and keep a note on any verse."),
+        ("type", "The original words", "Open a verse word by word in Hebrew, Aramaic or Greek, with how each word sounds, what it means and its grammar in plain words. Brown-Driver-Briggs, Strong&rsquo;s and Abbott-Smith are a tap away."),
+        ("link", "Cross-references", "Every verse leads to the passages that speak to it, from OpenBible.info&rsquo;s cross-references, all on the phone."),
+        ("sunrise", "Morning and Evening", "Charles Spurgeon&rsquo;s readings for every morning and evening of the year, and reading plans such as the Bible in a year, or one you make yourself."),
+        ("headphones", "Listen", "Hear the Berean Standard or the King James read by a recorded voice, with each verse lit as it is read, or let the phone read any of the Bibles aloud."),
+        ("globe", "More translations online", "Modern translations from YouVersion, and the New Living Translation from Tyndale, are read live with each publisher&rsquo;s notice and never stored on the phone."))}
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    {section_head("Pray and keep", "Your prayers, <em>and the answers.</em>", "Notes, prayers, declarations and fasts in one place, kept on your phone and backed up with it.")}
+    {features(
+        ("lyrics", "Notes and journal", "Study notes, sermon notes and a journal, linked to the verses they mention. Record a voice note straight into a note or a prayer."),
+        ("heart", "Prayer", "Prayer lists for yourself, your family, work, church and nation. Mark a prayer answered with what happened, and look back on every answer together."),
+        ("voice", "Declarations", "Your own declarations with the Scriptures behind them, one at a time in large type, or read aloud by the phone."),
+        ("timer", "Fasting", "Choose the kind of fast, its length, purpose and prayer points, or start from the Daniel or Esther fast. A short health note comes first."),
+        ("leaf", "Meditation", "One verse on the screen, read slowly with a different word stressed each time, a quiet timer, and a place to write what you notice."),
+        ("calendar", "Memorising", "Learn verses by heart from their first letters or with gaps to fill, each one coming back for review as you learn it."))}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {section_head("Sermons and reminders", "Every sermon, <em>with your notes in it.</em>")}
+    {features(
+        ("play", "Sermons from YouTube", "Search YouTube or paste a link. The message plays in the app, picks up where you stopped, and each note keeps the moment it was written, a tap from hearing it again."),
+        ("podcast", "Podcasts and audio", "Find a preacher&rsquo;s podcast or add a church&rsquo;s audio link. They keep playing with the screen locked, and a folder plays through in order."),
+        ("bell", "Reminders and a prayer alarm", "Reminders for a quiet time, a prayer point or the end of a fast. On iPhone with iOS 26 or later, a prayer alarm rings like the Clock app, even on Silent."))}
+  </div>
+</section>
+{trust("Private by design. <em>Yours, on your phone.</em>",
+    check_list(["Free, with no ads, no account, no subscription and nothing to buy.", "What you write stays on your phone. Avodahsoft never receives it.", "No analytics, no crash reporting and no tracking of any kind.", "Backed up with your phone to your own iCloud or Google account, and exported to one file whenever you want.", "A Face ID, Touch ID or fingerprint lock, if you want one.", "Online Bibles, sermons and searches send only what each one needs, and the privacy policy says exactly what."]),
+    '<a class="btn btn-line" href="/secretplace/privacy">Privacy policy</a><a class="btn btn-line" href="/secretplace/credits">Credits and licences</a>')}
+<section class="section">
+  <div class="wrap">
+    {section_head("Specifications", "What you <em>need to know.</em>")}
+    <dl class="specs reveal">
+      <div><dt>Price</dt><dd>Free. No ads, no account, no subscription and no in-app purchases.</dd></div>
+      <div><dt>Devices</dt><dd>iPhone and Android phones.</dd></div>
+      <div><dt>Bibles included</dt><dd>King James, Berean Standard, World English and American Standard, all offline. More translations online from YouVersion and Tyndale.</dd></div>
+      <div><dt>Study</dt><dd>Hebrew, Aramaic and Greek word by word, with Brown-Driver-Briggs, Strong&rsquo;s, Abbott-Smith and OpenBible.info&rsquo;s cross-references.</dd></div>
+      <div><dt>Daily reading</dt><dd>Spurgeon&rsquo;s Morning and Evening, reading plans, and your own plans.</dd></div>
+      <div><dt>Backups</dt><dd>Daily, with the phone&rsquo;s own iCloud or Google backup, and an export to one file at any time.</dd></div>
+      <div><dt>Language</dt><dd>English.</dd></div>
+      <div><dt>Support</dt><dd><a href="mailto:{SUPPORT}">{SUPPORT}</a></dd></div>
+    </dl>
+  </div>
+</section>
+{closing("Availability", "Free on iPhone and Android. <em>Coming soon.</em>",
+    f"Secret Place will be free on the App Store and Google Play. Questions are welcome at {SUPPORT}.",
+    f'<a class="btn btn-dark" href="mailto:{SUPPORT}">Write to us {ARR}</a><a class="btn btn-line" href="/secretplace/privacy">Privacy policy</a><a class="btn btn-line" href="/secretplace/credits">Credits and licences</a>')}
+'''
+page("/secretplace", "Secret Place · A quiet place to read, pray and listen", "Secret Place is a free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes, prayer, declarations, fasting, sermons and a prayer alarm, with no ads and no account. Coming soon.", SECRETPLACE, current="/work", image="/img/secretplace/icon.png", theme="t-secretplace")
+
 # ---------------------------------------------------------------- apps (/work)
 WORK = f'''
 <section class="page-head">
@@ -651,12 +753,13 @@ WORK = f'''
       {tile("kilojo", "Photo estimates, barcode scanning, a weekly meal plan, and numbers you can always edit.")}
       {tile("papersuite", "Notes, scans and PDFs in one app: fill in, sign, merge and convert documents, with reminders and habits alongside.")}
       {tile("lector", "Church presentation for Mac that hears the scripture being preached and puts the verse on the screens, with lyrics, slides, video, up to eight screens and a stage display. Free.")}
+      {tile("secretplace", "A free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes and a journal, prayer, declarations, fasting, sermons and a prayer alarm.", wide=True)}
     </div>
   </div>
 </section>
 {closing("Custom development", "Need an app <em>built to this standard?</em>", "The process behind our own products is available for yours. And if one of these apps is the product you need, it may be available to acquire.", f'<a class="btn btn-dark" href="/contact?topic=New%20project">Start a project {ARR}</a><a class="btn btn-line" href="/contact?topic=Acquisition">Enquire about acquisitions</a>')}
 '''
-page("/work", "Apps", "The apps Avodahsoft designs, builds and publishes: GigPal and Kilojo on the App Store, PaperSuite in App Review and Lector in development.", WORK, current="/work")
+page("/work", "Apps", "The apps Avodahsoft designs, builds and publishes: GigPal and Kilojo on the App Store, Lector free for Mac, PaperSuite in App Review, and Secret Place coming to iPhone and Android.", WORK, current="/work")
 
 # ---------------------------------------------------------------- services
 SERVICES = f'''
@@ -772,7 +875,7 @@ CONTACT = f'''
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your name" autocomplete="name" required minlength="2"></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
         </div>
-        <div class="field"><label for="topic">Topic</label><select name="topic" id="topic"><option>New project</option><option>Acquisition enquiry</option><option>Training</option><option>Support · GigPal</option><option>Support · Kilojo</option><option>PaperSuite</option><option>Lector</option><option>Other</option></select></div>
+        <div class="field"><label for="topic">Topic</label><select name="topic" id="topic"><option>New project</option><option>Acquisition enquiry</option><option>Training</option><option>Support · GigPal</option><option>Support · Kilojo</option><option>PaperSuite</option><option>Lector</option><option>Secret Place</option><option>Other</option></select></div>
         <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="For a project: the idea, the audience and the timeline. For support: the app and the device you are using." required minlength="10"></textarea></div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="send"><button class="btn btn-dark" type="submit">Send message {ARR}</button><span class="status" role="status"></span></div>
@@ -783,7 +886,7 @@ CONTACT = f'''
       <div class="reveal"><h3>{I["build"]}Start a project</h3><p>Tell us about the idea, the audience and the timeline. A budget range helps us respond with a realistic proposal, and if we are not the right fit, we will say so.</p></div>
       <div class="reveal"><h3>{I["tag"]}Acquire an app</h3><p>Enquiries about acquiring one of our apps, in whole or in part, are welcome and handled confidentially.</p></div>
       <div class="reveal"><h3>{I["learn"]}Training</h3><p>Tell us your experience and what you want to build, and we will outline how training would work for you.</p></div>
-      <div class="reveal"><h3>{I["mail"]}Product support</h3><p>Questions about GigPal, Kilojo, Lector or your account. Include the app and your device, and we will help you resolve it.</p></div>
+      <div class="reveal"><h3>{I["mail"]}Product support</h3><p>Questions about GigPal, Kilojo, Lector, Secret Place or your account. Include the app and your device, and we will help you resolve it.</p></div>
     </div>
   </div>
 </section>
@@ -811,17 +914,26 @@ def with_contents(body_html):
     return body_html, "".join(toc)
 
 
-def legal_page(path, app, kind, intro, body_html, image, terms=True):
-    title = f"{app} {'privacy policy' if kind == 'privacy' else 'terms of use'}"
-    other = ("terms", "Terms of use") if kind == "privacy" else ("privacy", "Privacy policy")
+DOCS = {"privacy": "Privacy policy", "terms": "Terms of use", "credits": "Credits and licences"}
+
+
+def legal_page(path, app, kind, intro, body_html, image, terms=True, key=None, see=None):
+    """`key` is the app's entry in APPS and its folder (the name lowercased unless given); `see` is the
+    app's other documents to link, by default the other of its privacy policy and terms."""
+    key = key or app.lower()
+    heading = DOCS[kind]
+    title = f"{app} {heading[0].lower()}{heading[1:]}"
+    if see is None:
+        see = [("terms" if kind == "privacy" else "privacy")] if terms else []
+    links = "".join(f'<a class="btn btn-line" href="/{key}/{s}">{DOCS[s]} {ARR}</a>' for s in see)
     body_html, toc = with_contents(body_html)
     body = f'''
 <section class="page-head">
   <div class="wrap">
     <p class="kicker reveal">{app} · Legal</p>
-    <h1 class="words">{'Privacy policy' if kind == 'privacy' else 'Terms of use'}</h1>
+    <h1 class="words">{heading}</h1>
     <p class="lead reveal" style="--i:2">{intro}</p>
-    <div class="doc-links reveal" style="--i:3">{f'<a class="btn btn-line" href="/{app.lower()}/{other[0]}">{other[1]} {ARR}</a>' if terms else ''}<a class="btn btn-line" href="/{app.lower()}">About {app}</a></div>
+    <div class="doc-links reveal" style="--i:3">{links}<a class="btn btn-line" href="/{key}">About {app}</a></div>
   </div>
 </section>
 <section class="section flush-top">
@@ -830,7 +942,7 @@ def legal_page(path, app, kind, intro, body_html, image, terms=True):
     <div class="prose">{body_html}</div>
   </div>
 </section>'''
-    page(path, title, intro, body, image=APPS[app.lower()]["icon"], theme=f"t-{app.lower()}")
+    page(path, title, intro, body, image=APPS[key]["icon"], theme=f"t-{key}")
 
 
 def kilojo_legal():
@@ -1101,6 +1213,142 @@ LECTOR_PRIVACY = f"""
 """
 legal_page("/lector/privacy", "Lector", "privacy", "Lector runs on your computer and keeps the sermon there. This page says what stays on the computer, what leaves it only for what you use, and how to remove everything it kept.", LECTOR_PRIVACY, "/img/photos/night.jpg", terms=False)
 
+# ---------------------------------------------------------------- secret place legal
+# Every statement below is read from the app (~/Desktop/SecretPlace) and its search Worker
+# (server/secretplace-api): change this page when either changes what it sends or keeps.
+SECRETPLACE_UPDATED = "23 October 2026"
+SP_PRIVACY = f"""
+<p class="meta">Last updated {SECRETPLACE_UPDATED} &middot; Secret Place for iPhone and Android &middot; Made by Avodahsoft, Australia</p>
+<div class="callout"><b>In one paragraph.</b> Secret Place keeps what you write on your phone. There is no account, no advertising, no analytics and no tracking, and Avodahsoft never receives your notes, prayers or anything else you keep in the app. A few things reach the internet, each only when you use it: an online Bible, a recorded reading, a sermon or podcast, and a YouTube search. This page says exactly what each one sends, and to whom.</div>
+
+<h2>Who we are</h2>
+<p>Secret Place is made by Avodahsoft, a software company based in Australia. Questions about this policy, or about your privacy in the app, go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
+
+<h2>What stays on your phone</h2>
+<ul>
+  <li><b>Everything you write and keep.</b> Notes and journal entries, prayers and answered prayers, declarations, fasts, highlights, bookmarks, reading plans, the verses you are memorising, saved sermons and podcasts with your notes and where you stopped, reminders, alarms and settings. They are kept in the app&rsquo;s own storage on your phone.</li>
+  <li><b>Your first name,</b> if you give it, for the greeting each day.</li>
+  <li><b>Voice notes.</b> The microphone is used only while you record a voice note, after you press record. The recording is saved as a file on your phone and is never uploaded.</li>
+  <li><b>The Bibles and the study.</b> The four built-in Bibles, the Hebrew, Aramaic and Greek words, the cross-references and Spurgeon&rsquo;s Morning and Evening are part of the app and work without the internet. When the phone reads a passage aloud, it uses the phone&rsquo;s own voices.</li>
+  <li><b>Recently deleted.</b> Something you delete waits in Recently deleted for 30 days, on your phone, in case you want it back, and is then removed.</li>
+</ul>
+<p>There is no account and no sign-in, so there is nothing about you on our servers to look up, sell or lose.</p>
+
+<h2>What leaves your phone, and only when you use it</h2>
+<ul>
+  <li><b>Online Bibles.</b> When you read a translation that is not built in, Secret Place asks YouVersion for the chapter, or Tyndale House Publishers for the New Living Translation, along with the chapters either side so the page turns at once. It also asks YouVersion which translations it may show. These requests carry the translation and the chapter, and nothing about you. The text is held in memory while the app is open and is never saved on the phone.</li>
+  <li><b>Recorded Bible readings.</b> When you listen to a recorded reading, the chapter&rsquo;s audio and the times each verse begins stream from Bible Hub (openbible.com and biblehub.com). Nothing is saved on the phone.</li>
+  <li><b>YouTube search.</b> When you search YouTube in Media, the words you type go to Secret Place&rsquo;s own search service, which Avodahsoft runs on Cloudflare. It asks YouTube and sends the results back. With the words goes a random install number that the app made up on your phone. It is not linked to you or to anything else, and is used only to give each phone a fair share of the day&rsquo;s searches. The service keeps that number beside the day&rsquo;s count of searches for a week. It keeps each search and its results for six hours, without the install number, so the same search can be answered again without asking YouTube. Like any web service, it sees the network address a request comes from, and Cloudflare keeps a record of each request, including the search, for up to seven days.</li>
+  <li><b>YouTube links and videos.</b> When you paste a YouTube link, the app asks YouTube for the video&rsquo;s title and channel, and shows its picture from YouTube&rsquo;s image server. Videos play in YouTube&rsquo;s own embedded player, in its privacy-enhanced mode (youtube-nocookie.com), and only while the app is on screen. While a video is open, YouTube receives what any embedded player sends it, such as your network address, under Google&rsquo;s privacy policy.</li>
+  <li><b>Podcasts and audio links.</b> A podcast search sends only the words you type to Apple&rsquo;s podcast directory. A show&rsquo;s feed, artwork and episodes load straight from where the podcast is published, as in any podcast app, and an audio link you add plays from where it is published.</li>
+  <li><b>Sharing and exporting.</b> A verse card, a prayer card, a voice note or a backup file leaves the phone only when you share or export it, and only to where you choose.</li>
+</ul>
+
+<h2>Backups</h2>
+<ul>
+  <li><b>Every day.</b> The app writes a copy of what you made into its own folder on the phone, keeping the three most recent. That folder goes with your phone&rsquo;s own backup, to iCloud on iPhone or to Google on Android, under your account and its protection. Avodahsoft never sees it. You can turn the daily copy off in the app.</li>
+  <li><b>On Android,</b> voice notes are left out of the Google backup, which has a size limit. They move with the export below, and when you transfer straight to a new phone.</li>
+  <li><b>Export.</b> You can export everything, voice notes included, to one file and keep it wherever you choose. The file is not encrypted, so keep it somewhere private.</li>
+</ul>
+
+<h2>Permissions</h2>
+<ul>
+  <li><b>Microphone.</b> Only to record a voice note, while you record it.</li>
+  <li><b>Notifications.</b> For the reminders you set. They are scheduled on your phone, and nothing is sent to them from a server.</li>
+  <li><b>Alarms.</b> On iPhone with iOS 26 or later, the prayer alarms you set ring through the phone&rsquo;s own alarm system.</li>
+  <li><b>Face ID, Touch ID or fingerprint.</b> To open the app when you turn on the lock. Your phone does the check, and Secret Place never receives biometric data. The lock keeps the app closed to others; it does not encrypt what is stored.</li>
+</ul>
+<p>Secret Place does not use your location, contacts, camera or photo library.</p>
+
+<h2>What we do not do</h2>
+<ul>
+  <li>No advertising and no advertising identifiers.</li>
+  <li>No analytics, crash reporting or tracking of any kind, in the app or across other apps and websites.</li>
+  <li>No account, and no profile of you.</li>
+  <li>No selling, renting or sharing of personal information.</li>
+</ul>
+
+<h2>Service providers</h2>
+<table><tr><th>Provider</th><th>Used for</th><th>What it receives</th></tr>
+<tr><td>Cloudflare</td><td>Running Secret Place&rsquo;s search service</td><td>The words searched, the random install number and the network address</td></tr>
+<tr><td>Google (YouTube)</td><td>Search results, video details, pictures and the player</td><td>The search words from our service, never from your phone; the video&rsquo;s link and your network address when you add or watch a video</td></tr>
+<tr><td>YouVersion</td><td>Online Bibles</td><td>The translation and chapter, and the network address</td></tr>
+<tr><td>Tyndale House Publishers</td><td>The New Living Translation</td><td>The chapter, and the network address</td></tr>
+<tr><td>Bible Hub</td><td>Recorded Bible readings</td><td>The chapter, and the network address</td></tr>
+<tr><td>Apple</td><td>Podcast search and the App Store</td><td>The words typed in a podcast search; App Store distribution under Apple&rsquo;s privacy policy</td></tr>
+<tr><td>Google Play</td><td>Distribution on Android</td><td>Under Google&rsquo;s privacy policy</td></tr>
+<tr><td>Podcast publishers</td><td>Feeds, artwork and episodes you open</td><td>The network address, as with any podcast app</td></tr></table>
+<p>These providers may handle requests in the United States and other countries.</p>
+
+<h2>Children</h2>
+<p>Secret Place is for people of every age. It collects no personal information from anyone, children included.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>Leave the online Bibles, recordings, sermons and searches unused, and Secret Place works entirely offline. Nothing leaves the phone except in its own backup.</li>
+  <li>Delete anything in the app, empty Recently deleted, or delete the app to remove everything it kept on the phone. Copies in your iCloud or Google backup are managed in your phone&rsquo;s settings.</li>
+  <li>There is no account to delete, because we hold nothing that identifies you. The search service&rsquo;s records expire on their own, as described above.</li>
+</ul>
+
+<h2>Your rights</h2>
+<p>Depending on where you live, you may have the right to ask what personal information we hold about you, and to have it corrected or deleted. For Secret Place we hold none that identifies you. Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a> with any request and we will answer within 30 days.</p>
+
+<h2>Changes and contact</h2>
+<p>If this page changes, the date at the top changes with it. Questions go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
+"""
+legal_page("/secretplace/privacy", "Secret Place", "privacy", "Secret Place keeps what you write on your phone. This page says what stays there, what leaves it only when you use an online feature, and how to remove everything it kept.", SP_PRIVACY, "/img/secretplace/icon.png", key="secretplace", see=["credits"])
+
+# The credits the app's About screen used to carry: each licence's attribution word for word
+# (assets/packs/manifest.json), the Unsplash photographers (src/content/scenes.ts) and MADE_WITH
+# (src/app/credits.tsx).
+CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>'
+CC_BY_4 = '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
+SP_PHOTOS = [("Casey Horner", "mPnxwQBtUZE"), ("Jonathan Bean", "ywnnwzcdR5o"), ("Jan Vale&ccaron;ka", "SRJkK4rtZvs"), ("J&ouml;rg Angeli", "utgDEz8xgBI"),
+             ("Danial Soheyli", "xRpRSjO5LL4"), ("simon", "twukN12EN7c"), ("Robson Hatsukami Morgan", "vK0Qlt4SvwQ"), ("Santiago Y&aacute;&ntilde;ez", "RsUgJDL42J8")]
+
+
+def credit(title, text, source):
+    return f'<h3>{title}</h3>\n<p>{text}</p>\n<p class="small dim">{source}</p>\n'
+
+
+SP_CREDITS = f"""
+<p class="meta">Last updated {SECRETPLACE_UPDATED} &middot; Secret Place for iPhone and Android</p>
+
+<h2>Bibles</h2>
+{credit("King James Version", "King James Version (1769 text). Public domain outside the United Kingdom, where it is under Crown copyright.", 'Public domain &middot; <a href="https://ebible.org/kjv/">eBible.org</a>')}
+{credit("Berean Standard Bible", "Berean Standard Bible. Dedicated to the public domain (CC0) by Bible Hub and the Berean Bible Translation Committee, 2023.", f'{CC0} &middot; <a href="https://bereanbible.com">bereanbible.com</a>')}
+{credit("World English Bible", "World English Bible. Public domain. &ldquo;World English Bible&rdquo; is a trademark of eBible.org.", 'Public domain &middot; <a href="https://ebible.org/engwebp/">eBible.org</a>')}
+{credit("American Standard Version", "American Standard Version (1901). Public domain.", 'Public domain &middot; <a href="https://ebible.org/asv/">eBible.org</a>')}
+{credit("Translations read online", "Modern translations are read live from YouVersion, and the New Living Translation from Tyndale House Publishers. None is stored on the phone, and every chapter is shown with its publisher&rsquo;s copyright notice.", "Holy Bible, New Living Translation, copyright &copy; 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers. All rights reserved.")}
+<h2>Study</h2>
+<p>The original-words study carries this credit, as the licences of its sources ask.</p>
+<div class="callout"><p>Hebrew, Aramaic and Greek words from the Berean Standard Bible translation tables (public domain). Hebrew lexicon: Strong&rsquo;s Hebrew Dictionary and Brown-Driver-Briggs, from the Open Scriptures Hebrew Lexicon (CC BY 4.0). Hebrew glosses and transliterations, and the Greek lexicon from Abbott-Smith: STEPBible.org, Tyndale House Cambridge (CC BY 4.0).</p></div>
+{credit("Hebrew, Aramaic and Greek words", "From the Berean Standard Bible translation tables.", 'Public domain &middot; <a href="https://berean.bible/downloads.htm">berean.bible</a>')}
+{credit("Brown-Driver-Briggs and Strong&rsquo;s Hebrew", "From the Open Scriptures Hebrew Lexicon.", f'{CC_BY_4} &middot; <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures</a>')}
+{credit("Word meanings and sounds, and the Greek lexicon (Abbott-Smith)", "STEPBible.org, Tyndale House Cambridge.", f'{CC_BY_4} &middot; <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible</a>')}
+{credit("Cross-references", "Cross-references from OpenBible.info, licensed under a Creative Commons Attribution licence.", 'CC BY &middot; <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a>')}
+<h2>Books</h2>
+{credit("Morning and Evening", "Morning and Evening by C. H. Spurgeon (1865). Public domain. Text scanned from the Hendrickson edition and prepared by Ernie Stefanik, from the Christian Classics Ethereal Library.", 'Public domain &middot; <a href="https://www.ccel.org/ccel/spurgeon/morneve">ccel.org</a>')}
+<h2>Recorded readings</h2>
+<p>Recorded readings stream from Bible Hub&rsquo;s openbible.com and are never stored on the phone.</p>
+{credit("Berean Standard Bible, read by Bob Souer, Barry Hays and Jordan Scott Gilbert", "Dedicated to the public domain.", f'{CC0} &middot; <a href="https://bereanbible.com/audio">bereanbible.com</a>')}
+{credit("Other recordings", "The other readings of the Berean Standard Bible and the King James Version, including the readings with music, are provided by Bible Hub.", '<a href="https://openbible.com">openbible.com</a>')}
+<h2>Photographs</h2>
+<p>The photographs behind the verse for today are from Unsplash, used under the <a href="https://unsplash.com/license">Unsplash License</a>, by these photographers.</p>
+<ul>
+{"".join(f'  <li><a href="https://unsplash.com/photos/{photo}">{name}</a></li>{chr(10)}' for name, photo in SP_PHOTOS)}</ul>
+<h2>Design, type and icons</h2>
+{credit("freud UI Kit", "By strangehelix.bio.", f'{CC_BY_4} &middot; <a href="https://strangehelix.bio">strangehelix.bio</a>')}
+{credit("Urbanist, Literata and Frank Ruhl Libre", "The typefaces of the app.", '<a href="https://openfontlicense.org">SIL Open Font License</a>')}
+{credit("Lucide", "The icons.", 'ISC licence &middot; <a href="https://lucide.dev">lucide.dev</a>')}
+<h2>Software</h2>
+<p>Secret Place is built with open-source software, among it React Native and React, Expo, TipTap and the 10tap editor, Reanimated, react-native-svg, react-native-webview, fflate and SQLite. Each is used under its own licence, most under the MIT licence, and SQLite is in the public domain.</p>
+
+<h2>A missing credit</h2>
+<p>If your work is here and its credit is missing or wrong, write to <a href="mailto:{SUPPORT}">{SUPPORT}</a> and we will put it right.</p>
+"""
+legal_page("/secretplace/credits", "Secret Place", "credits", "Secret Place is built on the work of translators, scholars, photographers and programmers who made it free to use. This page names each one, with its licence and the credit it asks for.", SP_CREDITS, "/img/secretplace/icon.png", key="secretplace", see=["privacy"])
+
 KP_TERMS = f'''
 <p class="meta">Last updated {PAPERSUITE_UPDATED} &middot; PaperSuite for iPhone &middot; Operated by Avodahsoft, Australia</p>
 <p>These terms are an agreement between you and Avodahsoft (&ldquo;we&rdquo;, &ldquo;us&rdquo;) covering the PaperSuite app and the services behind it. By using PaperSuite you agree to them. If you do not agree, please do not use the app.</p>
@@ -1167,7 +1415,7 @@ NOTFOUND = f'''
 page("/404", "Page not found", "That page is not here.", NOTFOUND, out="/404.html")
 
 write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-paths = ["/", "/gigpal", "/kilojo", "/papersuite", "/lector", "/work", "/services", "/studio", "/contact", "/gigpal/privacy", "/gigpal/terms", "/kilojo/privacy", "/kilojo/terms", "/papersuite/privacy", "/papersuite/terms"]
+paths = ["/", "/gigpal", "/kilojo", "/papersuite", "/lector", "/work", "/services", "/studio", "/contact", "/gigpal/privacy", "/gigpal/terms", "/kilojo/privacy", "/kilojo/terms", "/papersuite/privacy", "/papersuite/terms", "/secretplace", "/secretplace/privacy", "/secretplace/credits"]
 write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in paths) + "</urlset>\n")
 write("/favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0B6650"/><path d="{MARK_A}" transform="{MARK_AT}" fill="none" stroke="{MINT}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="{MARK_B}" transform="{MARK_AT}" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 print("done")

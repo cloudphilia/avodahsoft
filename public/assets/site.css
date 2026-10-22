@@ -27,6 +27,7 @@
 .t-kilojo{--accent:#F0602F;--accent-ink:#BC4317;--stage:#17110E}
 .t-papersuite{--accent:#F5C324;--accent-ink:#8C6A00;--stage:#141416}
 .t-lector{--accent:#D4AA52;--accent-ink:#8A6A1F;--stage:#0C0B09}
+.t-secretplace{--accent:#D9B36A;--accent-ink:#8A6420;--stage:#0E1730}
 
 /* ------------------------------------------------------------ base */
 *,*::before,*::after{box-sizing:border-box}
@@ -179,6 +180,12 @@ body.menu-open{overflow:hidden}
 .displays .float .monitor{--dw:calc(var(--w) * .46)}
 @media (max-width:640px){.displays{--w:84vw}.displays .float{right:-3vw}}
 .stage:not(:has(.stage-bar)) .phones,.stage:not(:has(.stage-bar)) .displays{padding-top:clamp(52px,7vw,112px)}
+/* Before an app has screens to show: its icon, and the line it is named for. */
+.emblem{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(72px,9vw,136px) var(--gutter) clamp(64px,8vw,120px)}
+.emblem>img{width:clamp(108px,12vw,156px);height:auto;border-radius:22.5%;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 28px 56px -22px rgba(0,0,0,.8)}
+.emblem-verse{margin:clamp(40px,5vw,64px) 0 0;max-width:26ch}
+.emblem-verse blockquote{margin:0;font-size:clamp(24px,3vw,40px);line-height:1.25;font-weight:500;letter-spacing:-.03em;color:#F5F5F7;text-wrap:balance}
+.emblem-verse figcaption{margin-top:20px;font-size:14.5px;color:rgba(255,255,255,.6)}
 
 /* ------------------------------------------------------------ app tiles */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
@@ -198,7 +205,14 @@ body.menu-open{overflow:hidden}
 .tile-media .monitor{--dw:min(112cqw,680px);margin:0 0 -16cqw 6cqw}
 .tile-media>*{transition:transform 1.1s var(--ease)}
 .tile:hover .tile-media>*{transform:translateY(-8px)}
-.t-gigpal.tile{--tile:#0E1230}.t-kilojo.tile{--tile:#EFEAE4}.t-papersuite.tile{--tile:#ECEAE3}.t-lector.tile{--tile:#0C0B09}
+.t-gigpal.tile{--tile:#0E1230}.t-kilojo.tile{--tile:#EFEAE4}.t-papersuite.tile{--tile:#ECEAE3}.t-lector.tile{--tile:#0C0B09}.t-secretplace.tile{--tile:#0E1730}
+/* A tile that ends a row on its own spans it, its words on the left and the app on the right. */
+.tile.wide{grid-column:1/-1;min-height:clamp(440px,36vw,520px)}
+.tile.wide .tile-media{padding-bottom:clamp(36px,4vw,56px)}
+@media (min-width:861px){.tile.wide{padding-right:50%;padding-bottom:clamp(28px,3.4vw,48px)}.tile.wide .tile-media{position:absolute;top:0;right:0;bottom:0;width:50%;padding:clamp(32px,4vw,64px);align-items:center}}
+.tile-verse{margin:0;max-width:24ch;text-align:center}
+.tile-verse blockquote{margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.3;font-weight:500;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.tile-verse figcaption{margin-top:16px;font-size:14px;color:var(--muted)}
 
 /* ------------------------------------------------------------ what we do */
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
