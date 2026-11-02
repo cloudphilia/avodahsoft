@@ -8,6 +8,9 @@ const REDIRECTS = {
   '/legal': '/kilojo/privacy', '/work/kilojo': '/kilojo', '/work/gigpal': '/gigpal', '/privacy': '/gigpal/privacy', '/terms': '/gigpal/terms',
   // PaperSuite was Kepta until 2026-10-04.
   '/kepta': '/papersuite', '/kepta/privacy': '/papersuite/privacy', '/kepta/terms': '/papersuite/terms',
+  // Inner Room was Secret Place until 2026-10-23.
+  '/secretplace': '/innerroom', '/secretplace/privacy': '/innerroom/privacy', '/secretplace/credits': '/innerroom/credits',
+  '/secretplace.html': '/innerroom', '/secretplace/privacy.html': '/innerroom/privacy', '/secretplace/credits.html': '/innerroom/credits',
 };
 
 const SECURITY_HEADERS = {

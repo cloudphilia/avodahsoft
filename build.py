@@ -6,13 +6,13 @@ ROOT = pathlib.Path(__file__).parent
 PUB = ROOT / "public"
 SITE = "https://avodahsoft.com"
 MAIL = "hello@avodahsoft.com"
-# Secret Place's own pages give the support address, as the app does.
+# Inner Room's own pages give the support address, as the app does.
 SUPPORT = "support@avodahsoft.com"
 APPSTORE = "https://apps.apple.com/app/id6809133057"
 KILOJO_STORE = "https://apps.apple.com/app/id6808453483"
 UPDATED = "2 October 2026"
 YEAR = "2026"
-ASSET_VERSION = "20261023a"
+ASSET_VERSION = "20261102a"
 # Lector ships from the download bucket, not the App Store; the page states the build it links to.
 LECTOR_VERSION = "0.3.1"
 LECTOR_SIZE = "253 MB"
@@ -97,9 +97,9 @@ APPS = {
     "lector": {"name": "Lector", "href": "/lector", "icon": "/img/lector/icon.png", "live": True, "where": "download", "dark": True,
                "tagline": "The church presenter that listens.", "screen": ("/img/lector/projector.png", "Romans 8:28 on the projector in Lector&rsquo;s Gold Leaf theme")},
     # No screens yet: until there are, the app is shown by the verse it is named for.
-    "secretplace": {"name": "Secret Place", "href": "/secretplace", "icon": "/img/secretplace/icon.png", "live": False, "dark": True,
+    "innerroom": {"name": "Inner Room", "href": "/innerroom", "icon": "/img/innerroom/icon.png", "live": False, "dark": True,
                     "tagline": "A quiet place to read, pray and listen.",
-                    "verse": ("He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.", "Psalm 91:1, King James Version")},
+                    "verse": ("But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret.", "Matthew 6:6, King James Version")},
 }
 
 
@@ -162,9 +162,9 @@ FOOT = f'''</main>
         <p>Avodahsoft designs and builds software for iPhone, iPad, Mac, Windows and the web, for clients and under its own name.</p>
         <a class="mail" href="mailto:{MAIL}">{MAIL}</a>
       </div>
-      <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/secretplace">Secret Place</a><a href="/work">All apps</a></div>
+      <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/innerroom">Inner Room</a><a href="/work">All apps</a></div>
       <div><h4>Company</h4><a href="/services">Services</a><a href="/studio">About</a><a href="/contact">Contact</a><a href="/contact?topic=Support">Support</a></div>
-      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a><a href="/secretplace/privacy">Secret Place privacy</a></div>
+      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a><a href="/innerroom/privacy">Inner Room privacy</a></div>
     </div>
     <div class="legal"><span>&copy; <span data-year>{YEAR}</span> Avodahsoft. All rights reserved.</span><span>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Android and Google Play are trademarks of Google LLC.</span></div>
   </div>
@@ -343,7 +343,7 @@ def offers(cls=""):
     """What Avodahsoft does: client work, its own products and acquisitions first, then training."""
     return f'''<div class="offers{" " + cls if cls else ""}" data-stagger>
       <a class="offer reveal" href="/services#build"><span class="n">01</span><div><h3>Custom software development</h3><p>We design and engineer apps for iPhone, iPad, Mac, Windows and the web: product strategy, interface design, engineering, backend services and App Store release. Every engagement has a written scope, a fixed price and a working build every week.</p>{more("Start a project")}</div></a>
-      <a class="offer reveal" href="/work"><span class="n">02</span><div><h3>Our products</h3><p>We publish our own apps on the App Store. GigPal, Kilojo and Lector are available now, and PaperSuite and Secret Place are on the way. Each is designed, built and supported in-house, to the same standard as our client work.</p>{more("View our apps")}</div></a>
+      <a class="offer reveal" href="/work"><span class="n">02</span><div><h3>Our products</h3><p>We publish our own apps on the App Store. GigPal, Kilojo and Lector are available now, and PaperSuite and Inner Room are on the way. Each is designed, built and supported in-house, to the same standard as our client work.</p>{more("View our apps")}</div></a>
       <a class="offer reveal" href="/services#acquire"><span class="n">03</span><div><h3>App acquisitions</h3><p>Our apps are available to acquire, in whole or in part. Each sale includes the codebase, documentation, store listings and revenue history where it exists, with a managed transition for existing users.</p>{more("Enquire about acquisitions")}</div></a>
     </div>
     <a class="learn reveal" href="/services#training"><span class="n">04</span><div><h3>Training</h3><p>Practical training in app development for individuals and teams, taught from production apps: design, engineering and App Store release.</p></div>{more("Ask about training")}</a>'''
@@ -378,13 +378,13 @@ HOME = f'''
 
 <section class="section flush-top">
   <div class="wrap">
-    {section_head("Products", "Our apps. <em>Designed and built in-house.</em>", "GigPal and Kilojo are on the App Store, Lector is a free download for Mac, PaperSuite is in App Review, and Secret Place is coming to iPhone and Android.")}
+    {section_head("Products", "Our apps. <em>Designed and built in-house.</em>", "GigPal and Kilojo are on the App Store, Lector is a free download for Mac, PaperSuite is in App Review, and Inner Room is coming to iPhone and Android.")}
     <div class="tiles" data-stagger>
       {tile("gigpal", "Split any song into vocals, piano, bass, drums and more, follow the chords as they play, change key and tempo, and rehearse with a metronome, tuner and recorder.")}
       {tile("kilojo", "Photograph a meal for calories and macros, scan a barcode for the manufacturer&rsquo;s figures, or enter it by hand. Every number stays editable.")}
       {tile("papersuite", "Notes, scanning, PDF filling and signing, conversion and merging, answers drawn from your own notes, and habits, in one app.")}
       {tile("lector", "Church presentation for Mac that hears the scripture being preached and has the verse on the screens in one tap, then runs the lyrics, slides, videos, stage display and stream. Free.")}
-      {tile("secretplace", "A free Christian devotional app for iPhone and Android. Four Bibles that work offline, the original Hebrew and Greek, notes, prayer, fasting and sermons, all kept on your phone.", wide=True)}
+      {tile("innerroom", "A free Christian devotional app for iPhone and Android. Four Bibles that work offline, the original Hebrew and Greek, notes, prayer, fasting and sermons, all kept on your phone.", wide=True)}
     </div>
   </div>
 </section>
@@ -405,7 +405,7 @@ HOME = f'''
 </section>
 {closing("Contact", "Have a project in mind? <em>Let&rsquo;s talk.</em>", "New products, acquisitions, training or support. Every enquiry receives a considered reply, usually within one business day.", f'<a class="btn btn-dark" href="/contact">Get in touch {ARR}</a><a class="btn btn-line" href="mailto:{MAIL}">{MAIL}</a>')}
 '''
-page("/", "Avodahsoft · Software for iPhone, iPad, Mac, Windows and the web", "Avodahsoft is a software company. We design and build apps for clients, publish our own on the App Store (GigPal, Kilojo, PaperSuite, Lector and Secret Place), and offer them for acquisition.", HOME)
+page("/", "Avodahsoft · Software for iPhone, iPad, Mac, Windows and the web", "Avodahsoft is a software company. We design and build apps for clients, publish our own on the App Store (GigPal, Kilojo, PaperSuite, Lector and Inner Room), and offer them for acquisition.", HOME)
 
 # ---------------------------------------------------------------- gigpal
 GIGPAL = f'''{app_hero("gigpal", "Practice like the band is in the room.",
@@ -658,17 +658,17 @@ KILOJO = f'''{app_hero("kilojo", "A food diary that reads your plate.",
 '''
 page("/kilojo", "Kilojo · A food diary that reads your plate", "Kilojo photographs a meal and estimates calories and macros, scans barcodes for the packet's own figures, and keeps every number editable. Available on the App Store for iPhone.", KILOJO, current="/work", image="/img/kilojo/icon.png", theme="t-kilojo")
 
-# ---------------------------------------------------------------- secret place
+# ---------------------------------------------------------------- inner room (Secret Place until 2026-10-23)
 # Not in the stores yet: both stores are named beside each other, marked as coming.
 STORES_SOON = ('<span class="btn btn-line btn-soon" aria-disabled="true">App Store <small>Coming soon</small></span>'
                '<span class="btn btn-line btn-soon" aria-disabled="true">Google Play <small>Coming soon</small></span>')
-SECRETPLACE = f'''{app_hero("secretplace", "A quiet place to read, pray <em>and listen.</em>",
-    "Secret Place is a free Christian devotional app for iPhone and Android. The Bible and its study work without the internet, what you write stays on your phone, and there are no ads, no account and no subscription.",
+INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and listen.</em>",
+    "Inner Room is a free Christian devotional app for iPhone and Android. The Bible and its study work without the internet, what you write stays on your phone, and there are no ads, no account and no subscription.",
     f'{STORES_SOON}<a class="more" href="#features"><span>What it does</span>{ARR}</a>', ["iPhone", "Android"])}
 
 <section>
   <div class="wrap">
-    {stage('<div class="emblem"><img src="/img/secretplace/icon.png" alt="" width="512" height="512">' + verse(*APPS["secretplace"]["verse"], "emblem-verse") + '</div>')}
+    {stage('<div class="emblem"><img src="/img/innerroom/icon.png" alt="" width="512" height="512">' + verse(*APPS["innerroom"]["verse"], "emblem-verse") + '</div>')}
   </div>
 </section>
 
@@ -715,7 +715,7 @@ SECRETPLACE = f'''{app_hero("secretplace", "A quiet place to read, pray <em>and 
 </section>
 {trust("Private by design. <em>Yours, on your phone.</em>",
     check_list(["Free, with no ads, no account, no subscription and nothing to buy.", "What you write stays on your phone. Avodahsoft never receives it.", "No analytics, no crash reporting and no tracking of any kind.", "Backed up with your phone to your own iCloud or Google account, and exported to one file whenever you want.", "A Face ID, Touch ID or fingerprint lock, if you want one.", "Online Bibles, sermons and searches send only what each one needs, and the privacy policy says exactly what."]),
-    '<a class="btn btn-line" href="/secretplace/privacy">Privacy policy</a><a class="btn btn-line" href="/secretplace/credits">Credits and licences</a>')}
+    '<a class="btn btn-line" href="/innerroom/privacy">Privacy policy</a><a class="btn btn-line" href="/innerroom/credits">Credits and licences</a>')}
 <section class="section">
   <div class="wrap">
     {section_head("Specifications", "What you <em>need to know.</em>")}
@@ -732,10 +732,10 @@ SECRETPLACE = f'''{app_hero("secretplace", "A quiet place to read, pray <em>and 
   </div>
 </section>
 {closing("Availability", "Free on iPhone and Android. <em>Coming soon.</em>",
-    f"Secret Place will be free on the App Store and Google Play. Questions are welcome at {SUPPORT}.",
-    f'<a class="btn btn-dark" href="mailto:{SUPPORT}">Write to us {ARR}</a><a class="btn btn-line" href="/secretplace/privacy">Privacy policy</a><a class="btn btn-line" href="/secretplace/credits">Credits and licences</a>')}
+    f"Inner Room will be free on the App Store and Google Play. Questions are welcome at {SUPPORT}.",
+    f'<a class="btn btn-dark" href="mailto:{SUPPORT}">Write to us {ARR}</a><a class="btn btn-line" href="/innerroom/privacy">Privacy policy</a><a class="btn btn-line" href="/innerroom/credits">Credits and licences</a>')}
 '''
-page("/secretplace", "Secret Place · A quiet place to read, pray and listen", "Secret Place is a free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes, prayer, declarations, fasting, sermons and a prayer alarm, with no ads and no account. Coming soon.", SECRETPLACE, current="/work", image="/img/secretplace/icon.png", theme="t-secretplace")
+page("/innerroom", "Inner Room · A quiet place to read, pray and listen", "Inner Room is a free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes, prayer, declarations, fasting, sermons and a prayer alarm, with no ads and no account. Coming soon.", INNERROOM, current="/work", image="/img/innerroom/icon.png", theme="t-innerroom")
 
 # ---------------------------------------------------------------- apps (/work)
 WORK = f'''
@@ -753,13 +753,13 @@ WORK = f'''
       {tile("kilojo", "Photo estimates, barcode scanning, a weekly meal plan, and numbers you can always edit.")}
       {tile("papersuite", "Notes, scans and PDFs in one app: fill in, sign, merge and convert documents, with reminders and habits alongside.")}
       {tile("lector", "Church presentation for Mac that hears the scripture being preached and puts the verse on the screens, with lyrics, slides, video, up to eight screens and a stage display. Free.")}
-      {tile("secretplace", "A free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes and a journal, prayer, declarations, fasting, sermons and a prayer alarm.", wide=True)}
+      {tile("innerroom", "A free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes and a journal, prayer, declarations, fasting, sermons and a prayer alarm.", wide=True)}
     </div>
   </div>
 </section>
 {closing("Custom development", "Need an app <em>built to this standard?</em>", "The process behind our own products is available for yours. And if one of these apps is the product you need, it may be available to acquire.", f'<a class="btn btn-dark" href="/contact?topic=New%20project">Start a project {ARR}</a><a class="btn btn-line" href="/contact?topic=Acquisition">Enquire about acquisitions</a>')}
 '''
-page("/work", "Apps", "The apps Avodahsoft designs, builds and publishes: GigPal and Kilojo on the App Store, Lector free for Mac, PaperSuite in App Review, and Secret Place coming to iPhone and Android.", WORK, current="/work")
+page("/work", "Apps", "The apps Avodahsoft designs, builds and publishes: GigPal and Kilojo on the App Store, Lector free for Mac, PaperSuite in App Review, and Inner Room coming to iPhone and Android.", WORK, current="/work")
 
 # ---------------------------------------------------------------- services
 SERVICES = f'''
@@ -875,7 +875,7 @@ CONTACT = f'''
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your name" autocomplete="name" required minlength="2"></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
         </div>
-        <div class="field"><label for="topic">Topic</label><select name="topic" id="topic"><option>New project</option><option>Acquisition enquiry</option><option>Training</option><option>Support · GigPal</option><option>Support · Kilojo</option><option>PaperSuite</option><option>Lector</option><option>Secret Place</option><option>Other</option></select></div>
+        <div class="field"><label for="topic">Topic</label><select name="topic" id="topic"><option>New project</option><option>Acquisition enquiry</option><option>Training</option><option>Support · GigPal</option><option>Support · Kilojo</option><option>PaperSuite</option><option>Lector</option><option>Inner Room</option><option>Other</option></select></div>
         <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="For a project: the idea, the audience and the timeline. For support: the app and the device you are using." required minlength="10"></textarea></div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="send"><button class="btn btn-dark" type="submit">Send message {ARR}</button><span class="status" role="status"></span></div>
@@ -886,7 +886,7 @@ CONTACT = f'''
       <div class="reveal"><h3>{I["build"]}Start a project</h3><p>Tell us about the idea, the audience and the timeline. A budget range helps us respond with a realistic proposal, and if we are not the right fit, we will say so.</p></div>
       <div class="reveal"><h3>{I["tag"]}Acquire an app</h3><p>Enquiries about acquiring one of our apps, in whole or in part, are welcome and handled confidentially.</p></div>
       <div class="reveal"><h3>{I["learn"]}Training</h3><p>Tell us your experience and what you want to build, and we will outline how training would work for you.</p></div>
-      <div class="reveal"><h3>{I["mail"]}Product support</h3><p>Questions about GigPal, Kilojo, Lector, Secret Place or your account. Include the app and your device, and we will help you resolve it.</p></div>
+      <div class="reveal"><h3>{I["mail"]}Product support</h3><p>Questions about GigPal, Kilojo, Lector, Inner Room or your account. Include the app and your device, and we will help you resolve it.</p></div>
     </div>
   </div>
 </section>
@@ -1213,16 +1213,16 @@ LECTOR_PRIVACY = f"""
 """
 legal_page("/lector/privacy", "Lector", "privacy", "Lector runs on your computer and keeps the sermon there. This page says what stays on the computer, what leaves it only for what you use, and how to remove everything it kept.", LECTOR_PRIVACY, "/img/photos/night.jpg", terms=False)
 
-# ---------------------------------------------------------------- secret place legal
-# Every statement below is read from the app (~/Desktop/SecretPlace) and its search Worker
+# ---------------------------------------------------------------- inner room legal
+# Every statement below is read from the app (~/Desktop/InnerRoom) and its search Worker
 # (server/secretplace-api): change this page when either changes what it sends or keeps.
-SECRETPLACE_UPDATED = "23 October 2026"
+INNERROOM_UPDATED = "2 November 2026"
 SP_PRIVACY = f"""
-<p class="meta">Last updated {SECRETPLACE_UPDATED} &middot; Secret Place for iPhone and Android &middot; Made by Avodahsoft, Australia</p>
-<div class="callout"><b>In one paragraph.</b> Secret Place keeps what you write on your phone. There is no account, no advertising, no analytics and no tracking, and Avodahsoft never receives your notes, prayers or anything else you keep in the app. A few things reach the internet, each only when you use it: an online Bible, a recorded reading, a sermon or podcast, and a YouTube search. This page says exactly what each one sends, and to whom.</div>
+<p class="meta">Last updated {INNERROOM_UPDATED} &middot; Inner Room for iPhone and Android &middot; Made by Avodahsoft, Australia</p>
+<div class="callout"><b>In one paragraph.</b> Inner Room keeps what you write on your phone. There is no account, no advertising, no analytics and no tracking, and Avodahsoft never receives your notes, prayers or anything else you keep in the app. A few things reach the internet, each only when you use it: an online Bible, a recorded reading, a sermon or podcast, and a YouTube search. Only the YouTube search goes through Avodahsoft, and what it keeps there is never linked to you. This page says exactly what each feature sends, to whom, and how long anything is kept.</div>
 
 <h2>Who we are</h2>
-<p>Secret Place is made by Avodahsoft, a software company based in Australia. Questions about this policy, or about your privacy in the app, go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
+<p>Inner Room is made by Avodahsoft, a software company based in Australia. Questions about this policy, or about your privacy in the app, go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 
 <h2>What stays on your phone</h2>
 <ul>
@@ -1232,13 +1232,13 @@ SP_PRIVACY = f"""
   <li><b>The Bibles and the study.</b> The four built-in Bibles, the Hebrew, Aramaic and Greek words, the cross-references and Spurgeon&rsquo;s Morning and Evening are part of the app and work without the internet. When the phone reads a passage aloud, it uses the phone&rsquo;s own voices.</li>
   <li><b>Recently deleted.</b> Something you delete waits in Recently deleted for 30 days, on your phone, in case you want it back, and is then removed.</li>
 </ul>
-<p>There is no account and no sign-in, so there is nothing about you on our servers to look up, sell or lose.</p>
+<p>There is no account and no sign-in. Nothing you write ever reaches Avodahsoft, and nothing kept on our servers is linked to you.</p>
 
 <h2>What leaves your phone, and only when you use it</h2>
 <ul>
-  <li><b>Online Bibles.</b> When you read a translation that is not built in, Secret Place asks YouVersion for the chapter, or Tyndale House Publishers for the New Living Translation, along with the chapters either side so the page turns at once. It also asks YouVersion which translations it may show. These requests carry the translation and the chapter, and nothing about you. The text is held in memory while the app is open and is never saved on the phone.</li>
+  <li><b>Online Bibles.</b> When you read a translation that is not built in, Inner Room asks YouVersion for the chapter, or Tyndale House Publishers for the New Living Translation, along with the chapters either side so the page turns at once. It also asks YouVersion which translations it may show. These requests carry the translation and the chapter, and nothing about you. The text is held in memory while the app is open and is never saved on the phone.</li>
   <li><b>Recorded Bible readings.</b> When you listen to a recorded reading, the chapter&rsquo;s audio and the times each verse begins stream from Bible Hub (openbible.com and biblehub.com). Nothing is saved on the phone.</li>
-  <li><b>YouTube search.</b> When you search YouTube in Media, the words you type go to Secret Place&rsquo;s own search service, which Avodahsoft runs on Cloudflare. It asks YouTube and sends the results back. With the words goes a random install number that the app made up on your phone. It is not linked to you or to anything else, and is used only to give each phone a fair share of the day&rsquo;s searches. The service keeps that number beside the day&rsquo;s count of searches for a week. It keeps each search and its results for six hours, without the install number, so the same search can be answered again without asking YouTube. Like any web service, it sees the network address a request comes from, and Cloudflare keeps a record of each request, including the search, for up to seven days.</li>
+  <li><b>YouTube search.</b> This is the one feature that goes through Avodahsoft. When you search YouTube in Media, the words you type go to Inner Room&rsquo;s own search service, which Avodahsoft runs on Cloudflare. It asks YouTube and sends the results back. With the words goes a random install number that the app made up on your phone. It is not Apple&rsquo;s or Google&rsquo;s device identifier, and it is not linked to you or to anything else. To give each phone a fair share of the day&rsquo;s searches, the service keeps two daily counts of searches: one beside that install number, and one beside a scrambled form (a hash) of the network address the search came from. Both counts are deleted after seven days. It also keeps each search&rsquo;s words with its results for six hours, without the install number or the address, so the same search can be answered again without asking YouTube; after six hours they are deleted. The service keeps no log of searches.</li>
   <li><b>YouTube links and videos.</b> When you paste a YouTube link, the app asks YouTube for the video&rsquo;s title and channel, and shows its picture from YouTube&rsquo;s image server. Videos play in YouTube&rsquo;s own embedded player, in its privacy-enhanced mode (youtube-nocookie.com), and only while the app is on screen. While a video is open, YouTube receives what any embedded player sends it, such as your network address, under Google&rsquo;s privacy policy.</li>
   <li><b>Podcasts and audio links.</b> A podcast search sends only the words you type to Apple&rsquo;s podcast directory. A show&rsquo;s feed, artwork and episodes load straight from where the podcast is published, as in any podcast app, and an audio link you add plays from where it is published.</li>
   <li><b>Sharing and exporting.</b> A verse card, a prayer card, a voice note or a backup file leaves the phone only when you share or export it, and only to where you choose.</li>
@@ -1256,9 +1256,9 @@ SP_PRIVACY = f"""
   <li><b>Microphone.</b> Only to record a voice note, while you record it.</li>
   <li><b>Notifications.</b> For the reminders you set. They are scheduled on your phone, and nothing is sent to them from a server.</li>
   <li><b>Alarms.</b> On iPhone with iOS 26 or later, the prayer alarms you set ring through the phone&rsquo;s own alarm system.</li>
-  <li><b>Face ID, Touch ID or fingerprint.</b> To open the app when you turn on the lock. Your phone does the check, and Secret Place never receives biometric data. The lock keeps the app closed to others; it does not encrypt what is stored.</li>
+  <li><b>Face ID, Touch ID or fingerprint.</b> To open the app when you turn on the lock. Your phone does the check, and Inner Room never receives biometric data. The lock keeps the app closed to others; it does not encrypt what is stored.</li>
 </ul>
-<p>Secret Place does not use your location, contacts, camera or photo library.</p>
+<p>Inner Room does not use your location, contacts, camera or photo library.</p>
 
 <h2>What we do not do</h2>
 <ul>
@@ -1270,7 +1270,7 @@ SP_PRIVACY = f"""
 
 <h2>Service providers</h2>
 <table><tr><th>Provider</th><th>Used for</th><th>What it receives</th></tr>
-<tr><td>Cloudflare</td><td>Running Secret Place&rsquo;s search service</td><td>The words searched, the random install number and the network address</td></tr>
+<tr><td>Cloudflare</td><td>Running Inner Room&rsquo;s search service</td><td>The words searched, the random install number and the network address; it keeps the daily counts and the six-hour answers described above</td></tr>
 <tr><td>Google (YouTube)</td><td>Search results, video details, pictures and the player</td><td>The search words from our service, never from your phone; the video&rsquo;s link and your network address when you add or watch a video</td></tr>
 <tr><td>YouVersion</td><td>Online Bibles</td><td>The translation and chapter, and the network address</td></tr>
 <tr><td>Tyndale House Publishers</td><td>The New Living Translation</td><td>The chapter, and the network address</td></tr>
@@ -1281,22 +1281,22 @@ SP_PRIVACY = f"""
 <p>These providers may handle requests in the United States and other countries.</p>
 
 <h2>Children</h2>
-<p>Secret Place is for people of every age. It collects no personal information from anyone, children included.</p>
+<p>Inner Room is for people of every age. It collects no personal information from anyone, children included.</p>
 
 <h2>Your choices</h2>
 <ul>
-  <li>Leave the online Bibles, recordings, sermons and searches unused, and Secret Place works entirely offline. Nothing leaves the phone except in its own backup.</li>
+  <li>Leave the online Bibles, recordings, sermons and searches unused, and Inner Room works entirely offline. Nothing leaves the phone except in its own backup.</li>
   <li>Delete anything in the app, empty Recently deleted, or delete the app to remove everything it kept on the phone. Copies in your iCloud or Google backup are managed in your phone&rsquo;s settings.</li>
-  <li>There is no account to delete, because we hold nothing that identifies you. The search service&rsquo;s records expire on their own, as described above.</li>
+  <li>There is no account to delete, because we hold nothing that identifies you. The search service&rsquo;s counts and answers are deleted on their own, after seven days and six hours, as described above.</li>
 </ul>
 
 <h2>Your rights</h2>
-<p>Depending on where you live, you may have the right to ask what personal information we hold about you, and to have it corrected or deleted. For Secret Place we hold none that identifies you. Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a> with any request and we will answer within 30 days.</p>
+<p>Depending on where you live, you may have the right to ask what personal information we hold about you, and to have it corrected or deleted. For Inner Room we hold none that identifies you. Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a> with any request and we will answer within 30 days.</p>
 
 <h2>Changes and contact</h2>
 <p>If this page changes, the date at the top changes with it. Questions go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 """
-legal_page("/secretplace/privacy", "Secret Place", "privacy", "Secret Place keeps what you write on your phone. This page says what stays there, what leaves it only when you use an online feature, and how to remove everything it kept.", SP_PRIVACY, "/img/secretplace/icon.png", key="secretplace", see=["credits"])
+legal_page("/innerroom/privacy", "Inner Room", "privacy", "Inner Room keeps what you write on your phone. This page says what stays there, what leaves it only when you use an online feature, and how to remove everything it kept.", SP_PRIVACY, "/img/innerroom/icon.png", key="innerroom", see=["credits"])
 
 # The credits the app's About screen used to carry: each licence's attribution word for word
 # (assets/packs/manifest.json), the Unsplash photographers (src/content/scenes.ts) and MADE_WITH
@@ -1312,7 +1312,7 @@ def credit(title, text, source):
 
 
 SP_CREDITS = f"""
-<p class="meta">Last updated {SECRETPLACE_UPDATED} &middot; Secret Place for iPhone and Android</p>
+<p class="meta">Last updated {INNERROOM_UPDATED} &middot; Inner Room for iPhone and Android</p>
 
 <h2>Bibles</h2>
 {credit("King James Version", "King James Version (1769 text). Public domain outside the United Kingdom, where it is under Crown copyright.", 'Public domain &middot; <a href="https://ebible.org/kjv/">eBible.org</a>')}
@@ -1342,12 +1342,12 @@ SP_CREDITS = f"""
 {credit("Urbanist, Literata and Frank Ruhl Libre", "The typefaces of the app.", '<a href="https://openfontlicense.org">SIL Open Font License</a>')}
 {credit("Lucide", "The icons.", 'ISC licence &middot; <a href="https://lucide.dev">lucide.dev</a>')}
 <h2>Software</h2>
-<p>Secret Place is built with open-source software, among it React Native and React, Expo, TipTap and the 10tap editor, Reanimated, react-native-svg, react-native-webview, fflate and SQLite. Each is used under its own licence, most under the MIT licence, and SQLite is in the public domain.</p>
+<p>Inner Room is built with open-source software, among it React Native and React, Expo, TipTap and the 10tap editor, Reanimated, react-native-svg, react-native-webview, fflate and SQLite. Each is used under its own licence, most under the MIT licence, and SQLite is in the public domain.</p>
 
 <h2>A missing credit</h2>
 <p>If your work is here and its credit is missing or wrong, write to <a href="mailto:{SUPPORT}">{SUPPORT}</a> and we will put it right.</p>
 """
-legal_page("/secretplace/credits", "Secret Place", "credits", "Secret Place is built on the work of translators, scholars, photographers and programmers who made it free to use. This page names each one, with its licence and the credit it asks for.", SP_CREDITS, "/img/secretplace/icon.png", key="secretplace", see=["privacy"])
+legal_page("/innerroom/credits", "Inner Room", "credits", "Inner Room is built on the work of translators, scholars, photographers and programmers who made it free to use. This page names each one, with its licence and the credit it asks for.", SP_CREDITS, "/img/innerroom/icon.png", key="innerroom", see=["privacy"])
 
 KP_TERMS = f'''
 <p class="meta">Last updated {PAPERSUITE_UPDATED} &middot; PaperSuite for iPhone &middot; Operated by Avodahsoft, Australia</p>
@@ -1415,7 +1415,7 @@ NOTFOUND = f'''
 page("/404", "Page not found", "That page is not here.", NOTFOUND, out="/404.html")
 
 write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-paths = ["/", "/gigpal", "/kilojo", "/papersuite", "/lector", "/work", "/services", "/studio", "/contact", "/gigpal/privacy", "/gigpal/terms", "/kilojo/privacy", "/kilojo/terms", "/papersuite/privacy", "/papersuite/terms", "/secretplace", "/secretplace/privacy", "/secretplace/credits"]
+paths = ["/", "/gigpal", "/kilojo", "/papersuite", "/lector", "/work", "/services", "/studio", "/contact", "/gigpal/privacy", "/gigpal/terms", "/kilojo/privacy", "/kilojo/terms", "/papersuite/privacy", "/papersuite/terms", "/innerroom", "/innerroom/privacy", "/innerroom/credits"]
 write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in paths) + "</urlset>\n")
 write("/favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0B6650"/><path d="{MARK_A}" transform="{MARK_AT}" fill="none" stroke="{MINT}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="{MARK_B}" transform="{MARK_AT}" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 print("done")
