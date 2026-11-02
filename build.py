@@ -686,7 +686,7 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
         ("type", "The original words", "Open a verse word by word in Hebrew, Aramaic or Greek, with how each word sounds, what it means and its grammar in plain words. Brown-Driver-Briggs, Strong&rsquo;s and Abbott-Smith are a tap away."),
         ("link", "Cross-references", "Every verse leads to the passages that speak to it, from OpenBible.info&rsquo;s cross-references, all on the phone."),
         ("sunrise", "Morning and Evening", "Charles Spurgeon&rsquo;s readings for every morning and evening of the year, and reading plans such as the Bible in a year, or one you make yourself."),
-        ("headphones", "Listen", "Hear the Berean Standard or the King James read by a recorded voice, with each verse lit as it is read, or let the phone read any of the Bibles aloud."),
+        ("headphones", "Listen", "Hear the King James read by a recorded voice, with or without music and each verse lit as it is read, listen to classic Christian books read aloud, or let the phone read any of the Bibles aloud."),
         ("globe", "More translations online", "Modern translations from YouVersion, and the New Living Translation from Tyndale, are read live with each publisher&rsquo;s notice and never stored on the phone."))}
   </div>
 </section>
@@ -1303,16 +1303,117 @@ SP_PRIVACY = f"""
 legal_page("/innerroom/privacy", "Inner Room", "privacy", "Inner Room keeps what you write on your phone. This page says what stays there, what leaves it only when you use an online feature, and how to remove everything it kept.", SP_PRIVACY, "/img/innerroom/icon.png", key="innerroom", see=["credits"])
 
 # The credits the app's About screen used to carry: each licence's attribution word for word
-# (assets/packs/manifest.json), the Unsplash photographers (src/content/scenes.ts) and MADE_WITH
-# (src/app/credits.tsx).
+# (assets/packs/manifest.json), the books, recordings and music (src/packs, src/audio/cues.ts) and MADE_WITH
+# (src/app/licences.tsx).
 CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>'
 CC_BY_4 = '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
-SP_PHOTOS = [("Casey Horner", "mPnxwQBtUZE"), ("Jonathan Bean", "ywnnwzcdR5o"), ("Jan Vale&ccaron;ka", "SRJkK4rtZvs"), ("J&ouml;rg Angeli", "utgDEz8xgBI"),
-             ("Danial Soheyli", "xRpRSjO5LL4"), ("simon", "twukN12EN7c"), ("Robson Hatsukami Morgan", "vK0Qlt4SvwQ"), ("Santiago Y&aacute;&ntilde;ez", "RsUgJDL42J8")]
 
 
 def credit(title, text, source):
     return f'<h3>{title}</h3>\n<p>{text}</p>\n<p class="small dim">{source}</p>\n'
+
+
+SP_COMMENTARIES = [
+    ('Matthew Henry&rsquo;s Concise Commentary', 'Matthew Henry&rsquo;s Concise Commentary on the Whole Bible. Public domain. Text from the Christian Classics Ethereal Library.'),
+    ('Jamieson, Fausset and Brown', 'Commentary Critical and Explanatory on the Whole Bible by Robert Jamieson, A. R. Fausset and David Brown (1871). Public domain. Text from the Christian Classics Ethereal Library.'),
+    ('Barnes&rsquo; Notes on the New Testament', 'Notes on the New Testament by Albert Barnes (1832&ndash;1851). Public domain. Text from the Christian Classics Ethereal Library.'),
+    ('Tyndale Open Study Notes', 'Adapted from Tyndale Open Study Notes, &copy; 2022 Tyndale House Publishers, CC BY-SA 4.0. The original work is available for free at tyndaleopenresources.com. Changes: the format only (notes split into paragraphs at their bullets, references made links).'),
+    ('Adam Clarke&rsquo;s Commentary', 'The Holy Bible with a Commentary and Critical Notes by Adam Clarke (1810&ndash;1826). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Clarke.'),
+    ('Matthew Henry&rsquo;s Complete Commentary', 'An Exposition of the Old and New Testaments by Matthew Henry (1708&ndash;1710), Romans to Revelation completed by other ministers after his death in 1714. Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module MHC.'),
+    ('Calvin&rsquo;s Commentaries', 'Commentaries by John Calvin (1540&ndash;1564), translated for the Calvin Translation Society (1843&ndash;1855). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module CalvinCommentaries.'),
+    ('Keil and Delitzsch', 'Biblical Commentary on the Old Testament by C. F. Keil and Franz Delitzsch (1861&ndash;1875), in English translation. Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module KD.'),
+    ('The Treasury of David', 'The Treasury of David by C. H. Spurgeon (1869&ndash;1885). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module TDavid.'),
+    ('Burkitt&rsquo;s Expository Notes', 'Expository Notes, with Practical Observations, on the New Testament by William Burkitt (1700&ndash;1703). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Burkitt.'),
+    ('Catena Aurea', 'Catena Aurea by Thomas Aquinas (about 1263), in the English translation edited by John Henry Newman (1841&ndash;1845). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Catena.'),
+    ('John Wesley&rsquo;s Notes', 'Explanatory Notes upon the Old and New Testament by John Wesley (1755&ndash;1766). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Wesley.'),
+    ('The People&rsquo;s New Testament', 'The People&rsquo;s New Testament with Explanatory Notes by B. W. Johnson (1891). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module PNT.'),
+    ('Scofield Reference Notes', 'Scofield Reference Notes, 1917 edition, by C. I. Scofield. Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Scofield.'),
+]
+
+SP_BOOKS = [
+    ('Ever-Increasing Faith', 'Ever-Increasing Faith by Smith Wigglesworth (1924). Public domain. Text from the Library of Congress copy of the 1924 edition, scanned by the Internet Archive, and checked here against the page images.'),
+    ('Power Through Prayer', 'Power Through Prayer by E. M. Bounds (1912). Public domain. Text from Project Gutenberg, ebook #65115.'),
+    ('Holy in Christ', 'Holy in Christ by Andrew Murray (1887). Public domain. Text from Project Gutenberg, ebook #26990.'),
+    ('Humility', 'Humility by Andrew Murray (1895). Public domain. Text from Project Gutenberg, ebook #57121.'),
+    ('The Ministry of Intercession', 'The Ministry of Intercession by Andrew Murray (1897). Public domain. Text from Project Gutenberg, ebook #29296.'),
+    ('The Master&rsquo;s Indwelling', 'The Master&rsquo;s Indwelling by Andrew Murray (1895). Public domain. Text from Project Gutenberg, ebook #12854.'),
+    ('Lord, Teach Us to Pray', 'Lord, Teach Us to Pray by Andrew Murray (1896). Public domain. Text from Project Gutenberg, ebook #26709.'),
+    ('Jesus Himself', 'Jesus Himself by Andrew Murray (1893). Public domain. Text from Project Gutenberg, ebook #26003.'),
+    ('With Christ in the School of Prayer', 'With Christ in the School of Prayer by Andrew Murray (1885). Public domain. Text from the Christian Classics Ethereal Library (ccel.org), from the Fleming H. Revell edition.'),
+    ('Absolute Surrender', 'Absolute Surrender by Andrew Murray (1895). Public domain. Text from the Christian Classics Ethereal Library (ccel.org), from the Moody Press edition.'),
+    ('Purpose in Prayer', 'Purpose in Prayer by E. M. Bounds (1920). Public domain. Text from Project Gutenberg, ebook #66112.'),
+    ('The Essentials of Prayer', 'The Essentials of Prayer by E. M. Bounds (1925). Public domain. Text from Project Gutenberg, ebook #73271.'),
+    ('Prayer and Praying Men', 'Prayer and Praying Men by E. M. Bounds (1921). Public domain. Text from Project Gutenberg, ebook #70657.'),
+    ('The Reality of Prayer', 'The Reality of Prayer by E. M. Bounds (1924). Public domain. Text from Project Gutenberg, ebook #73032.'),
+    ('The Person and Work of the Holy Spirit', 'The Person and Work of the Holy Spirit by R. A. Torrey (1910). Public domain. Text from Project Gutenberg, ebook #30241.'),
+    ('How to Succeed in the Christian Life', 'How to Succeed in the Christian Life by R. A. Torrey (1906). Public domain. Text from Project Gutenberg, ebook #55743.'),
+    ('The Fundamental Doctrines of the Christian Faith', 'The Fundamental Doctrines of the Christian Faith by R. A. Torrey (1918). Public domain. Text from Project Gutenberg, ebook #52648.'),
+    ('How to Bring Men to Christ', 'How to Bring Men to Christ by R. A. Torrey (1893). Public domain. Text from Project Gutenberg, ebook #51931.'),
+    ('Secret Power', 'Secret Power by D. L. Moody (1881). Public domain. Text from Project Gutenberg, ebook #33341.'),
+    ('The Way to God', 'The Way to God by D. L. Moody (1884). Public domain. Text from Project Gutenberg, ebook #30449.'),
+    ('Prevailing Prayer', 'Prevailing Prayer by D. L. Moody (1884). Public domain. Text from Project Gutenberg, ebook #61883.'),
+    ('Sovereign Grace', 'Sovereign Grace by D. L. Moody (1891). Public domain. Text from Project Gutenberg, ebook #30657.'),
+    ('Around the Wicket Gate', 'Around the Wicket Gate by C. H. Spurgeon (1890). Public domain. Text from Project Gutenberg, ebook #60669.'),
+    ('Days of Heaven Upon Earth', 'Days of Heaven Upon Earth by A. B. Simpson (1897). Public domain. Text from Project Gutenberg, ebook #28416.'),
+    ('The Gospel of Healing', 'The Gospel of Healing by A. B. Simpson (1915). Public domain. Text from the 1915 revised edition, as reprinted by Christian Publications, Harrisburg, scanned by the Internet Archive, and checked here against the page images.'),
+    ('The Imitation of Christ', 'The Imitation of Christ by Thomas &agrave; Kempis (1427), translated by William Benham. Public domain. Text from Project Gutenberg, ebook #1653.'),
+    ('The Practice of the Presence of God', 'The Practice of the Presence of God by Brother Lawrence (1692). Public domain. Text from Project Gutenberg, ebook #13871.'),
+    ('The Pilgrim&rsquo;s Progress', 'The Pilgrim&rsquo;s Progress by John Bunyan (1678). Public domain. Text from Project Gutenberg, ebook #131.'),
+    ('Grace Abounding to the Chief of Sinners', 'Grace Abounding to the Chief of Sinners by John Bunyan (1666). Public domain. Text from Project Gutenberg, ebook #654.'),
+    ('The Confessions', 'The Confessions by Augustine of Hippo (400), translated by E. B. Pusey. Public domain. Text from Project Gutenberg, ebook #3296.'),
+    ('In His Steps', 'In His Steps by Charles M. Sheldon (1896). Public domain. Text from Project Gutenberg, ebook #4540.'),
+    ('Answers to Prayer', 'Answers to Prayer by George M&uuml;ller (1895), edited by A. E. C. Brooks. Public domain. Text from Project Gutenberg, ebook #25891.'),
+    ('A Retrospect', 'A Retrospect by J. Hudson Taylor (1894). Public domain. Text from Project Gutenberg, ebook #26744.'),
+    ('Lectures on Revivals of Religion', 'Lectures on Revivals of Religion by Charles G. Finney (1835). Public domain. Text from the Christian Classics Ethereal Library (ccel.org), from the Fleming H. Revell edition.'),
+    ('Signs and Wonders', 'Signs and Wonders by Maria Woodworth-Etter (1916). Public domain. Text from Wikisource, proofread by its volunteers from the 1916 edition.'),
+    ('Selected Sermons', 'Selected Sermons by John Wesley (1771). Public domain. Text from Project Gutenberg, ebooks #59743, #63452, #63909 and #68320.'),
+    ('Selected Sermons', 'Selected Sermons by George Whitefield (1771). Public domain. Text from Project Gutenberg, ebooks #77034 and #77041.'),
+    ('The Story of the Welsh Revival as Told by Eyewitnesses', 'The Story of the Welsh Revival as Told by Eyewitnesses by Evan Roberts (1905), with Arthur Goodrich, G. Campbell Morgan, W. T. Stead, Evan Hopkins, E. W. Moore and others. Public domain. Text from the third edition (Fleming H. Revell, 1905), scanned by the Internet Archive from the Claremont School of Theology copy, and checked here against the page images.'),
+    ('Letters and Reports', 'Letters and Reports by John G. Lake (1909). Public domain. Text from Leaves of Healing (scanned by IAPSOP for the Internet Archive), The Pentecost, The Latter Rain Evangel and Confidence (scanned by the Flower Pentecostal Heritage Center), and checked here against the page images. A few passages are left out, as the opening note says.'),
+]
+
+SP_RECORDINGS = [
+    ('Holy in Christ', 'Christopher Smith', 'https://librivox.org/holy-in-christ-by-andrew-murray/'),
+    ('Humility', 'Nathan', 'https://librivox.org/humility-the-beauty-of-holiness/'),
+    ('The Ministry of Intercession', 'Christopher Smith', 'https://librivox.org/the-ministry-of-intercession-by-andrew-murray/'),
+    ('The Master&rsquo;s Indwelling', 'Christopher Smith', 'https://librivox.org/the-masters-indwelling-by-andrew-murray/'),
+    ('Jesus Himself', 'Christopher Smith', 'https://librivox.org/jesus-himself-by-andrew-murray/'),
+    ('With Christ in the School of Prayer', 'Joy Chan', 'https://librivox.org/with-christ-in-the-school-of-prayer-by-andrew-murray/'),
+    ('Absolute Surrender', 'Joy Chan', 'https://librivox.org/absolute-surrender-by-andrew-murray/'),
+    ('The Essentials of Prayer', 'Elsa Gallo', 'https://librivox.org/the-essentials-of-prayer-by-edward-m-bounds/'),
+    ('The Person and Work of the Holy Spirit', 'MaryAnn', 'https://librivox.org/the-holy-spirit-by-reuben-archer-torrey/'),
+    ('How to Succeed in the Christian Life', 'Dorcas Oliver', 'https://librivox.org/how-to-succeed-in-the-christian-life-by-reuben-archer-torrey/'),
+    ('The Fundamental Doctrines of the Christian Faith', 'MaryAnn', 'https://librivox.org/the-fundamental-doctrines-of-the-christian-faith-by-reuben-archer-torrey/'),
+    ('Prevailing Prayer', 'MaryAnn', 'https://librivox.org/prevailing-prayer-by-dwight-l-moody/'),
+    ('Around the Wicket Gate', 'Steven Warner', 'https://librivox.org/around-the-wicket-gate-by-charles-h-spurgeon-2/'),
+    ('The Imitation of Christ', 'David Barnes', 'https://librivox.org/the-imitation-of-christ-by-thomas-a-kempis/'),
+    ('The Practice of the Presence of God', 'Kirsten Ferreri', 'https://librivox.org/the-practice-of-the-presence-of-god-by-brother-lawrence/'),
+    ('The Pilgrim&rsquo;s Progress', 'Joy Chan', 'https://librivox.org/the-pilgrims-progress-by-john-bunyan/'),
+    ('Grace Abounding to the Chief of Sinners', 'Stephen Escalera', 'https://librivox.org/grace-abounding-to-the-chief-of-sinners-by-john-bunyan/'),
+    ('The Confessions', 'MaryAnn', 'https://librivox.org/the-confessions-by-saint-augustine-of-hippo/'),
+    ('In His Steps', '9 volunteers', 'https://librivox.org/in-his-steps-by-charles-monroe-sheldon/'),
+    ('Answers to Prayer', 'David Barnes', 'https://librivox.org/answers-to-prayer-from-george-mullers-narratives-by-george-muller/'),
+    ('A Retrospect', '4 volunteers', 'https://librivox.org/a-retrospect-by-j-hudson-taylor/'),
+    ('Selected Sermons', '6 volunteers', 'https://librivox.org/sermons-on-several-occasions-first-series-by-john-wesley/'),
+]
+
+
+def sp_list(rows):
+    return "".join(credit(t, a, "") .replace('<p class="small dim"></p>\n', "") for t, a in rows)
+
+
+def sp_recordings():
+    return "".join(credit(t, f"Read by {r}.", f'LibriVox, public domain &middot; <a href="{u}">librivox.org</a>') for t, r, u in SP_RECORDINGS)
+
+
+SP_MUSIC = [("Echoes of Home", "echoes-of-home"), ("Amberlight", "amberlight"), ("Penumbra", "penumbra"), ("Unraveling", "unraveling"), ("Clear Skies", "clear-skies"),
+            ("Resolutions", "resolutions"), ("Shoulders of Giants", "shoulders-of-giants"), ("Passage of Time", "passage-of-time"), ("Hymn to the Dawn", "hymn-to-the-dawn"),
+            ("Memories of Stone", "memories-of-stone"), ("Chasing Daylight", "chasing-daylight")]
+
+
+def sp_music():
+    out = credit("Goldberg Variations, Aria (J. S. Bach)", "Kimiko Ishizaka.", f'The Open Goldberg Variations &middot; {CC0} &middot; <a href="https://archive.org/details/The_Open_Goldberg_Variations-11823">archive.org</a>')
+    return out + "".join(credit(t, "Scott Buckley.", f'Released under {CC_BY_4} &middot; <a href="https://www.scottbuckley.com.au/library/{u}/">scottbuckley.com.au</a>') for t, u in SP_MUSIC)
 
 
 SP_CREDITS = f"""
@@ -1331,19 +1432,29 @@ SP_CREDITS = f"""
 {credit("Brown-Driver-Briggs and Strong&rsquo;s Hebrew", "From the Open Scriptures Hebrew Lexicon.", f'{CC_BY_4} &middot; <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures</a>')}
 {credit("Word meanings and sounds, and the Greek lexicon (Abbott-Smith)", "STEPBible.org, Tyndale House Cambridge.", f'{CC_BY_4} &middot; <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible</a>')}
 {credit("Cross-references", "Cross-references from OpenBible.info, licensed under a Creative Commons Attribution licence.", 'CC BY &middot; <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a>')}
-<h2>Books</h2>
+<h2>Commentaries</h2>
+<p>Commentaries are downloaded from Avodahsoft&rsquo;s own audio server when you choose them.</p>
+{sp_list(SP_COMMENTARIES)}
+<h2>Devotional</h2>
 {credit("Morning and Evening", "Morning and Evening by C. H. Spurgeon (1865). Public domain. Text scanned from the Hendrickson edition and prepared by Ernie Stefanik, from the Christian Classics Ethereal Library.", 'Public domain &middot; <a href="https://www.ccel.org/ccel/spurgeon/morneve">ccel.org</a>')}
-<h2>Recorded readings</h2>
-<p>Recorded readings stream from Bible Hub&rsquo;s openbible.com and are never stored on the phone.</p>
-{credit("Berean Standard Bible, read by Bob Souer, Barry Hays and Jordan Scott Gilbert", "Dedicated to the public domain.", f'{CC0} &middot; <a href="https://bereanbible.com/audio">bereanbible.com</a>')}
-{credit("Other recordings", "The other readings of the Berean Standard Bible and the King James Version, including the readings with music, are provided by Bible Hub.", '<a href="https://openbible.com">openbible.com</a>')}
+<h2>Books</h2>
+<p>The books are public domain, so no credit is owed. Each is named here with where its text came from.</p>
+{sp_list(SP_BOOKS)}
+<h2>Recorded readings of the Bible</h2>
+<p>The King James Version is read aloud in voices made with Kokoro, an open speech model by hexgrad (Apache 2.0). Avodahsoft made the recordings ahead of time and serves them from audio.avodahsoft.com. The phone keeps recently played chapters so they play again without the internet, and the readings with music play one of the pieces under Music below beneath the voice.</p>
+{credit("Kokoro, the narrators&rsquo; voices", "hexgrad.", 'Apache 2.0 &middot; <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>')}
+<h2>Books read aloud</h2>
+<p>These recordings are by LibriVox volunteers and are in the public domain. No credit is owed; each reader is named anyway.</p>
+{sp_recordings()}
+<h2>Music</h2>
+{sp_music()}
 <h2>Photographs</h2>
-<p>The photographs behind the verse for today are from Unsplash, used under the <a href="https://unsplash.com/license">Unsplash License</a>, by these photographers.</p>
-<ul>
-{"".join(f'  <li><a href="https://unsplash.com/photos/{photo}">{name}</a></li>{chr(10)}' for name, photo in SP_PHOTOS)}</ul>
+<p>The photographs behind the verse for today and the reading plans come from two sources. Neither licence asks for a credit, and each is linked here.</p>
+{credit("Unsplash", "6 photographers.", '<a href="https://unsplash.com/license">Unsplash License</a>')}
+{credit("Pixabay", "74 photographers.", '<a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a>')}
 <h2>Design, type and icons</h2>
 {credit("freud UI Kit", "By strangehelix.bio.", f'{CC_BY_4} &middot; <a href="https://strangehelix.bio">strangehelix.bio</a>')}
-{credit("Urbanist, Literata and Frank Ruhl Libre", "The typefaces of the app.", '<a href="https://openfontlicense.org">SIL Open Font License</a>')}
+{credit("Inter, Literata, EB Garamond, Atkinson Hyperlegible and Frank Ruhl Libre", "The typefaces of the app.", '<a href="https://openfontlicense.org">SIL Open Font License</a>')}
 {credit("Lucide", "The icons.", 'ISC licence &middot; <a href="https://lucide.dev">lucide.dev</a>')}
 <h2>Software</h2>
 <p>Inner Room is built with open-source software, among it React Native and React, Expo, TipTap and the 10tap editor, Reanimated, react-native-svg, react-native-webview, fflate and SQLite. Each is used under its own licence, most under the MIT licence, and SQLite is in the public domain.</p>
