@@ -14,7 +14,7 @@ UPDATED = "2 October 2026"
 YEAR = "2026"
 ASSET_VERSION = "20261104a"
 # Lector ships from the download bucket, not the App Store; the page states the build it links to.
-LECTOR_VERSION = "0.3.1"
+LECTOR_VERSION = "0.3.4"
 LECTOR_SIZE = "253 MB"
 LECTOR_DMG = f"https://download.avodahsoft.com/lector/Lector-{LECTOR_VERSION}.dmg"
 
