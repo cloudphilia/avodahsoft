@@ -4,8 +4,14 @@
     {
       "name": "site-preview",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["/private/tmp/claude-501/-Users-macuser-Desktop-avodahsoft/74bf43ae-8420-40a0-8fe0-9bf1f28fd856/scratchpad/serve.py", "/Users/macuser/Desktop/avodahsoft/public", "8788"],
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-macuser-Desktop-avodahsoft/06806636-4ea9-4b78-a06d-29b6b0cf55fb/scratchpad/serve.py", "/Users/macuser/Desktop/avodahsoft/public", "8788"],
       "port": 8788
+    },
+    {
+      "name": "site-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["wrangler", "dev", "--port", "8787", "--ip", "127.0.0.1", "--local-upstream", "localhost:8787"],
+      "port": 8787
     }
   ]
 }

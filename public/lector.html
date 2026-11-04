@@ -7,8 +7,8 @@
 <meta name="description" content="Lector is a free church presentation app for Mac that runs the whole service — lyrics, slides, videos, the stage screen and the stream — and hears the scripture being preached, so the verse is on the screens the moment it is spoken. Recognition runs on the Mac; nothing leaves the room.">
 <meta name="theme-color" content="#F5F5F2">
 <link rel="canonical" href="https://avodahsoft.com/lector">
-<link rel="icon" href="/favicon.svg?v=20261102a" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261102a">
+<link rel="icon" href="/favicon.svg?v=20261104a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261104a">
 <meta property="og:site_name" content="Avodahsoft">
 <meta property="og:title" content="Lector · The church presenter that listens · Avodahsoft">
 <meta property="og:description" content="Lector is a free church presentation app for Mac that runs the whole service — lyrics, slides, videos, the stage screen and the stream — and hears the scripture being preached, so the verse is on the screens the moment it is spoken. Recognition runs on the Mac; nothing leaves the room.">
@@ -16,12 +16,12 @@
 <meta property="og:url" content="https://avodahsoft.com/lector">
 <meta property="og:image" content="https://avodahsoft.com/img/lector/icon.png">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B0B0C':'#F5F5F2'})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261102a">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Avodahsoft", "url": "https://avodahsoft.com", "email": "hello@avodahsoft.com", "logo": "https://avodahsoft.com/favicon.svg", "description": "Avodahsoft designs and builds software for iPhone, iPad, Mac, Windows and the web: custom development for clients, its own apps on the App Store, app acquisitions and training."}</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261104a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Avodahsoft", "url": "https://avodahsoft.com", "email": "hello@avodahsoft.com", "logo": "https://avodahsoft.com/favicon.svg", "description": "Avodahsoft designs and builds software for iPhone, iPad, Android, Mac, Windows and the web: custom development for clients, its own apps on the App Store, app acquisitions and training."}</script>
 </head>
 <body class="t-lector">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +29,7 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="Avodahsoft home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lf-nav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12805F"/><stop offset="1" stop-color="#08503F"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#lf-nav)"/><circle cx="24" cy="24" r="20.6" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.3"/><path d="M12 9 24 29" transform="translate(9.6 9.2) scale(.6)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#A3E6CF"/><path d="M36 9v12c0 11-8 18-23 19" transform="translate(9.6 9.2) scale(.6)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#fff"/></svg><span class="wm"><b>Avodah</b>soft</span></a>
     <nav class="links" id="site-menu" aria-label="Primary"><span class="nav-pill" aria-hidden="true"></span><a href="/work" aria-current="page" style="--i:0">Apps</a><a href="/services" style="--i:1">Services</a><a href="/studio" style="--i:2">Company</a><a href="/contact" style="--i:3">Contact</a></nav>
+    <button class="theme" type="button" aria-label="Dark appearance" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-cut"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="cut" cx="16.5" cy="7.5" r="6.5" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="8" fill="currentColor" mask="url(#theme-cut)"/><path class="rays" d="M12 1.5v2.2M12 20.3v2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M1.5 12h2.2M20.3 12h2.2M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
   </div>
 </header>
@@ -46,7 +47,7 @@
 
 <section>
   <div class="wrap">
-    <div class="stage reveal"><div class="displays"><div class="plx" data-depth="18"><div class="monitor" style="--d:0"><img src="/img/lector/hero.webp" alt="Lector&rsquo;s operator window on a Sunday: the service down the left, the verses heard in the centre, the projector preview and the transcript on the right" width="1800" height="1129" loading="eager" decoding="async"></div></div></div></div>
+    <div class="stage reveal"><div class="displays"><div class="plx" data-depth="18"><div class="laptop" style="--d:0"><div class="lid"><div class="glass"><img src="/img/lector/hero.webp" alt="Lector&rsquo;s operator window on a Sunday: the service down the left, the verses heard in the centre, the projector preview and the transcript on the right" width="1600" height="1000" loading="eager" decoding="async"></div></div><div class="base"></div></div></div></div></div>
   </div>
 </section>
 
@@ -67,10 +68,10 @@
   <div class="wrap">
     <div class="section-head"><div><p class="kicker reveal">See it work</p><h2 class="words">A Sunday, <em>in four short films.</em></h2></div><p class="lead reveal">Recorded from the app as it runs. The sermon is spoken, the verses are heard, and nothing is staged after the fact.</p></div>
     <ul class="films" data-stagger>
-      <li class="reveal"><div class="monitor film-device"><video playsinline muted loop preload="metadata" poster="/img/lector/hears-the-verse-poster.jpg"><source src="/lector/hears-the-verse.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/hears-the-verse.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Hears the verse." hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button></div><p class="cap"><b>Hears the verse.</b> &ldquo;Turn with me to Romans eight twenty-eight&rdquo; &mdash; and it is on the screens.</p></li>
-      <li class="reveal"><div class="monitor film-device"><video playsinline muted loop preload="metadata" poster="/img/lector/follows-the-reading-poster.jpg"><source src="/lector/follows-the-reading.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/follows-the-reading.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Follows the reading." hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button></div><p class="cap"><b>Follows the reading.</b> The verse being read lights up; the page turns itself.</p></li>
-      <li class="reveal"><div class="monitor film-device"><video playsinline muted loop preload="metadata" poster="/img/lector/quoted-poster.jpg"><source src="/lector/quoted.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/quoted.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Catches a quote." hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button></div><p class="cap"><b>Catches a quote.</b> No chapter and verse said, and Philippians 4:13 is found from its words.</p></li>
-      <li class="reveal"><div class="monitor film-device"><video playsinline muted loop preload="metadata" poster="/img/lector/runs-the-song-poster.jpg"><source src="/lector/runs-the-song.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/runs-the-song.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Runs the song." hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button></div><p class="cap"><b>Runs the song.</b> Lyrics in parts, each slide drawn as the screens will show it.</p></li>
+      <li class="reveal"><div class="window film-device"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Lector</span></div><div class="pane"><video playsinline muted loop preload="metadata" poster="/img/lector/hears-the-verse-poster.jpg"><source src="/lector/hears-the-verse.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/hears-the-verse.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Hears the verse." hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button></div></div><p class="cap"><b>Hears the verse.</b> &ldquo;Turn with me to Romans eight twenty-eight&rdquo; &mdash; and it is on the screens.</p></li>
+      <li class="reveal"><div class="window film-device"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Lector</span></div><div class="pane"><video playsinline muted loop preload="metadata" poster="/img/lector/follows-the-reading-poster.jpg"><source src="/lector/follows-the-reading.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/follows-the-reading.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Follows the reading." hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button></div></div><p class="cap"><b>Follows the reading.</b> The verse being read lights up; the page turns itself.</p></li>
+      <li class="reveal"><div class="window film-device"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Lector</span></div><div class="pane"><video playsinline muted loop preload="metadata" poster="/img/lector/quoted-poster.jpg"><source src="/lector/quoted.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/quoted.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Catches a quote." hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button></div></div><p class="cap"><b>Catches a quote.</b> No chapter and verse said, and Philippians 4:13 is found from its words.</p></li>
+      <li class="reveal"><div class="window film-device"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Lector</span></div><div class="pane"><video playsinline muted loop preload="metadata" poster="/img/lector/runs-the-song-poster.jpg"><source src="/lector/runs-the-song.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/runs-the-song.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Runs the song." hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button></div></div><p class="cap"><b>Runs the song.</b> Lyrics in parts, each slide drawn as the screens will show it.</p></li>
     </ul>
   </div>
 </section>
@@ -87,7 +88,7 @@
 <section class="section alt story">
   <div class="wrap split">
     <div><p class="kicker reveal">Why Lector</p><h2 class="words">The verse should not be late.</h2><div class="copy reveal"><p>Every church has watched a volunteer type a reference while the preacher moves on. Presentation software treats scripture as one more slide to prepare. Lector treats it as something that happens live: it hears the reference, finds the verse and offers it, and the operator&rsquo;s job becomes one keystroke. When the preacher wanders off the plan, the screens still keep up.</p><p>The rest of the service is there too, in one running order: the songs, the announcements, the offering slides, the video. The stage screen shows the speaker the verse, what is next, the notes and a countdown &mdash; on a display, or an iPad on the music stand &mdash; and a phone remote or a Stream Deck drives it from anywhere in the room.</p></div></div>
-    <div class="reveal"><div class="monitor"><img src="/img/lector/bible.webp" alt="Psalm 23 in Lector&rsquo;s Bible tab, with the verses most often read with it underneath" width="1800" height="1129" loading="lazy" decoding="async"></div></div>
+    <div class="reveal"><div class="laptop"><div class="lid"><div class="glass"><img src="/img/lector/bible.webp" alt="Psalm 23 in Lector&rsquo;s Bible tab, with the verses most often read with it underneath" width="1600" height="1000" loading="lazy" decoding="async"></div></div><div class="base"></div></div></div>
   </div>
 </section>
 
@@ -129,7 +130,7 @@
     <div class="cols">
       <div class="about">
         <a class="brand" href="/" aria-label="Avodahsoft home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lf-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12805F"/><stop offset="1" stop-color="#08503F"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#lf-foot)"/><circle cx="24" cy="24" r="20.6" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.3"/><path d="M12 9 24 29" transform="translate(9.6 9.2) scale(.6)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#A3E6CF"/><path d="M36 9v12c0 11-8 18-23 19" transform="translate(9.6 9.2) scale(.6)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#fff"/></svg><span class="wm"><b>Avodah</b>soft</span></a>
-        <p>Avodahsoft designs and builds software for iPhone, iPad, Mac, Windows and the web, for clients and under its own name.</p>
+        <p>Avodahsoft designs and builds software for iPhone, iPad, Android, Mac, Windows and the web, for clients and under its own name.</p>
         <a class="mail" href="mailto:hello@avodahsoft.com">hello@avodahsoft.com</a>
       </div>
       <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/innerroom">Inner Room</a><a href="/work">All apps</a></div>
@@ -139,6 +140,6 @@
     <div class="legal"><span>&copy; <span data-year>2026</span> Avodahsoft. All rights reserved.</span><span>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Android and Google Play are trademarks of Google LLC.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261102a" defer></script>
+<script src="/assets/site.js?v=20261104a" defer></script>
 </body>
 </html>

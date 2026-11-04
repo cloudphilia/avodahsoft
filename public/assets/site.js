@@ -164,6 +164,97 @@
     update();
   }
 
+  // Appearance: the system's, until the visitor picks one with the toggle; the choice is remembered.
+  const toggle = document.querySelector('.theme');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const stored = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
+  const apply = (t) => {
+    root.setAttribute('data-theme', t);
+    if (themeMeta) themeMeta.content = t === 'dark' ? '#0B0B0C' : '#F5F5F2';
+    if (toggle) toggle.setAttribute('aria-pressed', String(t === 'dark'));
+  };
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', next); } catch (e) { /* private mode: still switches */ }
+      if (document.startViewTransition && !still) document.startViewTransition(() => apply(next));
+      else apply(next);
+    });
+  }
+  systemDark.addEventListener('change', (m) => { if (!stored()) apply(m.matches ? 'dark' : 'light'); });
+
+  const fine = window.matchMedia('(pointer: fine)').matches;
+
+  // Stages: a soft light follows the pointer.
+  if (fine && !still) {
+    document.querySelectorAll('.stage').forEach((st) => {
+      const spot = document.createElement('span');
+      spot.className = 'spot';
+      spot.setAttribute('aria-hidden', 'true');
+      st.appendChild(spot);
+      let x = 0, y = 0, queued = false;
+      const draw = () => { queued = false; spot.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+      st.addEventListener('pointermove', (e) => {
+        const r = st.getBoundingClientRect();
+        x = e.clientX - r.left; y = e.clientY - r.top;
+        if (!queued) { queued = true; requestAnimationFrame(draw); }
+      });
+      st.addEventListener('pointerenter', () => st.classList.add('lit'));
+      st.addEventListener('pointerleave', () => st.classList.remove('lit'));
+    });
+  }
+
+  // App tiles lean towards the pointer, at most 4 degrees, and settle back when it leaves.
+  if (fine && !still) {
+    document.querySelectorAll('.tile').forEach((tile) => {
+      let rx = 0, ry = 0, queued = false;
+      const draw = () => { queued = false; tile.style.transform = `perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg)`; };
+      tile.addEventListener('pointermove', (e) => {
+        if (tile.classList.contains('reveal')) return; // still arriving
+        const r = tile.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        rx = (-py * 4).toFixed(2); ry = (px * 4).toFixed(2);
+        tile.classList.add('tilt');
+        if (!queued) { queued = true; requestAnimationFrame(draw); }
+      });
+      tile.addEventListener('pointerleave', () => { tile.classList.remove('tilt'); tile.style.transform = ''; });
+    });
+  }
+
+  // Home, "How we work": while the statement holds still, each promise lights up as it reaches
+  // the middle of the screen, and the line beside them fills.
+  const pin = document.querySelector('.pin');
+  if (pin && !still) {
+    const wide = window.matchMedia('(min-width: 900px)');
+    const steps = [...pin.querySelectorAll('.feature')];
+    const rail = pin.querySelector('.pin-rail');
+    const track = pin.querySelector('.features');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      if (!pin.classList.contains('live')) return;
+      const mid = window.innerHeight * 0.55;
+      const tops = steps.map((el) => el.getBoundingClientRect().top);
+      const box = track.getBoundingClientRect();
+      steps.forEach((el, i) => el.classList.toggle('on', tops[i] < mid));
+      const p = Math.min(1, Math.max(0, (mid - box.top) / box.height));
+      if (rail) rail.style.transform = `scaleY(${p.toFixed(3)})`;
+    };
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    const mode = () => {
+      pin.classList.toggle('live', wide.matches);
+      if (!wide.matches) steps.forEach((el) => el.classList.remove('on'));
+      request();
+    };
+    wide.addEventListener('change', mode);
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    mode();
+  }
+
   // Legal pages: the contents list follows the section being read.
   const toc = document.querySelector('.toc');
   if (toc && 'IntersectionObserver' in window) {

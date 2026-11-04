@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the static pages in ./public. Run `python3 build.py`, then `npx wrangler deploy`."""
-import json, pathlib, re
+import json, pathlib, re, urllib.request
 
 ROOT = pathlib.Path(__file__).parent
 PUB = ROOT / "public"
@@ -12,7 +12,7 @@ APPSTORE = "https://apps.apple.com/app/id6809133057"
 KILOJO_STORE = "https://apps.apple.com/app/id6808453483"
 UPDATED = "2 October 2026"
 YEAR = "2026"
-ASSET_VERSION = "20261102a"
+ASSET_VERSION = "20261104a"
 # Lector ships from the download bucket, not the App Store; the page states the build it links to.
 LECTOR_VERSION = "0.3.1"
 LECTOR_SIZE = "253 MB"
@@ -88,25 +88,70 @@ LOGO = logo("nav")
 NAV = [("/work", "Apps"), ("/services", "Services"), ("/studio", "Company"), ("/contact", "Contact")]
 
 APPS = {
-    "gigpal": {"name": "GigPal", "href": "/gigpal", "icon": "/img/gigpal/icon.png", "live": True, "dark": True,
+    "gigpal": {"name": "GigPal", "href": "/gigpal", "icon": "/img/gigpal/icon.png", "store_id": 6809133057, "live": True, "dark": True,
                "tagline": "The practice room in your pocket.", "shot": ("/img/gigpal/chords.png", "GigPal following the chords of a song")},
-    "kilojo": {"name": "Kilojo", "href": "/kilojo", "icon": "/img/kilojo/icon.png", "live": True, "dark": False,
+    "kilojo": {"name": "Kilojo", "href": "/kilojo", "icon": "/img/kilojo/icon.png", "store_id": 6808453483, "live": True, "dark": False,
                "tagline": "A food diary that reads your plate.", "shot": ("/img/kilojo/2-snap-your-meal.png", "Kilojo photographing a meal")},
-    "papersuite": {"name": "PaperSuite", "href": "/papersuite", "icon": "/img/papersuite/icon.png", "live": False, "dark": False,
+    "papersuite": {"name": "PaperSuite", "href": "/papersuite", "icon": "/img/papersuite/icon.png", "store_id": 6819472566, "soon": "is coming to iPhone and iPad", "live": False, "dark": False,
                    "tagline": "Every document, in one place.", "shot": ("/img/papersuite/03-notes.png", "PaperSuite notes: due today, pinned and today&rsquo;s reminders")},
     "lector": {"name": "Lector", "href": "/lector", "icon": "/img/lector/icon.png", "live": True, "where": "download", "dark": True,
                "tagline": "The church presenter that listens.", "screen": ("/img/lector/projector.png", "Romans 8:28 on the projector in Lector&rsquo;s Gold Leaf theme")},
     # No screens yet: until there are, the app is shown by the verse it is named for.
-    "innerroom": {"name": "Inner Room", "href": "/innerroom", "icon": "/img/innerroom/icon.png", "live": False, "dark": True,
+    "innerroom": {"name": "Inner Room", "href": "/innerroom", "icon": "/img/innerroom/icon.png", "soon": "is coming to iPhone and Android", "live": False, "dark": True,
                     "tagline": "A quiet place to read, pray and listen.",
                     "verse": ("But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret.", "Matthew 6:6, King James Version")},
 }
 
 
+# Before first paint: mark the page as scripted and apply the remembered or system appearance,
+# so a dark page never flashes light.
+THEME_JS = "<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B0B0C':'#F5F5F2'})()</script>"
+
+# Which apps are on the App Store is asked of Apple at every build, so the badges, buttons and counts
+# follow the store on their own. The last answer is kept in appstore.json for a build with no internet.
+DEVELOPER_ID = 6806029749
+STORE_CACHE = ROOT / "appstore.json"
+
+
+def store_apps():
+    try:
+        url = f"https://itunes.apple.com/lookup?id={DEVELOPER_ID}&entity=software&country=au&limit=200"
+        with urllib.request.urlopen(url, timeout=10) as r:
+            found = sorted(x["trackId"] for x in json.load(r)["results"] if x.get("wrapperType") == "software")
+        if found:
+            STORE_CACHE.write_text(json.dumps(found) + "\n")
+            return found
+    except Exception as e:
+        print("App Store lookup failed, using appstore.json:", e)
+    return json.loads(STORE_CACHE.read_text()) if STORE_CACHE.is_file() else [a["store_id"] for a in APPS.values() if a.get("live") and "store_id" in a]
+
+
+STORE_IDS = store_apps()
+for _a in APPS.values():
+    if "store_id" in _a:
+        _a["live"] = _a["store_id"] in STORE_IDS
+        _a["store"] = f"https://apps.apple.com/app/id{_a['store_id']}"
+
+
+def listing(names):
+    names = list(names)
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+ON_STORE = [a["name"] for a in APPS.values() if a["live"] and a.get("where", "store") == "store"]
+AVAILABLE = [a["name"] for a in APPS.values() if a["live"]]
+SOON = [a for a in APPS.values() if not a["live"]]
+PLATFORMS = ["iPhone", "iPad", "Android", "Mac", "Windows", "the web"]
+# "GigPal, Kilojo and PaperSuite are on the App Store, Lector is a free download for Mac, and Inner Room is coming to iPhone and Android."
+APPS_NOW = listing([f'{listing(ON_STORE)} {"is" if len(ON_STORE) == 1 else "are"} on the App Store']
+                   + [f'{a["name"]} is a free download for Mac' for a in APPS.values() if a["live"] and a.get("where") == "download"]
+                   + [f'{a["name"]} {a["soon"]}' for a in SOON])
+
+
 def head(title, desc, path, image, theme="", extra=""):
     full = title if "Avodahsoft" in title else f"{title} · Avodahsoft"
     ld = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Avodahsoft", "url": SITE, "email": MAIL, "logo": f"{SITE}/favicon.svg",
-                     "description": "Avodahsoft designs and builds software for iPhone, iPad, Mac, Windows and the web: custom development for clients, its own apps on the App Store, app acquisitions and training."})
+                     "description": "Avodahsoft designs and builds software for iPhone, iPad, Android, Mac, Windows and the web: custom development for clients, its own apps on the App Store, app acquisitions and training."})
     body = f' class="{theme}"' if theme else ""
     return f'''<!doctype html>
 <html lang="en">
@@ -126,7 +171,7 @@ def head(title, desc, path, image, theme="", extra=""):
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}{image}">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.classList.add('js')</script>
+{THEME_JS}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">{extra}
@@ -147,6 +192,7 @@ def nav(current):
   <div class="wrap">
     <a class="brand" href="/" aria-label="Avodahsoft home">{LOGO}<span class="wm"><b>Avodah</b>soft</span></a>
     <nav class="links" id="site-menu" aria-label="Primary"><span class="nav-pill" aria-hidden="true"></span>{"".join(items)}</nav>
+    <button class="theme" type="button" aria-label="Dark appearance" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-cut"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="cut" cx="16.5" cy="7.5" r="6.5" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="8" fill="currentColor" mask="url(#theme-cut)"/><path class="rays" d="M12 1.5v2.2M12 20.3v2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M1.5 12h2.2M20.3 12h2.2M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
   </div>
 </header>
@@ -159,7 +205,7 @@ FOOT = f'''</main>
     <div class="cols">
       <div class="about">
         <a class="brand" href="/" aria-label="Avodahsoft home">{logo("foot")}<span class="wm"><b>Avodah</b>soft</span></a>
-        <p>Avodahsoft designs and builds software for iPhone, iPad, Mac, Windows and the web, for clients and under its own name.</p>
+        <p>Avodahsoft designs and builds software for iPhone, iPad, Android, Mac, Windows and the web, for clients and under its own name.</p>
         <a class="mail" href="mailto:{MAIL}">{MAIL}</a>
       </div>
       <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/innerroom">Inner Room</a><a href="/work">All apps</a></div>
@@ -213,8 +259,11 @@ def phone(src, alt="", eager=False, d=None, first=False):
 
 
 def mac(src, alt="", eager=False, d=None):
+    """A desktop app's screen in a MacBook: the lid with its notch, then the base."""
     style = f' style="--d:{d}"' if d is not None else ""
-    return f'<div class="monitor"{style}><img src="{src}" alt="{alt}" width="1800" height="1129" loading="{"eager" if eager else "lazy"}" decoding="async"></div>'
+    return (f'<div class="laptop"{style}><div class="lid"><div class="glass"><img src="{src}" alt="{alt}" width="1600" height="1000" '
+            f'loading="{"eager" if eager else "lazy"}" decoding="async"></div></div><div class="base"></div></div>')
+
 
 
 def phones(left, centre, right):
@@ -342,8 +391,8 @@ def closing(kicker, title, lead, actions):
 def offers(cls=""):
     """What Avodahsoft does: client work, its own products and acquisitions first, then training."""
     return f'''<div class="offers{" " + cls if cls else ""}" data-stagger>
-      <a class="offer reveal" href="/services#build"><span class="n">01</span><div><h3>Custom software development</h3><p>We design and engineer apps for iPhone, iPad, Mac, Windows and the web: product strategy, interface design, engineering, backend services and App Store release. Every engagement has a written scope, a fixed price and a working build every week.</p>{more("Start a project")}</div></a>
-      <a class="offer reveal" href="/work"><span class="n">02</span><div><h3>Our products</h3><p>We publish our own apps on the App Store. GigPal, Kilojo and Lector are available now, and PaperSuite and Inner Room are on the way. Each is designed, built and supported in-house, to the same standard as our client work.</p>{more("View our apps")}</div></a>
+      <a class="offer reveal" href="/services#build"><span class="n">01</span><div><h3>Custom software development</h3><p>We design and engineer apps for iPhone, iPad, Android, Mac, Windows and the web: product strategy, interface design, engineering, backend services and App Store release. Every engagement has a written scope, a fixed price and a working build every week.</p>{more("Start a project")}</div></a>
+      <a class="offer reveal" href="/work"><span class="n">02</span><div><h3>Our products</h3><p>We publish our own apps on the App Store. {listing(AVAILABLE)} are available now{", and " + listing(a["name"] for a in SOON) + (" is" if len(SOON) == 1 else " are") + " on the way" if SOON else ""}. Each is designed, built and supported in-house, to the same standard as our client work.</p>{more("View our apps")}</div></a>
       <a class="offer reveal" href="/services#acquire"><span class="n">03</span><div><h3>App acquisitions</h3><p>Our apps are available to acquire, in whole or in part. Each sale includes the codebase, documentation, store listings and revenue history where it exists, with a managed transition for existing users.</p>{more("Enquire about acquisitions")}</div></a>
     </div>
     <a class="learn reveal" href="/services#training"><span class="n">04</span><div><h3>Training</h3><p>Practical training in app development for individuals and teams, taught from production apps: design, engineering and App Store release.</p></div>{more("Ask about training")}</a>'''
@@ -356,7 +405,7 @@ HOME = f'''
     <p class="kicker reveal">Our work is our service.</p>
     <h1 class="display words">We design, build and ship software.</h1>
     <div class="hero-row">
-      <p class="lead reveal" style="--i:2">Avodahsoft is a software company working across iPhone, iPad, Mac, Windows and the web. We build products for clients, publish our own apps on the App Store, and offer them for acquisition.</p>
+      <p class="lead reveal" style="--i:2">Avodahsoft is a software company working across iPhone, iPad, Android, Mac, Windows and the web. We build products for clients, publish our own apps on the App Store, and offer them for acquisition.</p>
       <div class="actions reveal" style="--i:3"><a class="btn btn-dark" href="/contact?topic=New%20project">Start a project {ARR}</a><a class="btn btn-line" href="/work">View our apps</a></div>
     </div>
   </div>
@@ -365,7 +414,7 @@ HOME = f'''
 <section>
   <div class="wrap">
     {stage(phones(("/img/gigpal/library.png", "GigPal library screen"), ("/img/gigpal/chords.png", "GigPal chord view following a song"), ("/img/gigpal/mixer.png", "GigPal stem mixer with vocals, piano, bass, drums and other")), app="gigpal", theme="t-gigpal")}
-    {facts(("2", "apps available on the App Store"), ("5", "products designed and built in-house"), ("5", "platforms: iPhone, iPad, Mac, Windows and the web"), ("End to end", "from first design to App Store release"))}
+    {facts((str(len(STORE_IDS)), "apps available on the App Store" if len(STORE_IDS) != 1 else "app available on the App Store"), (str(len(APPS)), "products designed and built in-house"), (str(len(PLATFORMS)), "platforms: " + listing(PLATFORMS)), ("End to end", "from first design to App Store release"))}
   </div>
 </section>
 
@@ -378,7 +427,7 @@ HOME = f'''
 
 <section class="section flush-top">
   <div class="wrap">
-    {section_head("Products", "Our apps. <em>Designed and built in-house.</em>", "GigPal and Kilojo are on the App Store, Lector is a free download for Mac, PaperSuite is in App Review, and Inner Room is coming to iPhone and Android.")}
+    {section_head("Products", "Our apps. <em>Designed and built in-house.</em>", APPS_NOW + ".")}
     <div class="tiles" data-stagger>
       {tile("gigpal", "Split any song into vocals, piano, bass, drums and more, follow the chords as they play, change key and tempo, and rehearse with a metronome, tuner and recorder.")}
       {tile("kilojo", "Photograph a meal for calories and macros, scan a barcode for the manufacturer&rsquo;s figures, or enter it by hand. Every number stays editable.")}
@@ -391,9 +440,13 @@ HOME = f'''
 
 <section class="section alt">
   <div class="wrap">
+    <div class="pin">
+    <div class="pin-head">
     <p class="kicker reveal">How we work</p>
     <p class="statement words">A written scope. A working build every week. <em>Everything handed over at the end.</em></p>
     <p class="lead reveal statement-lead">Every engagement follows the same process, whether the product is ours or yours.</p>
+    </div>
+    <div class="pin-steps"><span class="pin-rail" aria-hidden="true"></span>
     {features(
         ("mail", "Direct access", "You deal directly with engineering, without account managers or intermediaries, so decisions are quick and nothing is lost in translation."),
         ("build", "Fixed scope and price", "Screens, states and exclusions are agreed in writing before work begins. The price changes only if the scope does, and only with your approval."),
@@ -401,11 +454,13 @@ HOME = f'''
         ("hand", "Full ownership", "You own the code, accounts and signing keys, with documentation thorough enough for any developer to continue the work."),
         cls="four")}
     <p class="reveal">{more("Our process", "/services")}</p>
+    </div>
+    </div>
   </div>
 </section>
 {closing("Contact", "Have a project in mind? <em>Let&rsquo;s talk.</em>", "New products, acquisitions, training or support. Every enquiry receives a considered reply, usually within one business day.", f'<a class="btn btn-dark" href="/contact">Get in touch {ARR}</a><a class="btn btn-line" href="mailto:{MAIL}">{MAIL}</a>')}
 '''
-page("/", "Avodahsoft · Software for iPhone, iPad, Mac, Windows and the web", "Avodahsoft is a software company. We design and build apps for clients, publish our own on the App Store (GigPal, Kilojo, PaperSuite, Lector and Inner Room), and offer them for acquisition.", HOME)
+page("/", "Avodahsoft · Software for iPhone, iPad, Android, Mac, Windows and the web", "Avodahsoft is a software company. We design and build apps for clients, publish our own on the App Store (GigPal, Kilojo, PaperSuite, Lector and Inner Room), and offer them for acquisition.", HOME)
 
 # ---------------------------------------------------------------- gigpal
 GIGPAL = f'''{app_hero("gigpal", "Practice like the band is in the room.",
@@ -525,10 +580,10 @@ LECTOR = f'''{app_hero("lector", "The church presenter that listens.",
   <div class="wrap">
     {section_head("See it work", "A Sunday, <em>in four short films.</em>", "Recorded from the app as it runs. The sermon is spoken, the verses are heard, and nothing is staged after the fact.")}
     <ul class="films" data-stagger>
-      <li class="reveal"><div class="monitor film-device"><video playsinline muted loop preload="metadata" poster="/img/lector/hears-the-verse-poster.jpg"><source src="/lector/hears-the-verse.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/hears-the-verse.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Hears the verse." hidden>{I["play"]}</button></div><p class="cap"><b>Hears the verse.</b> &ldquo;Turn with me to Romans eight twenty-eight&rdquo; &mdash; and it is on the screens.</p></li>
-      <li class="reveal"><div class="monitor film-device"><video playsinline muted loop preload="metadata" poster="/img/lector/follows-the-reading-poster.jpg"><source src="/lector/follows-the-reading.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/follows-the-reading.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Follows the reading." hidden>{I["play"]}</button></div><p class="cap"><b>Follows the reading.</b> The verse being read lights up; the page turns itself.</p></li>
-      <li class="reveal"><div class="monitor film-device"><video playsinline muted loop preload="metadata" poster="/img/lector/quoted-poster.jpg"><source src="/lector/quoted.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/quoted.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Catches a quote." hidden>{I["play"]}</button></div><p class="cap"><b>Catches a quote.</b> No chapter and verse said, and Philippians 4:13 is found from its words.</p></li>
-      <li class="reveal"><div class="monitor film-device"><video playsinline muted loop preload="metadata" poster="/img/lector/runs-the-song-poster.jpg"><source src="/lector/runs-the-song.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/runs-the-song.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Runs the song." hidden>{I["play"]}</button></div><p class="cap"><b>Runs the song.</b> Lyrics in parts, each slide drawn as the screens will show it.</p></li>
+      <li class="reveal"><div class="window film-device"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Lector</span></div><div class="pane"><video playsinline muted loop preload="metadata" poster="/img/lector/hears-the-verse-poster.jpg"><source src="/lector/hears-the-verse.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/hears-the-verse.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Hears the verse." hidden>{I["play"]}</button></div></div><p class="cap"><b>Hears the verse.</b> &ldquo;Turn with me to Romans eight twenty-eight&rdquo; &mdash; and it is on the screens.</p></li>
+      <li class="reveal"><div class="window film-device"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Lector</span></div><div class="pane"><video playsinline muted loop preload="metadata" poster="/img/lector/follows-the-reading-poster.jpg"><source src="/lector/follows-the-reading.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/follows-the-reading.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Follows the reading." hidden>{I["play"]}</button></div></div><p class="cap"><b>Follows the reading.</b> The verse being read lights up; the page turns itself.</p></li>
+      <li class="reveal"><div class="window film-device"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Lector</span></div><div class="pane"><video playsinline muted loop preload="metadata" poster="/img/lector/quoted-poster.jpg"><source src="/lector/quoted.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/quoted.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Catches a quote." hidden>{I["play"]}</button></div></div><p class="cap"><b>Catches a quote.</b> No chapter and verse said, and Philippians 4:13 is found from its words.</p></li>
+      <li class="reveal"><div class="window film-device"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Lector</span></div><div class="pane"><video playsinline muted loop preload="metadata" poster="/img/lector/runs-the-song-poster.jpg"><source src="/lector/runs-the-song.mp4" type="video/mp4">Your browser cannot play this film. <a href="/lector/runs-the-song.mp4">Open it directly.</a></video><button class="play" type="button" aria-label="Play: Runs the song." hidden>{I["play"]}</button></div></div><p class="cap"><b>Runs the song.</b> Lyrics in parts, each slide drawn as the screens will show it.</p></li>
     </ul>
   </div>
 </section>
@@ -571,7 +626,7 @@ page("/lector", "Lector · The church presenter that listens", "Lector is a free
 # ---------------------------------------------------------------- papersuite
 PAPERSUITE = f'''{app_hero("papersuite", "Every document, in one place.",
     "Write the note. Scan the page, fill in the form, sign the PDF, and ask your own notes what you said last month. Set the reminder beside it, and keep your habits there too. PaperSuite holds every document in one place, on your iPhone and iPad.",
-    f'<a class="btn btn-dark" href="/contact?topic=PaperSuite">Notify me at launch {ARR}</a><a class="btn btn-line" href="#features">What it does</a>', ["iPhone", "iPad"])}
+    (f'<a class="btn btn-dark btn-store" href="{APPS["papersuite"]["store"]}">{I["apple"]} Download on the App Store</a>' if APPS["papersuite"]["live"] else f'<a class="btn btn-dark" href="/contact?topic=PaperSuite">Notify me at launch {ARR}</a>') + '<a class="btn btn-line" href="#features">What it does</a>', ["iPhone", "iPad"])}
 
 <section>
   <div class="wrap">
@@ -609,7 +664,7 @@ PAPERSUITE = f'''{app_hero("papersuite", "Every document, in one place.",
     check_list(["No account needed. Sign in with Apple only if you want your notes and habits backed up and on your other devices.", "No advertising, no analytics, no tracking software of any kind.", "Scans, photos, PDFs and signatures stay on the phone, and are shared only when you choose to share them.", "Ask AI asks your permission before anything is sent, and sends only what that question needs."]),
     f'<a class="btn btn-dark" href="/contact?topic=PaperSuite">Ask about PaperSuite {ARR}</a><a class="btn btn-line" href="/papersuite/privacy">Privacy policy</a>')}
 '''
-page("/papersuite", "PaperSuite · Every document, in one place", "PaperSuite is an app for iPhone and iPad for everything on paper: notes with photos and reminders, document scanning, filling in, signing, merging and converting PDFs, questions answered from your own notes, and habits with streaks. Coming soon.", PAPERSUITE, current="/work", image="/img/papersuite/icon.png", theme="t-papersuite")
+page("/papersuite", "PaperSuite · Every document, in one place", "PaperSuite is an app for iPhone and iPad for everything on paper: notes with photos and reminders, document scanning, filling in, signing, merging and converting PDFs, questions answered from your own notes, and habits with streaks. " + ("Available on the App Store." if APPS["papersuite"]["live"] else "Coming soon."), PAPERSUITE, current="/work", image="/img/papersuite/icon.png", theme="t-papersuite")
 
 # ---------------------------------------------------------------- kilojo
 KILOJO = f'''{app_hero("kilojo", "A food diary that reads your plate.",
@@ -759,7 +814,7 @@ WORK = f'''
 </section>
 {closing("Custom development", "Need an app <em>built to this standard?</em>", "The process behind our own products is available for yours. And if one of these apps is the product you need, it may be available to acquire.", f'<a class="btn btn-dark" href="/contact?topic=New%20project">Start a project {ARR}</a><a class="btn btn-line" href="/contact?topic=Acquisition">Enquire about acquisitions</a>')}
 '''
-page("/work", "Apps", "The apps Avodahsoft designs, builds and publishes: GigPal and Kilojo on the App Store, Lector free for Mac, PaperSuite in App Review, and Inner Room coming to iPhone and Android.", WORK, current="/work")
+page("/work", "Apps", "The apps Avodahsoft designs, builds and publishes. " + APPS_NOW + ".", WORK, current="/work")
 
 # ---------------------------------------------------------------- services
 SERVICES = f'''
@@ -776,7 +831,7 @@ SERVICES = f'''
     <div><p class="kicker reveal">Custom software development</p><h2 class="words" style="margin-top:20px">Your product, <em>designed and built end to end.</em></h2></div>
     <div>
       <p class="lead reveal">We partner with founders and businesses to take an idea from first design to App Store release. Every engagement has a written scope, a fixed price and a working build every week.</p>
-      <div class="reveal" style="margin-top:36px">{check_list(["Product strategy and interface design", "Apps for iPhone, iPad, Mac, Windows and the web", "Accounts, sync, subscriptions and payments", "App Store submission, privacy disclosures and review", "Documented handover of code, accounts and signing keys"])}</div>
+      <div class="reveal" style="margin-top:36px">{check_list(["Product strategy and interface design", "Apps for iPhone, iPad, Android, Mac, Windows and the web", "Accounts, sync, subscriptions and payments", "App Store submission, privacy disclosures and review", "Documented handover of code, accounts and signing keys"])}</div>
       <div class="actions reveal" style="margin-top:40px"><a class="btn btn-dark" href="/contact?topic=New%20project">Start a project {ARR}</a></div>
     </div>
   </div>
@@ -817,7 +872,7 @@ SERVICES = f'''
 </section>
 {closing("Get started", "Tell us about <em>your project.</em>", "Share the idea, the audience and the timeline. We will reply with a clear view of scope, cost and fit.", f'<a class="btn btn-dark" href="/contact?topic=New%20project">Start a project {ARR}</a><a class="btn btn-line" href="mailto:{MAIL}">{MAIL}</a>')}
 '''
-page("/services", "Services", "Custom software development for iPhone, iPad, Mac, Windows and the web, app acquisitions, and practical training in app development. Written scope, fixed price, weekly builds and full handover.", SERVICES, current="/services")
+page("/services", "Services", "Custom software development for iPhone, iPad, Android, Mac, Windows and the web, app acquisitions, and practical training in app development. Written scope, fixed price, weekly builds and full handover.", SERVICES, current="/services")
 
 # ---------------------------------------------------------------- company (/studio)
 STUDIO = f'''
@@ -826,7 +881,7 @@ STUDIO = f'''
     <div>
       <p class="kicker reveal">Company</p>
       <h1 class="words">Our work is <em>our service.</em></h1>
-      <p class="lead reveal" style="--i:2">Avodah is an old word that means both work and service, and it is how we build: every app made with care for the people who rely on it, and looked after for years. We design and build for iPhone, iPad, Mac, Windows and the web, for clients and under our own name; we offer our apps for acquisition, and we teach people to build their own.</p>
+      <p class="lead reveal" style="--i:2">Avodah is an old word that means both work and service, and it is how we build: every app made with care for the people who rely on it, and looked after for years. We design and build for iPhone, iPad, Android, Mac, Windows and the web, for clients and under our own name; we offer our apps for acquisition, and we teach people to build their own.</p>
     </div>
     <div class="brand-panel dark reveal" aria-hidden="true">
       {logo("panel")}
@@ -856,7 +911,7 @@ STUDIO = f'''
 </section>
 {closing("Contact", "Work <em>with us.</em>", "New products, acquisitions or training. Tell us what you have in mind and you will receive a considered reply, usually within one business day.", f'<a class="btn btn-dark" href="/contact">Get in touch {ARR}</a><a class="btn btn-line" href="/services">Our services</a>')}
 '''
-page("/studio", "Company", "Avodahsoft is a software company that designs and builds apps for iPhone, iPad, Mac, Windows and the web, for clients and under its own name.", STUDIO, current="/studio")
+page("/studio", "Company", "Avodahsoft is a software company that designs and builds apps for iPhone, iPad, Android, Mac, Windows and the web, for clients and under its own name.", STUDIO, current="/studio")
 
 # ---------------------------------------------------------------- contact
 CONTACT = f'''

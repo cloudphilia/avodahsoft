@@ -7,6 +7,10 @@ links, the app pages, privacy and terms pages, the contact form, auth links).
 
 ## Status
 
+**2026-11-04, built, not committed or deployed:** MacBook frame for Lector (`.laptop`, lid opens on arrival) in the hero, tile and story; films in macOS windows (`.window`); dark mode (system plus nav toggle, `html[data-theme]`, set in `<head>` before paint); GigPal phones fan out, pointer light on stages, `@view-transition`; pinned "How we work" on home (wide screens with motion); tiles tilt towards the pointer. Checked with playwright-cli: 12 pages at 1440 and 375, light and dark, no overflow, console clean, 60 fps scrolling. Waiting on Samuel's go-ahead to commit and deploy.
+
+**2026-11-04, App Store auto-counts (same batch):** `build.py` asks Apple at build time (iTunes lookup, developer 6806029749) which apps are live and caches the ids in `appstore.json`; that drives the chips, store buttons, the facts (on the App Store / products / platforms) and the "available now / on the way" lines. Android is in every platform list. A new app going live shows after the next `python3 build.py` and deploy.
+
 - [x] Read the whole codebase (below)
 - [x] Looked at apple.com and awwwards.com/websites/technology for direction
 - [x] Looked at siteinspire corporate, culturedcode.com/things (closest match: indie Apple
