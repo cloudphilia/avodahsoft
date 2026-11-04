@@ -364,9 +364,10 @@ def story(kicker, title, body, media):
 </section>'''
 
 
-def trust(title, body, actions, kicker="Privacy"):
+def trust(title, body, actions, kicker="Privacy", flush=True):
+    """`flush=False` after an alternate (tinted) section, so the panel keeps the section's space above it."""
     return f'''
-<section class="section flush-top">
+<section class="section{" flush-top" if flush else ""}">
   <div class="wrap">
     <div class="panel trust reveal">
       <div><p class="kicker">{kicker}</p><h2>{title}</h2></div>
@@ -737,29 +738,39 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
   <div class="wrap">
     {section_head("Read and study", "The Bible, <em>down to the original words.</em>", "Four Bibles are built in and work anywhere. Beneath the English, the Hebrew and Greek are there for anyone who wants to look closer.")}
     {features(
-        ("book", "Four Bibles, offline", "The King James Version, the Berean Standard Bible, the World English Bible and the American Standard Version. Search them, highlight, bookmark, and keep a note on any verse."),
+        ("book", "Four Bibles, offline", "The King James, Berean Standard, World English and American Standard, each with its publisher&rsquo;s own marks, such as the translators&rsquo; italics in the King James and the words of Jesus in red, if you want them. Search, highlight, bookmark and keep a note on any verse."),
         ("type", "The original words", "Open a verse word by word in Hebrew, Aramaic or Greek, with how each word sounds, what it means and its grammar in plain words. Brown-Driver-Briggs, Strong&rsquo;s and Abbott-Smith are a tap away."),
         ("link", "Cross-references", "Every verse leads to the passages that speak to it, from OpenBible.info&rsquo;s cross-references, all on the phone."),
-        ("sunrise", "Morning and Evening", "Charles Spurgeon&rsquo;s readings for every morning and evening of the year, and reading plans such as the Bible in a year, or one you make yourself."),
-        ("headphones", "Listen", "Hear the King James read by a recorded voice, with or without music and each verse lit as it is read, listen to classic Christian books read aloud, or let the phone read any of the Bibles aloud."),
+        ("calendar", "Morning and Evening", "Charles Spurgeon&rsquo;s readings for every morning and evening of the year, and reading plans such as the Bible in a year, or one you make yourself."),
+        ("headphones", "Listen", "Hear the King James read by a recorded voice, with or without music, each verse lit as it is read. It moves on to the next chapter by itself and keeps playing with the screen locked."),
         ("globe", "More translations online", "Modern translations from YouVersion, and the New Living Translation from Tyndale, are read live with each publisher&rsquo;s notice and never stored on the phone."))}
   </div>
 </section>
 
 <section class="section alt">
   <div class="wrap">
-    {section_head("Pray and keep", "Your prayers, <em>and the answers.</em>", "Notes, prayers, declarations and fasts in one place, kept on your phone and backed up with it.")}
+    {section_head("Library", "Books and commentaries, <em>when you want them.</em>", "Each one is downloaded only when you choose it, and stays on the phone to read without the internet.")}
     {features(
-        ("lyrics", "Notes and journal", "Study notes, sermon notes and a journal, linked to the verses they mention. Record a voice note straight into a note or a prayer."),
-        ("heart", "Prayer", "Prayer lists for yourself, your family, work, church and nation. Mark a prayer answered with what happened, and look back on every answer together."),
-        ("voice", "Declarations", "Your own declarations with the Scriptures behind them, one at a time in large type, or read aloud by the phone."),
-        ("timer", "Fasting", "Choose the kind of fast, its length, purpose and prayer points, or start from the Daniel or Esther fast. A short health note comes first."),
-        ("leaf", "Meditation", "One verse on the screen, read slowly with a different word stressed each time, a quiet timer, and a place to write what you notice."),
-        ("calendar", "Memorising", "Learn verses by heart from their first letters or with gaps to fill, each one coming back for review as you learn it."))}
+        ("learn", "16 commentaries", "Matthew Henry, Spurgeon&rsquo;s Treasury of David, Calvin, Keil and Delitzsch, Lightfoot, the Tyndale study notes and more, beside the chapter you are reading. The search in Bible resources finds one even when its name is misspelt."),
+        ("list", "Classic Christian books", "39 books by writers such as Andrew Murray, E. M. Bounds and Smith Wigglesworth, 22 of them also read aloud by LibriVox volunteers."),
+        ("play", "BibleProject videos", "BibleProject&rsquo;s short animated overview of each book of the Bible, offered as you start the book and played in YouTube&rsquo;s own player."))}
   </div>
 </section>
 
 <section class="section">
+  <div class="wrap">
+    {section_head("Pray and keep", "Your prayers, <em>and the answers.</em>", "Notes, prayers, declarations and fasts in one place, kept on your phone and backed up with it.")}
+    {features(
+        ("sunrise", "Quiet time", "A daily quiet time: worship, a passage of Scripture, and room to write what it said to you."),
+        ("lyrics", "Notes and journal", "Study notes, sermon notes and a journal, linked to the verses they mention. Record a voice note straight into a note or a prayer."),
+        ("heart", "Prayer", "Prayer points for yourself, your family, work, church and nation. Mark a prayer answered with what happened, and look back on every answer together."),
+        ("voice", "Declarations", "Your own declarations with the Scriptures behind them, one at a time in large type, or read aloud by the phone."),
+        ("timer", "Fasting", "Choose the kind of fast, its length, purpose and prayer points, or start from the Daniel or Esther fast. A short health note comes first."),
+        ("leaf", "Bible study and memorising", "Dwell on one verse at a time, a different word stressed with each tap, with a quiet timer and a place to write. Learn verses by heart from their first letters or with gaps to fill."))}
+  </div>
+</section>
+
+<section class="section alt">
   <div class="wrap">
     {section_head("Sermons and reminders", "Every sermon, <em>with your notes in it.</em>")}
     {features(
@@ -770,16 +781,17 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
 </section>
 {trust("Private by design. <em>Yours, on your phone.</em>",
     check_list(["Free, with no ads, no account, no subscription and nothing to buy.", "What you write stays on your phone. Avodahsoft never receives it.", "No analytics, no crash reporting and no tracking of any kind.", "Backed up with your phone to your own iCloud or Google account, and exported to one file whenever you want.", "A Face ID, Touch ID or fingerprint lock, if you want one.", "Online Bibles, sermons and searches send only what each one needs, and the privacy policy says exactly what."]),
-    '<a class="btn btn-line" href="/innerroom/privacy">Privacy policy</a><a class="btn btn-line" href="/innerroom/credits">Credits and licences</a>')}
+    '<a class="btn btn-line" href="/innerroom/privacy">Privacy policy</a><a class="btn btn-line" href="/innerroom/credits">Credits and licences</a>', flush=False)}
 <section class="section">
   <div class="wrap">
     {section_head("Specifications", "What you <em>need to know.</em>")}
     <dl class="specs reveal">
       <div><dt>Price</dt><dd>Free. No ads, no account, no subscription and no in-app purchases.</dd></div>
       <div><dt>Devices</dt><dd>iPhone and Android phones.</dd></div>
-      <div><dt>Bibles included</dt><dd>King James, Berean Standard, World English and American Standard, all offline. More translations online from YouVersion and Tyndale.</dd></div>
+      <div><dt>Bibles included</dt><dd>King James, Berean Standard, World English and American Standard, all offline. The translators&rsquo; italics in the King James and American Standard, and the words of Jesus in red, as a setting, in the King James, World English and Berean Standard. More translations online from YouVersion and Tyndale.</dd></div>
       <div><dt>Study</dt><dd>Hebrew, Aramaic and Greek word by word, with Brown-Driver-Briggs, Strong&rsquo;s, Abbott-Smith and OpenBible.info&rsquo;s cross-references.</dd></div>
       <div><dt>Daily reading</dt><dd>Spurgeon&rsquo;s Morning and Evening, reading plans, and your own plans.</dd></div>
+      <div><dt>Library</dt><dd>16 commentaries and 39 classic Christian books, 22 of them read aloud, each downloaded when you want it.</dd></div>
       <div><dt>Backups</dt><dd>Daily, with the phone&rsquo;s own iCloud or Google backup, and an export to one file at any time.</dd></div>
       <div><dt>Language</dt><dd>English.</dd></div>
       <div><dt>Support</dt><dd><a href="mailto:{SUPPORT}">{SUPPORT}</a></dd></div>
@@ -1271,7 +1283,7 @@ legal_page("/lector/privacy", "Lector", "privacy", "Lector runs on your computer
 # ---------------------------------------------------------------- inner room legal
 # Every statement below is read from the app (~/Desktop/InnerRoom, checked 2026-11-02) and its search Worker
 # (server/secretplace-api): change this page when either changes what it sends or keeps.
-INNERROOM_UPDATED = "2 November 2026"
+INNERROOM_UPDATED = "5 November 2026"
 SP_PRIVACY = f"""
 <p class="meta">Last updated {INNERROOM_UPDATED} &middot; Inner Room for iPhone and Android &middot; Made by Avodahsoft, Australia</p>
 <div class="callout"><b>In one paragraph.</b> Inner Room keeps what you write on your phone. There is no account, no advertising, no analytics and no tracking, and Avodahsoft never receives your notes, prayers or anything else you keep in the app. Some features use the internet: online Bibles, recorded readings and music, books and commentaries you download, sermons, podcasts and a YouTube search. They ask only for what they need, and nothing they send identifies you. Only the YouTube search keeps anything on Avodahsoft&rsquo;s servers, and what it keeps is never linked to you. This page says what each feature sends, to whom, and how long anything is kept.</div>
@@ -1285,7 +1297,7 @@ SP_PRIVACY = f"""
   <li><b>Your first name and picture,</b> if you give them, for the greeting each day. A picture is one you choose from your photos.</li>
   <li><b>Voice notes.</b> The microphone is used only while you record a voice note, after you press record. The recording is saved as a file on your phone and is never uploaded.</li>
   <li><b>Verse pictures.</b> A photo you choose for a verse picture is copied into the app on your phone, and only the last one is kept.</li>
-  <li><b>The Bibles and the study.</b> The four built-in Bibles, the Hebrew, Aramaic and Greek words, the cross-references and Spurgeon&rsquo;s Morning and Evening are part of the app and work without the internet. When the phone reads a passage aloud, it uses the phone&rsquo;s own voices.</li>
+  <li><b>The Bibles and the study.</b> The four built-in Bibles, the Hebrew, Aramaic and Greek words, the cross-references and Spurgeon&rsquo;s Morning and Evening are part of the app and work without the internet. When the phone reads a declaration aloud, it uses the phone&rsquo;s own voices.</li>
   <li><b>Recently deleted.</b> Something you delete waits in Recently deleted for 30 days, on your phone, in case you want it back, and is then removed.</li>
 </ul>
 <p>There is no account and no sign-in. Nothing you write ever reaches Avodahsoft, and nothing kept on our servers is linked to you.</p>
@@ -1383,6 +1395,8 @@ SP_COMMENTARIES = [
     ('John Wesley&rsquo;s Notes', 'Explanatory Notes upon the Old and New Testament by John Wesley (1755&ndash;1766). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Wesley.'),
     ('The People&rsquo;s New Testament', 'The People&rsquo;s New Testament with Explanatory Notes by B. W. Johnson (1891). Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module PNT.'),
     ('Scofield Reference Notes', 'Scofield Reference Notes, 1917 edition, by C. I. Scofield. Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Scofield.'),
+    ('Lightfoot on the Talmud and Hebraica', 'A Commentary on the New Testament from the Talmud and Hebraica by John Lightfoot (1602&ndash;1675), English edition of 1859, on the four Gospels. Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Lightfoot.'),
+    ('Abbott&rsquo;s Illustrated New Testament', 'The Illustrated New Testament by John S. C. Abbott and Jacob Abbott (1878), on all 27 books of the New Testament, electronic edition by Ernie Stefanik. Public domain. Text from the CrossWire Bible Society&rsquo;s SWORD module Abbott.'),
 ]
 
 SP_BOOKS = [
