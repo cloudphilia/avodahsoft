@@ -786,7 +786,7 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
   <div class="wrap">
     {section_head("Specifications", "What you <em>need to know.</em>")}
     <dl class="specs reveal">
-      <div><dt>Price</dt><dd>Free. No ads, no account, no subscription and no in-app purchases.</dd></div>
+      <div><dt>Price</dt><dd>Free. No ads, no account, no subscription and no in-app purchases. Podcasts and videos come from their publishers and may carry their own ads.</dd></div>
       <div><dt>Devices</dt><dd>iPhone and Android phones.</dd></div>
       <div><dt>Bibles included</dt><dd>King James, Berean Standard, World English and American Standard, all offline. The translators&rsquo; italics in the King James and American Standard, and the words of Jesus in red, as a setting, in the King James, World English and Berean Standard. More translations online from YouVersion and Tyndale.</dd></div>
       <div><dt>Study</dt><dd>Hebrew, Aramaic and Greek word by word, with Brown-Driver-Briggs, Strong&rsquo;s, Abbott-Smith and OpenBible.info&rsquo;s cross-references.</dd></div>
@@ -1334,7 +1334,7 @@ SP_PRIVACY = f"""
 
 <h2>What we do not do</h2>
 <ul>
-  <li>No advertising and no advertising identifiers.</li>
+  <li>No advertising and no advertising identifiers. Podcasts and videos come from their publishers and may carry their own ads.</li>
   <li>No analytics, crash reporting or tracking of any kind, in the app or across other apps and websites.</li>
   <li>No account, and no profile of you.</li>
   <li>No selling, renting or sharing of personal information.</li>
