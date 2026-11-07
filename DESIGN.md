@@ -27,7 +27,7 @@ History and decisions: `REDESIGN.md`.
 | `--brand` | `#0B6650` | `#4CC9A6` (as `--brand-light`) | logo, numbers, focus, selection |
 
 Each app page carries its own accent and stage: GigPal `#F47A3A` on navy `#0E1230`, Kilojo
-`#F0602F` on `#17110E`, PaperSuite `#F5C324` on `#141416`, Lector `#D4AA52` on `#0C0B09`,
+`#F0602F` on `#17110E`, PaperSuite `#F5C324` on `#141416`, Lector `#F4D9A0` (champagne; ink `#8A5314` on light) on `#0A0A0C`,
 Inner Room `#D9B36A` on `#0E1730`. Accents never leak onto other pages.
 
 **Theme:** follows the system (`prefers-color-scheme`), with a toggle in the nav that remembers
