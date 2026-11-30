@@ -96,7 +96,7 @@ APPS = {
                    "tagline": "Every document, in one place.", "shot": ("/img/papersuite/03-notes.png", "PaperSuite notes: due today, pinned and today&rsquo;s reminders")},
     "lector": {"name": "Lector", "href": "/lector", "icon": "/img/lector/icon.png", "live": True, "where": "download", "dark": True,
                "tagline": "The church presenter that listens.", "screen": ("/img/lector/projector.png", "Romans 8:28 on the projector in Lector&rsquo;s Gold Leaf theme")},
-    "innerroom": {"name": "Inner Room", "href": "/innerroom", "icon": "/img/innerroom/icon.png", "soon": "is coming to iPhone and Android", "live": False, "dark": True,
+    "innerroom": {"name": "Inner Room", "href": "/innerroom", "icon": "/img/innerroom/icon.png", "store_id": 6826084303, "soon": "is coming to iPhone and Android", "live": False, "dark": True,
                     "tagline": "A quiet place to read, pray and listen.",
                     "shot": ("/img/innerroom/02-prayer.png", "Inner Room Build: prayer points, declarations, fasting, answered prayers and meditation")},
     # Australia only. Add "store_id" (the App Store Connect app id) and the page follows the store on its own.
@@ -212,7 +212,7 @@ FOOT = f'''</main>
       </div>
       <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/innerroom">Inner Room</a><a href="/goldbill">Goldbill</a><a href="/work">All apps</a></div>
       <div><h4>Company</h4><a href="/services">Services</a><a href="/studio">About</a><a href="/contact">Contact</a><a href="/contact?topic=Support">Support</a></div>
-      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a><a href="/innerroom/privacy">Inner Room privacy</a><a href="/goldbill/privacy">Goldbill privacy</a><a href="/goldbill/terms">Goldbill terms</a></div>
+      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a><a href="/innerroom/privacy">Inner Room privacy</a><a href="/innerroom/terms">Inner Room terms</a><a href="/goldbill/privacy">Goldbill privacy</a><a href="/goldbill/terms">Goldbill terms</a></div>
     </div>
     <div class="legal"><span>&copy; <span data-year>{YEAR}</span> Avodahsoft. All rights reserved.</span><span>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Android and Google Play are trademarks of Google LLC.</span></div>
   </div>
@@ -718,8 +718,8 @@ KILOJO = f'''{app_hero("kilojo", "A food diary that reads your plate.",
 page("/kilojo", "Kilojo · A food diary that reads your plate", "Kilojo photographs a meal and estimates calories and macros, scans barcodes for the packet's own figures, and keeps every number editable. Available on the App Store for iPhone.", KILOJO, current="/work", image="/img/kilojo/icon.png", theme="t-kilojo")
 
 # ---------------------------------------------------------------- inner room (Secret Place until 2026-10-23)
-# Not in the stores yet: both stores are named beside each other, marked as coming.
-STORES_SOON = ('<span class="btn btn-line btn-soon" aria-disabled="true">App Store <small>Coming soon</small></span>'
+# On the App Store since 2026-11 (version 1.0); Google Play still to come, so it stays marked as coming.
+STORES_SOON = (f'<a class="btn btn-dark btn-store" href="{APPS["innerroom"]["store"]}">{I["apple"]} Download on the App Store</a>'
                '<span class="btn btn-line btn-soon" aria-disabled="true">Google Play <small>Coming soon</small></span>')
 INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and listen.</em>",
     "Inner Room is a free Christian devotional app for iPhone and Android. The Bible and its study work without the internet, what you write stays on your phone and in your own backups, and there are no ads, no account and no subscription.",
@@ -767,9 +767,9 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
         ("sunrise", "Quiet time", "A daily quiet time: worship, a passage of Scripture, and room to write what it said to you."),
         ("lyrics", "Notes and journal", "Study notes, sermon notes and a journal, linked to the verses they mention. Record a voice note straight into a note or a prayer."),
         ("heart", "Prayer", "Prayer points for yourself, your family, work, church and nation. Mark a prayer answered with what happened, and look back on every answer together."),
-        ("voice", "Declarations", "Your own declarations with the Scriptures behind them, one at a time in large type, or read aloud by the phone."),
+        ("voice", "Declarations", "Your own declarations with the Scriptures behind them, one at a time in large type, or read aloud, on iPhone in a natural voice that runs on the phone."),
         ("timer", "Fasting", "Choose the kind of fast, its length, purpose and prayer points, or start from the Daniel or Esther fast. A short health note comes first."),
-        ("leaf", "Bible study and memorising", "Dwell on one verse at a time, a different word stressed with each tap, with a quiet timer and a place to write. Learn verses by heart from their first letters or with gaps to fill."))}
+        ("leaf", "Meditation and memorising", "Dwell on one verse at a time, a different word stressed with each tap, with music, a song of your own or a video playing, a quiet timer and a place to write. Learn verses by heart from their first letters or with gaps to fill."))}
   </div>
 </section>
 
@@ -777,14 +777,14 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
   <div class="wrap">
     {section_head("Sermons and reminders", "Every sermon, <em>with your notes in it.</em>")}
     {features(
-        ("play", "Sermons from YouTube", "Search YouTube or paste a link. The message plays in the app, picks up where you stopped, and each note keeps the moment it was written, a tap from hearing it again."),
-        ("podcast", "Podcasts and audio", "Find a preacher&rsquo;s podcast or add a church&rsquo;s audio link. They keep playing with the screen locked, and a folder plays through in order."),
+        ("play", "Search and play YouTube", "Search YouTube for a sermon, a worship song or a whole playlist, or paste a link. It plays in YouTube&rsquo;s own player inside the app, picks up where you stopped and plays on to the next video, and each note keeps the moment it was written, a tap from hearing it again."),
+        ("podcast", "Podcasts and audio", "Find a preacher&rsquo;s podcast or add a church&rsquo;s audio link, or play your own songs from Files. Episodes play on to the next and keep playing with the screen locked, and a folder plays through in order."),
         ("bell", "Reminders and a prayer alarm", "Reminders for a quiet time, a prayer point or the end of a fast. On iPhone with iOS 26 or later, a prayer alarm rings like the Clock app, even on Silent."))}
   </div>
 </section>
 {trust("Private by design. <em>Yours, on your phone.</em>",
     check_list(["Free, with no ads, no account, no subscription and nothing to buy.", "What you write stays on your phone and in your own backups. Avodahsoft never receives it.", "No analytics, no crash reporting and no tracking of any kind.", "Backed up with your phone to your own iCloud or Google account, with a daily copy in your iCloud Drive on iPhone, and exported to one file whenever you want.", "A Face ID, Touch ID, fingerprint or passcode lock, if you want one.", "Online Bibles, sermons and searches send only what each one needs, and the privacy policy says exactly what."]),
-    '<a class="btn btn-line" href="/innerroom/privacy">Privacy policy</a><a class="btn btn-line" href="/innerroom/credits">Credits and licences</a>', flush=False)}
+    '<a class="btn btn-line" href="/innerroom/privacy">Privacy policy</a><a class="btn btn-line" href="/innerroom/terms">Terms of use</a><a class="btn btn-line" href="/innerroom/credits">Credits and licences</a>', flush=False)}
 <section class="section">
   <div class="wrap">
     {section_head("Specifications", "What you <em>need to know.</em>")}
@@ -796,16 +796,17 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
       <div><dt>Daily reading</dt><dd>Spurgeon&rsquo;s Morning and Evening, reading plans, and your own plans.</dd></div>
       <div><dt>Library</dt><dd>16 commentaries and 39 classic Christian books, 22 of them read aloud, each downloaded when you want it.</dd></div>
       <div><dt>Backups</dt><dd>A daily copy on the phone and, on iPhone, in your own iCloud Drive. The phone&rsquo;s own iCloud or Google backup, and an export to one file at any time. The switches are in More &rsaquo; Backup.</dd></div>
+      <div><dt>YouTube</dt><dd>Inner Room uses YouTube API Services for its search, and videos play in YouTube&rsquo;s own player. By using these features you agree to the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>; Google&rsquo;s <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> applies to what YouTube collects. Details are in Inner Room&rsquo;s <a href="/innerroom/privacy">privacy policy</a> and <a href="/innerroom/terms">terms of use</a>.</dd></div>
       <div><dt>Language</dt><dd>English.</dd></div>
       <div><dt>Support</dt><dd><a href="mailto:{SUPPORT}">{SUPPORT}</a></dd></div>
     </dl>
   </div>
 </section>
-{closing("Availability", "Free on iPhone and Android. <em>Coming soon.</em>",
-    f"Inner Room will be free on the App Store and Google Play. Questions are welcome at {SUPPORT}.",
-    f'<a class="btn btn-dark" href="mailto:{SUPPORT}">Write to us {ARR}</a><a class="btn btn-line" href="/innerroom/privacy">Privacy policy</a><a class="btn btn-line" href="/innerroom/credits">Credits and licences</a>')}
+{closing("Availability", "Free on iPhone. <em>Android soon.</em>",
+    f"Inner Room is free on the App Store, and coming to Google Play. Questions are welcome at {SUPPORT}.",
+    f'<a class="btn btn-dark btn-store" href="{APPS["innerroom"]["store"]}">{I["apple"]} Download on the App Store</a><a class="btn btn-line" href="mailto:{SUPPORT}">Write to us {ARR}</a><a class="btn btn-line" href="/innerroom/privacy">Privacy policy</a><a class="btn btn-line" href="/innerroom/terms">Terms of use</a><a class="btn btn-line" href="/innerroom/credits">Credits and licences</a>')}
 '''
-page("/innerroom", "Inner Room · A quiet place to read, pray and listen", "Inner Room is a free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes, prayer, declarations, fasting, sermons and a prayer alarm, with no ads and no account. Coming soon.", INNERROOM, current="/work", image="/img/innerroom/icon.png", theme="t-innerroom")
+page("/innerroom", "Inner Room · A quiet place to read, pray and listen", "Inner Room is a free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes, prayer, declarations, fasting, sermons and a prayer alarm, with no ads and no account. On the App Store now, and coming to Google Play.", INNERROOM, current="/work", image="/img/innerroom/icon.png", theme="t-innerroom")
 
 # ---------------------------------------------------------------- goldbill (Invorra until 2026-11-29)
 # Every claim is one the app makes in its App Store text (~/Desktop/Invoicing docs/STORE-TEXT.md, 29 November 2026).
@@ -1340,12 +1341,12 @@ LECTOR_PRIVACY = f"""
 legal_page("/lector/privacy", "Lector", "privacy", "Lector runs on your computer and keeps the sermon there. This page says what stays on the computer, what leaves it only for what you use, and how to remove everything it kept.", LECTOR_PRIVACY, "/img/photos/night.jpg", terms=False)
 
 # ---------------------------------------------------------------- inner room legal
-# Every statement below is read from the app (~/Desktop/InnerRoom, checked 2026-11-05 against build 11) and its search Worker
+# Every statement below is read from the app (~/Desktop/InnerRoom, checked 2026-11-20 against version 1.1, build 13) and its search Worker
 # (server/secretplace-api): change this page when either changes what it sends or keeps.
-INNERROOM_UPDATED = "5 November 2026"
+INNERROOM_UPDATED = "20 November 2026"
 SP_PRIVACY = f"""
 <p class="meta">Last updated {INNERROOM_UPDATED} &middot; Inner Room for iPhone and Android &middot; Made by Avodahsoft, Australia</p>
-<div class="callout"><b>In one paragraph.</b> Inner Room keeps what you write on your phone and, on iPhone, in a daily copy in your own iCloud Drive. There is no account, no advertising, no analytics and no tracking, and Avodahsoft never receives your notes, prayers or anything else you keep in the app. Some features use the internet: online Bibles, recorded readings and music, books and commentaries you download, sermons, podcasts and a YouTube search. They ask only for what they need, and nothing they send identifies you. Only the YouTube search keeps anything on Avodahsoft&rsquo;s servers, and what it keeps is never linked to you. This page says what each feature sends, to whom, and how long anything is kept.</div>
+<div class="callout"><b>In one paragraph.</b> Inner Room keeps what you write on your phone and, on iPhone, in a daily copy in your own iCloud Drive. There is no account, no advertising, no analytics and no tracking, and Avodahsoft never receives your notes, prayers or anything else you keep in the app. Some features use the internet: online Bibles, recorded readings and music, books and commentaries you download, sermons, podcasts, a YouTube search, a photo search for verse pictures and the natural voice for declarations. They ask only for what they need, and nothing they send identifies you. Only the YouTube search and the photo search keep anything on Avodahsoft&rsquo;s servers, and what they keep is never linked to you. This page says what each feature sends, to whom, and how long anything is kept.</div>
 
 <h2>Who we are</h2>
 <p>Inner Room is made by Avodahsoft, a software company based in Australia. Questions about this policy, or about your privacy in the app, go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
@@ -1355,8 +1356,9 @@ SP_PRIVACY = f"""
   <li><b>Everything you write and keep.</b> Notes and journal entries, what you write in a quiet time, prayers and answered prayers, declarations, fasts, highlights, bookmarks, reading plans, the verses you are memorising, saved sermons, songs and podcasts with your notes and where you stopped, reminders, alarms and settings. They are kept in the app&rsquo;s own storage on your phone.</li>
   <li><b>Your first name and picture,</b> if you give them, for the greeting each day. A picture is one you choose from your photos.</li>
   <li><b>Voice notes.</b> The microphone is used only while you record a voice note, after you press record. The recording is saved as a file on your phone, and the app never uploads it.</li>
-  <li><b>Verse pictures.</b> A photo you choose for a verse picture is copied into the app on your phone, and only the last one is kept.</li>
-  <li><b>The Bibles and the study.</b> The four built-in Bibles, the Hebrew, Aramaic and Greek words, the cross-references and Spurgeon&rsquo;s Morning and Evening are part of the app and work without the internet. When the phone reads a declaration aloud, it uses the phone&rsquo;s own voices.</li>
+  <li><b>Verse pictures.</b> A photo you choose for a verse picture, from your own photos or from a photo search, is copied into the app on your phone, and only the last one is kept.</li>
+  <li><b>Songs from Files.</b> A song you add from Files is copied into the app&rsquo;s own folder on your phone and plays from there. It is never uploaded.</li>
+  <li><b>The Bibles and the study.</b> The four built-in Bibles, the Hebrew, Aramaic and Greek words, the cross-references and Spurgeon&rsquo;s Morning and Evening are part of the app and work without the internet. When a declaration is read aloud, the reading happens on your phone: on iPhone with iOS 18 or later by the natural voice, once you have downloaded it (see below), and otherwise by the phone&rsquo;s own voice. What is read is never sent anywhere.</li>
   <li><b>Recently deleted.</b> Something you delete waits in Recently deleted for 30 days, on your phone, in case you want it back, and is then removed.</li>
 </ul>
 <p>There is no account and no sign-in. Copies of what you write go only to your own iCloud or Google account, as Backups explains. Nothing you write ever reaches Avodahsoft, and nothing kept on our servers is linked to you.</p>
@@ -1365,12 +1367,22 @@ SP_PRIVACY = f"""
 <p>Every request made over the internet carries your phone&rsquo;s network address, as it does for any app or website. Beyond that, each feature sends only what is listed here.</p>
 <ul>
   <li><b>Online Bibles.</b> When the app opens, it asks YouVersion which translations it may show. When you read, search or compare in a translation that is not built in, it asks YouVersion for the passage, or Tyndale House Publishers for the New Living Translation, along with the chapters either side so the page turns at once. These requests carry the translation and the passage, and nothing about you. The text is held in the app&rsquo;s memory for up to 12 hours and is never saved on the phone.</li>
-  <li><b>Recorded readings and music.</b> The recorded Bible readings, the music under them and in Meditate, and the books read aloud by LibriVox volunteers come from Avodahsoft&rsquo;s own audio server, which runs on Cloudflare. A request names only the recording it wants. Once you press play, the app fetches the next chapter or track ahead of time so it plays without a gap. What you play is kept in a cache on your phone, up to about 300 MB, so it plays again without the internet; the least recently played go first, and the phone may clear the cache when it needs space. The cache is not part of your backups. Avodahsoft keeps no record of who listens to what.</li>
+  <li><b>Recorded readings and music.</b> The recorded Bible readings, the music under them and in Meditation, and the books read aloud by LibriVox volunteers come from Avodahsoft&rsquo;s own audio server, which runs on Cloudflare. A request names only the recording it wants. Once you press play, the app fetches the next chapter or track ahead of time so it plays without a gap. What you play is kept in a cache on your phone, up to about 300 MB, so it plays again without the internet; the least recently played go first, and the phone may clear the cache when it needs space. The cache is not part of your backups. Avodahsoft keeps no record of who listens to what.</li>
   <li><b>Books and commentaries.</b> When you open the Bookshelf, the app fetches the list of books from Avodahsoft&rsquo;s server, and the first time you search for more books it fetches an index of Project Gutenberg&rsquo;s books. A book or commentary is downloaded only when you choose to get it, from our server or, for a book found through Project Gutenberg, from gutenberg.org. These requests name only the book.</li>
-  <li><b>YouTube search.</b> This is the one feature that keeps anything on Avodahsoft&rsquo;s servers. When you search YouTube, the words you type go to Inner Room&rsquo;s own search service, which Avodahsoft runs on Cloudflare. It asks YouTube and sends the results back. With the words goes a random install number that the app made up on your phone. It is not Apple&rsquo;s or Google&rsquo;s device identifier, and it is not linked to you or to anything else. To give each phone a fair share of the day&rsquo;s searches, the service keeps two daily counts of searches: one beside that install number, and one beside a scrambled form (a hash) of the network address the search came from. Both counts are deleted after seven days. It also keeps each search&rsquo;s words with its results for six hours, without the install number or the address, so the same search can be answered again without asking YouTube; after six hours they are deleted. The service keeps no log of searches.</li>
-  <li><b>YouTube videos.</b> When you paste a YouTube link, the app asks YouTube for the video&rsquo;s title and channel. Pictures of videos load from YouTube&rsquo;s image server wherever a video is shown. Videos play in YouTube&rsquo;s own embedded player, in its privacy-enhanced mode (youtube-nocookie.com), and only while the app is on screen. While a video is open, YouTube receives what any embedded player sends it, such as your network address and the language of your phone for captions, and it may keep its own storage inside the player, under Google&rsquo;s privacy policy.</li>
+  <li><b>YouTube search.</b> This is the one feature that keeps anything on Avodahsoft&rsquo;s servers. When you search YouTube, the words you type go to Inner Room&rsquo;s own search service, which Avodahsoft runs on Cloudflare. It asks YouTube and sends the results back. With the words goes a random install number that the app made up on your phone. It is not Apple&rsquo;s or Google&rsquo;s device identifier, and it is not linked to you or to anything else. To give each phone a fair share of the day&rsquo;s searches, the service keeps two daily counts of searches: one beside that install number, and one beside a scrambled form (a hash) of the network address the search came from. Both counts are deleted after seven days. It also keeps each search&rsquo;s words with its results for six hours, without the install number or the address, so the same search can be answered again without asking YouTube; after six hours they are deleted. The same service finds YouTube playlists and the videos in a playlist, and, so a video can play on to the next, other videos from the same channel. These requests carry the playlist or video asked about and the install number, are counted in the same way apart from searches, and their answers are kept for six hours, without the install number or the address. The service keeps no log of searches.</li>
+  <li><b>Photo search.</b> When you search for a photo for a verse picture, the words you type go to the same search service, which asks Pixabay and sends the results back. With the words goes the random install number. The service keeps daily counts of photo searches beside that number and beside a hash of the network address, deleted after seven days, and counts the hash for one minute to slow down misuse. It keeps the words with Pixabay&rsquo;s results for 24 hours, as Pixabay asks, without the install number or the address; then they are deleted. The pictures in the results load from Pixabay, and a photo you choose is downloaded from Pixabay to your phone.</li>
+  <li><b>The natural voice.</b> On iPhone with iOS 18 or later, Declarations offers a natural voice to read them aloud. If you choose to download it, the app fetches the voice once, about 131 MB, from GitHub, where its makers publish it, and checks the file before using it. The request names only the voice file. After that the voice runs on your phone, and nothing it reads leaves it.</li>
+  <li><b>YouTube videos.</b> When you paste a YouTube link, the app asks YouTube for the video&rsquo;s title and channel. YouTube allows these details to be kept for 30 days, so about every 25 days the app asks YouTube again about each video you have saved, one at a time, straight from your phone and not through Avodahsoft&rsquo;s servers. Each request carries only the video&rsquo;s link. The app updates the title, channel and picture with the answer, and a video YouTube no longer shows is marked as unavailable. Pictures of videos load from YouTube&rsquo;s image server wherever a video is shown. Videos play in YouTube&rsquo;s own embedded player, in its privacy-enhanced mode (youtube-nocookie.com), and only while the app is on screen. While a video is open, YouTube receives what any embedded player sends it, such as your network address and the language of your phone for captions, and it may keep its own storage inside the player, under Google&rsquo;s privacy policy.</li>
   <li><b>Podcasts and audio links.</b> A podcast search sends the words you type to Apple&rsquo;s podcast directory as you type them. The pictures of the suggested podcasts load from their publishers when you open Podcasts. A show&rsquo;s feed and episodes load straight from where the podcast is published, as in any podcast app, and an audio link you add plays from where it is published. Podcast episodes are not kept on the phone.</li>
   <li><b>Sharing and exporting.</b> A verse picture, a prayer card, a note, a voice note or an exported backup file leaves the phone only when you share or export it, and only to where you choose. The copies that go to your own iCloud or Google account by themselves are described under Backups.</li>
+</ul>
+
+<h2>YouTube API Services</h2>
+<p>Inner Room uses YouTube API Services to search YouTube and to show a video&rsquo;s details, and its videos play in YouTube&rsquo;s own embedded player. By using Inner Room&rsquo;s YouTube features you agree to be bound by the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>. What Google collects through YouTube, including inside the player, is covered by the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+<p>Inner Room has no Google sign-in. It never asks for your Google account and receives nothing from it. The YouTube features are optional, and the rest of the app works without them.</p>
+<ul>
+  <li><b>What Inner Room keeps.</b> On your phone: the videos you save, with your notes and where you stopped, and their title, channel and picture from YouTube, asked for again about every 25 days so none is older than 30 days. On Avodahsoft&rsquo;s search service: the words of a search with its results, and the playlist or video asked about with the answer, for six hours, and the daily counts described under YouTube search above.</li>
+  <li><b>How to remove it.</b> Delete a saved video in the app and its details are removed from your phone, as for anything you delete (see Recently deleted above). Searches kept on Inner Room&rsquo;s server are deleted by themselves after six hours, and the daily counts after seven days. You do not need to do anything, and there is nothing linked to you to delete.</li>
 </ul>
 
 <h2>Backups</h2>
@@ -1401,10 +1413,12 @@ SP_PRIVACY = f"""
 
 <h2>Service providers</h2>
 <table><tr><th>Provider</th><th>Used for</th><th>What it receives</th></tr>
-<tr><td>Cloudflare</td><td>Running Avodahsoft&rsquo;s audio server, book downloads and search service</td><td>The recording, book or search asked for, the random install number with a search, and the network address</td></tr>
+<tr><td>Cloudflare</td><td>Running Avodahsoft&rsquo;s audio server, book downloads and search service (YouTube and photos)</td><td>The recording, book or search asked for, the random install number with a search, and the network address</td></tr>
 <tr><td>Google (YouTube)</td><td>Search results, video details, pictures and the player</td><td>The search words from our service, never from your phone; the video&rsquo;s link, your network address and your phone&rsquo;s language when you add or watch a video</td></tr>
 <tr><td>YouVersion</td><td>Online Bibles</td><td>The translation and passage, and the network address</td></tr>
 <tr><td>Tyndale House Publishers</td><td>The New Living Translation</td><td>The passage, and the network address</td></tr>
+<tr><td>Pixabay</td><td>Photo search for verse pictures</td><td>The search words from our service, never from your phone; the network address when the pictures and a chosen photo load</td></tr>
+<tr><td>GitHub</td><td>The one-time download of the natural voice</td><td>The voice file, and the network address</td></tr>
 <tr><td>Project Gutenberg</td><td>Books you choose to get from its library</td><td>The book, and the network address</td></tr>
 <tr><td>Apple</td><td>Podcast search, the App Store and your own iCloud</td><td>The words typed in a podcast search; App Store distribution under Apple&rsquo;s privacy policy; your phone&rsquo;s backup and the daily copy, under your own Apple account</td></tr>
 <tr><td>Google Play</td><td>Distribution on Android</td><td>Under Google&rsquo;s privacy policy</td></tr>
@@ -1418,7 +1432,7 @@ SP_PRIVACY = f"""
 <ul>
   <li>Leave the online features unused and Inner Room works entirely offline with what is built in and what you have downloaded. Nothing leaves the phone except in its own backup and the daily copy in iCloud Drive, which you can turn off.</li>
   <li>Delete anything in the app, empty Recently deleted, or delete the app to remove what it kept on the phone. The daily copies in iCloud Drive stay until you delete them in Files &rsaquo; iCloud Drive &rsaquo; Inner Room. Copies in your iCloud or Google backup are managed in your phone&rsquo;s settings.</li>
-  <li>There is no account to delete, because we hold nothing that identifies you. The search service&rsquo;s counts and answers are deleted on their own, after seven days and six hours, as described above.</li>
+  <li>There is no account to delete, because we hold nothing that identifies you. The search service&rsquo;s counts and answers are deleted on their own: the counts after seven days, YouTube answers after six hours and photo answers after 24 hours, as described above.</li>
 </ul>
 
 <h2>Your rights</h2>
@@ -1427,7 +1441,45 @@ SP_PRIVACY = f"""
 <h2>Changes and contact</h2>
 <p>If this page changes, the date at the top changes with it. Questions go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 """
-legal_page("/innerroom/privacy", "Inner Room", "privacy", "Inner Room keeps what you write on your phone and in your own backups. This page says what stays there, what leaves it when you use an online feature, and how to remove what it kept.", SP_PRIVACY, "/img/innerroom/icon.png", key="innerroom", see=["credits"])
+legal_page("/innerroom/privacy", "Inner Room", "privacy", "Inner Room keeps what you write on your phone and in your own backups. This page says what stays there, what leaves it when you use an online feature, and how to remove what it kept.", SP_PRIVACY, "/img/innerroom/icon.png", key="innerroom", see=["terms", "credits"])
+
+# ---------------------------------------------------------------- inner room terms
+IR_TERMS = f"""
+<p class="meta">Last updated {INNERROOM_UPDATED} &middot; Inner Room for iPhone and Android &middot; Operated by Avodahsoft, Australia</p>
+<p>These terms are an agreement between you and Avodahsoft (&ldquo;we&rdquo;, &ldquo;us&rdquo;) covering the Inner Room app. By using Inner Room you agree to them. If you do not agree, please do not use the app.</p>
+
+<h2>What Inner Room is</h2>
+<p>Inner Room is a Christian devotional app for iPhone and Android: Bibles, notes, prayer, declarations, fasting, sermons and podcasts. It is free. There are no ads of our own, no purchases and no accounts.</p>
+
+<h2>Your content</h2>
+<ul>
+  <li>What you write, record or save stays yours and stays on your phone and in your own backups. Avodahsoft does not receive it. The <a href="/innerroom/privacy">privacy policy</a> says exactly what each feature sends and keeps.</li>
+  <li>Keep your own backups of anything important. Inner Room can copy what you made to your iCloud Drive and export it to a file, but it cannot recover what is lost from your phone and your backups.</li>
+</ul>
+
+<h2>YouTube</h2>
+<p>Inner Room uses YouTube API Services to search YouTube and to show video details, and its videos play in YouTube&rsquo;s own embedded player. <b>By using Inner Room&rsquo;s YouTube features you agree to be bound by the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>.</b> What Google collects through YouTube is covered by the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. The YouTube features are optional, and you can stop using them at any time. Inner Room has no Google sign-in.</p>
+
+<h2>Bibles, books and other works</h2>
+<p>The Bible translations, study tools, books, commentaries, recordings, music and other works in Inner Room are the work of others and are used under their own licences. Each is named, with its licence and the credit it asks for, on the <a href="/innerroom/credits">credits and licences</a> page. Online translations and podcasts come from their publishers, under their terms. Podcasts and videos come from their publishers and may carry their own ads. Do not copy or redistribute them except as their licences allow.</p>
+
+<h2>Acceptable use</h2>
+<p>Do not try to reverse engineer the app, bypass its limits, overload or disrupt our search and audio services, use them in bulk or by automated means, or use Inner Room for anything unlawful.</p>
+
+<h2>Not professional advice</h2>
+<p>Inner Room is for devotion and study. Its fasting tools are not medical advice. Speak to a doctor before you fast if you have a health condition or take medicine.</p>
+
+<h2>Availability and changes</h2>
+<p>The Bibles and what you wrote work without the internet. The online features depend on other services and on ours, and we cannot promise they will always be available. We may change or remove features, and we may update these terms. The date at the top changes with them. Continuing to use Inner Room after a change means you accept the updated terms.</p>
+
+<h2>Disclaimer and liability</h2>
+<p>Inner Room is provided &ldquo;as is&rdquo; to the extent permitted by law. Nothing in these terms excludes rights you have under the Australian Consumer Law or any other consumer protection law that cannot be excluded. Subject to those rights, we are not liable for indirect or consequential loss, including lost notes or prayers.</p>
+
+<h2>Governing law</h2>
+<p>These terms are governed by the laws of Australia, without limiting any mandatory consumer protection you have where you live.</p>
+<p><b>Contact:</b> <a href="mailto:{SUPPORT}">{SUPPORT}</a></p>
+"""
+legal_page("/innerroom/terms", "Inner Room", "terms", "The short version: Inner Room is free and keeps what you write on your phone, its Bibles and books carry their own licences, and by using its YouTube features you agree to the YouTube Terms of Service.", IR_TERMS, "/img/innerroom/icon.png", key="innerroom", see=["privacy", "credits"])
 
 # The credits the app's About screen used to carry: each licence's attribution word for word
 # (assets/packs/manifest.json), the books, recordings and music (src/packs, src/audio/cues.ts) and MADE_WITH
@@ -1572,15 +1624,19 @@ SP_CREDITS = f"""
 <h2>Recorded readings of the Bible</h2>
 <p>The King James Version is read aloud in voices made with Kokoro, an open speech model by hexgrad (Apache 2.0). Avodahsoft made the recordings ahead of time and serves them from audio.avodahsoft.com. The phone keeps recently played chapters so they play again without the internet, and the readings with music play one of the pieces under Music below beneath the voice.</p>
 {credit("Kokoro, the narrators&rsquo; voices", "hexgrad.", 'Apache 2.0 &middot; <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>')}
+<h2>The natural voice for declarations</h2>
+<p>On iPhone with iOS 18 or later, declarations can be read aloud by Phonon, an open speech model that runs on the phone. It is downloaded once, when you choose, from where its makers publish it.</p>
+{credit("Phonon 31m, the model and its voices", "Gradium.", 'Apache 2.0 &middot; <a href="https://github.com/gradium-ai/xn-ptts">gradium-ai/xn-ptts</a>')}
+{credit("The Phonon runtime", "Gradium.", 'MIT or Apache 2.0, at your choice &middot; <a href="https://github.com/gradium-ai/xn-ptts">gradium-ai/xn-ptts</a>')}
 <h2>Books read aloud</h2>
 <p>These recordings are by LibriVox volunteers and are in the public domain. No credit is owed; each reader is named anyway.</p>
 {sp_recordings()}
 <h2>Music</h2>
 {sp_music()}
 <h2>Photographs</h2>
-<p>The photographs behind the verse for today and the reading plans come from two sources. Neither licence asks for a credit, and each is linked here.</p>
+<p>The photographs behind the verse for today, the reading plans and verse pictures come from two sources. Neither licence asks for a credit, and each is linked here. A photo found with the photo search in a verse picture comes from Pixabay, under the same licence, and is credited to Pixabay where it is shown.</p>
 {credit("Unsplash", "6 photographers.", '<a href="https://unsplash.com/license">Unsplash License</a>')}
-{credit("Pixabay", "74 photographers.", '<a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a>')}
+{credit("Pixabay", "77 photographers.", '<a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a>')}
 <h2>Design, type and icons</h2>
 {credit("freud UI Kit", "By strangehelix.bio.", f'{CC_BY_4} &middot; <a href="https://strangehelix.bio">strangehelix.bio</a>')}
 {credit("Inter, Literata, EB Garamond, Atkinson Hyperlegible and Frank Ruhl Libre", "The typefaces of the app.", '<a href="https://openfontlicense.org">SIL Open Font License</a>')}
@@ -1591,7 +1647,7 @@ SP_CREDITS = f"""
 <h2>A missing credit</h2>
 <p>If your work is here and its credit is missing or wrong, write to <a href="mailto:{SUPPORT}">{SUPPORT}</a> and we will put it right.</p>
 """
-legal_page("/innerroom/credits", "Inner Room", "credits", "Inner Room is built on the work of translators, scholars, photographers and programmers who made it free to use. This page names each one, with its licence and the credit it asks for.", SP_CREDITS, "/img/innerroom/icon.png", key="innerroom", see=["privacy"])
+legal_page("/innerroom/credits", "Inner Room", "credits", "Inner Room is built on the work of translators, scholars, photographers and programmers who made it free to use. This page names each one, with its licence and the credit it asks for.", SP_CREDITS, "/img/innerroom/icon.png", key="innerroom", see=["privacy", "terms"])
 
 KP_TERMS = f'''
 <p class="meta">Last updated {PAPERSUITE_UPDATED} &middot; PaperSuite for iPhone &middot; Operated by Avodahsoft, Australia</p>
@@ -1770,7 +1826,7 @@ NOTFOUND = f'''
 page("/404", "Page not found", "That page is not here.", NOTFOUND, out="/404.html")
 
 write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-paths = ["/", "/gigpal", "/kilojo", "/papersuite", "/lector", "/work", "/services", "/studio", "/contact", "/gigpal/privacy", "/gigpal/terms", "/kilojo/privacy", "/kilojo/terms", "/papersuite/privacy", "/papersuite/terms", "/innerroom", "/innerroom/privacy", "/innerroom/credits", "/goldbill", "/goldbill/privacy", "/goldbill/terms"]
+paths = ["/", "/gigpal", "/kilojo", "/papersuite", "/lector", "/work", "/services", "/studio", "/contact", "/gigpal/privacy", "/gigpal/terms", "/kilojo/privacy", "/kilojo/terms", "/papersuite/privacy", "/papersuite/terms", "/innerroom", "/innerroom/privacy", "/innerroom/terms", "/innerroom/credits", "/goldbill", "/goldbill/privacy", "/goldbill/terms"]
 write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in paths) + "</urlset>\n")
 write("/favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0B6650"/><path d="{MARK_A}" transform="{MARK_AT}" fill="none" stroke="{MINT}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="{MARK_B}" transform="{MARK_AT}" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 print("done")
