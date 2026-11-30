@@ -455,6 +455,13 @@ export default {
     const res = await env.ASSETS.fetch(request);
     const headers = new Headers(res.headers);
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+    // Browser caching. The stylesheet, script and icons carry ?v=ASSET_VERSION, so a new build is a
+    // new URL and the old one can be kept for a year. Pictures and films have no version in their
+    // name, so a day, then a quiet re-check. Pages keep the default: always re-checked.
+    if (res.status === 200 || res.status === 206) {
+      if (url.searchParams.has('v')) headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+      else if (/\.(webp|png|jpe?g|svg|mp4)$/.test(path)) headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    }
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   },
   async scheduled(event, env, ctx) {

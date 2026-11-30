@@ -234,6 +234,8 @@ body.menu-open{overflow:hidden}
 .displays .float .laptop{--lw:calc(var(--w) * .42)}
 @media (max-width:640px){.displays{--w:80vw}.displays .float{right:-3vw}}
 .stage:not(:has(.stage-bar)) .phones,.stage:not(:has(.stage-bar)) .displays{padding-top:clamp(52px,7vw,112px)}
+/* An app page's own stage shows its phones whole; the home stage keeps them rising out of the floor. */
+.stage:not(:has(.stage-bar)) .phones{margin-bottom:0;padding-bottom:clamp(52px,7vw,112px)}
 /* Before an app has screens to show: its icon, and the line it is named for. */
 .emblem{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(72px,9vw,136px) var(--gutter) clamp(64px,8vw,120px)}
 .emblem>img{width:clamp(108px,12vw,156px);height:auto;border-radius:22.5%;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 28px 56px -22px rgba(0,0,0,.8)}
