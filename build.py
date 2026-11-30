@@ -5,14 +5,15 @@ import json, pathlib, re, urllib.request
 ROOT = pathlib.Path(__file__).parent
 PUB = ROOT / "public"
 SITE = "https://avodahsoft.com"
-MAIL = "hello@avodahsoft.com"
-# Inner Room's own pages give the support address, as the app does.
+# One address everywhere (Samuel, 2026-11-30). hello@ still forwards to the same inbox, for the
+# apps already on phones that show it.
 SUPPORT = "support@avodahsoft.com"
+MAIL = SUPPORT
 APPSTORE = "https://apps.apple.com/app/id6809133057"
 KILOJO_STORE = "https://apps.apple.com/app/id6808453483"
 UPDATED = "2 October 2026"
 YEAR = "2026"
-ASSET_VERSION = "20261130b"
+ASSET_VERSION = "20261130c"
 # Lector ships from the download bucket, not the App Store; the page states the build it links to.
 LECTOR_VERSION = "0.3.4"
 LECTOR_SIZE = "253 MB"

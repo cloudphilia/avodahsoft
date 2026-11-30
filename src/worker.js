@@ -254,8 +254,8 @@ async function handleContact(request, env) {
   if (name.length < 2) return json({ ok: false, error: 'Please tell us your name.' }, 400);
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: 'That email address does not look right.' }, 400);
   if (message.length < 10) return json({ ok: false, error: 'Please add a little more detail.' }, 400);
-  if (!env.RESEND_API_KEY) return json({ ok: false, error: 'Mail is not configured yet. Email hello@avodahsoft.com.' }, 503);
-  const to = env.CONTACT_TO || 'hello@avodahsoft.com';
+  if (!env.RESEND_API_KEY) return json({ ok: false, error: 'Mail is not configured yet. Email support@avodahsoft.com.' }, 503);
+  const to = env.CONTACT_TO || 'support@avodahsoft.com';
   const country = request.headers.get('CF-IPCountry') || '';
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -268,7 +268,7 @@ async function handleContact(request, env) {
       text: `${message}\n\n--\nFrom: ${name} <${email}>\nTopic: ${topic}\nIP: ${ip} ${country}\nPage: ${request.headers.get('Referer') || ''}`,
     }),
   });
-  if (!res.ok) return json({ ok: false, error: 'Could not send right now. Email hello@avodahsoft.com instead.' }, 502);
+  if (!res.ok) return json({ ok: false, error: 'Could not send right now. Email support@avodahsoft.com instead.' }, 502);
   return json({ ok: true });
 }
 

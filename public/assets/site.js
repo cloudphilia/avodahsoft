@@ -282,7 +282,7 @@
         if (!res.ok || !body.ok) throw new Error(body.error || 'Could not send');
         status.textContent = 'Thank you. Your message is in, and we reply to every one, usually the same day.'; status.className = 'status ok'; form.reset();
       } catch (err) {
-        status.textContent = (err && err.message) || 'Something went wrong. Email hello@avodahsoft.com instead.'; status.className = 'status err';
+        status.textContent = (err && err.message) || 'Something went wrong. Email support@avodahsoft.com instead.'; status.className = 'status err';
       } finally { btn.disabled = false; }
     });
   }

@@ -53,7 +53,7 @@ Radii `12 / 20 / clamp(22–32px)`; pill buttons, 50 px tall, no shadows. Sectio
 - **iPad:** for stage screens (`.tablet`).
 - **Whole or cropped (Samuel, 2026-11-30):** an app page's own stage shows its phones whole, with
   room below them. Only the home stage and the app tiles crop them, rising out of the floor.
-  After any change to `site.css` or `site.js`, bump `ASSET_VERSION` in `build.py` (now `20261130b`).
+  After any change to `site.css` or `site.js`, bump `ASSET_VERSION` in `build.py` (now `20261130c`).
 
 ## Motion
 
