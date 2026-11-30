@@ -12,7 +12,7 @@ APPSTORE = "https://apps.apple.com/app/id6809133057"
 KILOJO_STORE = "https://apps.apple.com/app/id6808453483"
 UPDATED = "2 October 2026"
 YEAR = "2026"
-ASSET_VERSION = "20261104a"
+ASSET_VERSION = "20261130a"
 # Lector ships from the download bucket, not the App Store; the page states the build it links to.
 LECTOR_VERSION = "0.3.4"
 LECTOR_SIZE = "253 MB"
@@ -100,6 +100,9 @@ APPS = {
     "innerroom": {"name": "Inner Room", "href": "/innerroom", "icon": "/img/innerroom/icon.png", "soon": "is coming to iPhone and Android", "live": False, "dark": True,
                     "tagline": "A quiet place to read, pray and listen.",
                     "verse": ("But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret.", "Matthew 6:6, King James Version")},
+    # Australia only. Add "store_id" (the App Store Connect app id) and the page follows the store on its own.
+    "goldbill": {"name": "Goldbill", "href": "/goldbill", "icon": "/img/goldbill/icon.png", "soon": "is coming to iPhone in Australia", "live": False, "dark": True,
+                 "tagline": "Invoices and quotes, between jobs.", "shot": ("/img/goldbill/01-home.png", "Goldbill Home: what is owed to you, what is overdue and what is due this week")},
 }
 
 
@@ -208,9 +211,9 @@ FOOT = f'''</main>
         <p>Avodahsoft designs and builds software for iPhone, iPad, Android, Mac, Windows and the web, for clients and under its own name.</p>
         <a class="mail" href="mailto:{MAIL}">{MAIL}</a>
       </div>
-      <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/innerroom">Inner Room</a><a href="/work">All apps</a></div>
+      <div><h4>Apps</h4><a href="/gigpal">GigPal</a><a href="/kilojo">Kilojo</a><a href="/papersuite">PaperSuite</a><a href="/lector">Lector</a><a href="/innerroom">Inner Room</a><a href="/goldbill">Goldbill</a><a href="/work">All apps</a></div>
       <div><h4>Company</h4><a href="/services">Services</a><a href="/studio">About</a><a href="/contact">Contact</a><a href="/contact?topic=Support">Support</a></div>
-      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a><a href="/innerroom/privacy">Inner Room privacy</a></div>
+      <div><h4>Legal</h4><a href="/gigpal/privacy">GigPal privacy</a><a href="/gigpal/terms">GigPal terms</a><a href="/kilojo/privacy">Kilojo privacy</a><a href="/kilojo/terms">Kilojo terms</a><a href="/papersuite/privacy">PaperSuite privacy</a><a href="/papersuite/terms">PaperSuite terms</a><a href="/lector/privacy">Lector privacy</a><a href="/innerroom/privacy">Inner Room privacy</a><a href="/goldbill/privacy">Goldbill privacy</a><a href="/goldbill/terms">Goldbill terms</a></div>
     </div>
     <div class="legal"><span>&copy; <span data-year>{YEAR}</span> Avodahsoft. All rights reserved.</span><span>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Android and Google Play are trademarks of Google LLC.</span></div>
   </div>
@@ -435,6 +438,7 @@ HOME = f'''
       {tile("papersuite", "Notes, scanning, PDF filling and signing, conversion and merging, answers drawn from your own notes, and habits, in one app.")}
       {tile("lector", "Church presentation for Mac that hears the scripture being preached and has the verse on the screens in one tap, then runs the lyrics, slides, videos, stage display and stream. Free.")}
       {tile("innerroom", "A free Christian devotional app for iPhone and Android. Four Bibles that work offline, the original Hebrew and Greek, notes, prayer, fasting and sermons, kept on your phone and in your own backups.", wide=True)}
+      {tile("goldbill", "Australian tax invoices and quotes on iPhone: GST and your ABN worked out, PayID and bank details on every PDF, and who still owes you on Home. No account, and it works with no signal.", wide=True)}
     </div>
   </div>
 </section>
@@ -461,7 +465,7 @@ HOME = f'''
 </section>
 {closing("Contact", "Have a project in mind? <em>Let&rsquo;s talk.</em>", "New products, acquisitions, training or support. Every enquiry receives a considered reply, usually within one business day.", f'<a class="btn btn-dark" href="/contact">Get in touch {ARR}</a><a class="btn btn-line" href="mailto:{MAIL}">{MAIL}</a>')}
 '''
-page("/", "Avodahsoft · Software for iPhone, iPad, Android, Mac, Windows and the web", "Avodahsoft is a software company. We design and build apps for clients, publish our own on the App Store (GigPal, Kilojo, PaperSuite, Lector and Inner Room), and offer them for acquisition.", HOME)
+page("/", "Avodahsoft · Software for iPhone, iPad, Android, Mac, Windows and the web", "Avodahsoft is a software company. We design and build apps for clients, publish our own on the App Store (GigPal, Kilojo, PaperSuite, Lector, Inner Room and Goldbill), and offer them for acquisition.", HOME)
 
 # ---------------------------------------------------------------- gigpal
 GIGPAL = f'''{app_hero("gigpal", "Practice like the band is in the room.",
@@ -804,6 +808,61 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
 '''
 page("/innerroom", "Inner Room · A quiet place to read, pray and listen", "Inner Room is a free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes, prayer, declarations, fasting, sermons and a prayer alarm, with no ads and no account. Coming soon.", INNERROOM, current="/work", image="/img/innerroom/icon.png", theme="t-innerroom")
 
+# ---------------------------------------------------------------- goldbill (Invorra until 2026-11-29)
+# Every claim is one the app makes in its App Store text (~/Desktop/Invoicing docs/STORE-TEXT.md, 29 November 2026).
+# This page is also the App Store Support URL, so it always carries a way to reach support.
+GB_STORE = (f'<a class="btn btn-dark btn-store" href="{APPS["goldbill"]["store"]}">{I["apple"]} Download on the App Store</a>' if APPS["goldbill"]["live"]
+            else f'<a class="btn btn-dark" href="/contact?topic=Goldbill">Notify me at launch {ARR}</a>')
+GOLDBILL = f'''{app_hero("goldbill", "Invoices and quotes, <em>between jobs.</em>",
+    "Goldbill makes Australian tax invoices and quotes in a few taps on your iPhone. GST and your ABN are worked out for you, your PayID and bank details are on every PDF, and Home shows who still owes you. There is no account, and it works with no signal.",
+    GB_STORE + '<a class="btn btn-line" href="#support">Support</a>', ["iPhone", "Australia"])}
+
+<section>
+  <div class="wrap">
+    {stage(phones(("/img/goldbill/02-invoices.png", "Goldbill invoices: draft, due soon, overdue and paid"), ("/img/goldbill/01-home.png", "Goldbill Home: what is owed to you, what is overdue and what is due this week"), ("/img/goldbill/04-pdf.png", "A Goldbill tax invoice as a PDF, with the GST and how to pay")), theme="t-goldbill")}
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    {section_head("Correct by default", "A proper tax invoice. <em>In under a minute.</em>", "Type a client once and Goldbill remembers them. The next invoice to the same customer takes under a minute.")}
+    {features(
+        ("check", "Tax invoice, the Australian way", "&ldquo;Tax invoice&rdquo; wording, your ABN and GST worked out for you, Australian dates and the 1 July to 30 June financial year."),
+        ("tag", "Paid straight to your account", "Your PayID and bank details are on every invoice, so customers pay you directly, with no fees taken."),
+        ("mail", "Sent where they already are", "A clean PDF through Messages, WhatsApp, Mail, AirDrop, Files or print. Turn a quote into an invoice in one tap."),
+        ("list", "Who owes you, at a glance", "Draft, sent, overdue, part paid and paid on every invoice, and &ldquo;Owed to you&rdquo; at the top of Home."),
+        ("camera", "Expenses and receipts", "Keep your costs beside your income, with the GST you paid. On Pro, scan a receipt and its total and date are read on the phone."),
+        ("calendar", "Reports and repeats", "On Pro, an income and GST report to help with your BAS, a Xero export, deposits and repeating invoices."))}
+  </div>
+</section>
+{story("Your look", "Your logo and colour. <em>Six layouts.</em>",
+    "<p>The free plan prints a clean Classic invoice. Plus adds your logo and colour, removes the Goldbill line and adds the Sidebar and Ledger layouts. Pro has all six, with Banner, Bold and Boutique. A layout that is not on your plan prints as Classic, so sending is never held up.</p>",
+    f'<div class="devices">{phone("/img/goldbill/06-invoice-look.png", "Choosing an invoice layout in Goldbill: Classic, Sidebar, Ledger and more")}{phone("/img/goldbill/03-editor.png", "Writing an invoice in Goldbill: the client, the lines and the GST")}</div>')}
+{trust("Your work stays yours. <em>On your phone.</em>",
+    check_list(["No account and no sign-up. Everything you make is kept on your iPhone.", "A copy goes to your own iCloud, and you can save a backup file whenever you want one.", "No advertising, no analytics and no tracking. Avodahsoft never receives your invoices, clients or figures.", "Export is free on every plan, always."]),
+    '<a class="btn btn-line" href="/goldbill/privacy">Privacy policy</a><a class="btn btn-line" href="/goldbill/terms">Terms of use</a>', flush=False)}
+<section class="section">
+  <div class="wrap">
+    {section_head("Plans and details", "What you <em>need to know.</em>")}
+    <dl class="specs reveal">
+      <div><dt>Device</dt><dd>iPhone.</dd></div>
+      <div><dt>Where</dt><dd>Australia only: made for Australian businesses, GST and the Australian financial year.</dd></div>
+      <div><dt>Free</dt><dd>10 invoices and 10 quotes a month. Go over and your work saves as a draft, never lost or held back.</dd></div>
+      <div><dt>Plus</dt><dd>A$4.99 a month or A$39.99 a year. 30 invoices a month and unlimited quotes, your logo and colour with no Goldbill line, three layouts and custom fields.</dd></div>
+      <div><dt>Pro</dt><dd>A$9.99 a month or A$79.99 a year. Unlimited invoices, all six layouts, deposits and repeating invoices, the income and GST report, the Xero export and receipt scanning.</dd></div>
+      <div><dt>Subscriptions</dt><dd>Through Apple, renewing automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel them in your App Store account settings.</dd></div>
+      <div><dt>Your data</dt><dd>On your iPhone, in your own iCloud and in any backup file you save. No internet is needed to make or send an invoice.</dd></div>
+      <div><dt>Language</dt><dd>English (Australia).</dd></div>
+      <div id="support"><dt>Support</dt><dd><a href="mailto:{SUPPORT}">{SUPPORT}</a>, or the <a href="/contact?topic=Goldbill">contact form</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+{closing("Support", "Questions about Goldbill? <em>Write to us.</em>",
+    f"Tell us what you were doing and what you saw, and we will help you sort it out. Write to {SUPPORT} or use the form.",
+    f'<a class="btn btn-dark" href="/contact?topic=Goldbill">Contact support {ARR}</a><a class="btn btn-line" href="mailto:{SUPPORT}">{SUPPORT}</a><a class="btn btn-line" href="/goldbill/privacy">Privacy policy</a><a class="btn btn-line" href="/goldbill/terms">Terms of use</a>')}
+'''
+page("/goldbill", "Goldbill · Invoices and quotes, between jobs", "Goldbill makes Australian tax invoices and quotes on iPhone: GST and your ABN worked out, PayID and bank details on every PDF, and who still owes you on Home. No account, and it works with no signal. " + ("Available on the App Store in Australia." if APPS["goldbill"]["live"] else "Coming soon to the App Store in Australia."), GOLDBILL, current="/work", image="/img/goldbill/icon.png", theme="t-goldbill")
+
 # ---------------------------------------------------------------- apps (/work)
 WORK = f'''
 <section class="page-head">
@@ -821,6 +880,7 @@ WORK = f'''
       {tile("papersuite", "Notes, scans and PDFs in one app: fill in, sign, merge and convert documents, with reminders and habits alongside.")}
       {tile("lector", "Church presentation for Mac that hears the scripture being preached and puts the verse on the screens, with lyrics, slides, video, up to eight screens and a stage display. Free.")}
       {tile("innerroom", "A free Christian devotional app for iPhone and Android. Four Bibles offline with the original Hebrew and Greek, notes and a journal, prayer, declarations, fasting, sermons and a prayer alarm.", wide=True)}
+      {tile("goldbill", "Australian tax invoices and quotes on iPhone: GST and your ABN worked out, PayID and bank details on every PDF, and who still owes you on Home. No account, and it works with no signal.", wide=True)}
     </div>
   </div>
 </section>
@@ -942,7 +1002,7 @@ CONTACT = f'''
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your name" autocomplete="name" required minlength="2"></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
         </div>
-        <div class="field"><label for="topic">Topic</label><select name="topic" id="topic"><option>New project</option><option>Acquisition enquiry</option><option>Training</option><option>Support · GigPal</option><option>Support · Kilojo</option><option>PaperSuite</option><option>Lector</option><option>Inner Room</option><option>Other</option></select></div>
+        <div class="field"><label for="topic">Topic</label><select name="topic" id="topic"><option>New project</option><option>Acquisition enquiry</option><option>Training</option><option>Support · GigPal</option><option>Support · Kilojo</option><option>PaperSuite</option><option>Lector</option><option>Inner Room</option><option>Goldbill</option><option>Other</option></select></div>
         <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="For a project: the idea, the audience and the timeline. For support: the app and the device you are using." required minlength="10"></textarea></div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="send"><button class="btn btn-dark" type="submit">Send message {ARR}</button><span class="status" role="status"></span></div>
@@ -953,7 +1013,7 @@ CONTACT = f'''
       <div class="reveal"><h3>{I["build"]}Start a project</h3><p>Tell us about the idea, the audience and the timeline. A budget range helps us respond with a realistic proposal, and if we are not the right fit, we will say so.</p></div>
       <div class="reveal"><h3>{I["tag"]}Acquire an app</h3><p>Enquiries about acquiring one of our apps, in whole or in part, are welcome and handled confidentially.</p></div>
       <div class="reveal"><h3>{I["learn"]}Training</h3><p>Tell us your experience and what you want to build, and we will outline how training would work for you.</p></div>
-      <div class="reveal"><h3>{I["mail"]}Product support</h3><p>Questions about GigPal, Kilojo, Lector, Inner Room or your account. Include the app and your device, and we will help you resolve it.</p></div>
+      <div class="reveal"><h3>{I["mail"]}Product support</h3><p>Questions about GigPal, Kilojo, Lector, Inner Room, Goldbill or your account. Include the app and your device, and we will help you resolve it.</p></div>
     </div>
   </div>
 </section>
@@ -1587,6 +1647,117 @@ KP_TERMS = f'''
 '''
 legal_page("/papersuite/terms", "PaperSuite", "terms", "The short version: your notes and documents stay yours, Pro is a subscription you can cancel through Apple at any time, and AI answers are suggestions you check.", KP_TERMS, "/img/photos/night.jpg")
 
+# ---------------------------------------------------------------- goldbill legal
+# From ~/Desktop/Invoicing docs/PRIVACY-POLICY.md (30 November 2026, written from the code at 1d30ce4): change this
+# page when the app changes what it keeps or sends. The app's Plans sheet and its App Store listing link here.
+GOLDBILL_UPDATED = "30 November 2026"
+GB_PRIVACY = f"""
+<p class="meta">Last updated {GOLDBILL_UPDATED} &middot; Goldbill for iPhone, in Australia &middot; Made by Avodahsoft, Australia</p>
+<div class="callout"><b>In one paragraph.</b> Goldbill has no account, no server of its own, no advertising, no analytics and no tracking. Everything you make is kept on your iPhone and, unless you turn it off, in a backup in your own iCloud. Avodahsoft never receives your invoices, your clients&rsquo; details, your figures or your receipts. Two things leave the phone: what you choose to send or share, to where you choose; and, if you look at or buy a plan, the purchase details Apple and RevenueCat need to confirm your subscription, with a random number that is not linked to you.</div>
+
+<h2>Who we are</h2>
+<p>Goldbill is made by Avodahsoft, a software company based in Australia. It is made for Australian businesses and is available on the App Store in Australia only. Questions about this policy, or about your privacy in the app, go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
+
+<h2>What stays on your phone</h2>
+<ul>
+  <li><b>Everything you make.</b> Your business details (name, ABN, address, and payment details such as PayID and bank account), clients, vehicles and sites, items, invoices, quotes, credit notes, payments you record, expenses, repeating invoices and settings. They are kept in the app&rsquo;s own database on your iPhone.</li>
+  <li><b>Receipt photos and your logo.</b> A receipt you photograph or pick, and the logo you choose, are copied into the app on your phone. Reading a receipt&rsquo;s total and date happens on the phone, using the iPhone&rsquo;s own text recognition. The photo and what it says are never uploaded.</li>
+  <li><b>Your reports.</b> The income and GST report is worked out on your phone from your own records. It is a helper for the BAS you lodge yourself. Goldbill has no link to the ATO or to any other body, and sends your figures to no one.</li>
+  <li><b>Imports.</b> A spreadsheet (CSV) you import from another app is read on your phone.</li>
+  <li><b>The lock, your plan and your numbering.</b> Whether the lock is on, the plan you are on and the last invoice numbers used are kept in the iPhone&rsquo;s Keychain.</li>
+  <li><b>Copies kept before a restore.</b> When you restore a backup, what was on the phone is kept beside it for 30 days, on your phone, in case you want it back, and is then removed.</li>
+</ul>
+<p>There is no account and no sign-in. Nothing you make ever reaches Avodahsoft.</p>
+
+<h2>Your clients&rsquo; details</h2>
+<p>The names, addresses, emails and phone numbers of your clients are yours, kept on your phone and in your own backups. Avodahsoft never receives them and cannot see them. You decide who you invoice and what you send them, and you are responsible for how you use their details.</p>
+
+<h2>What leaves your phone</h2>
+<ul>
+  <li><b>Sending and sharing.</b> An invoice, quote, credit note, statement, export or backup file leaves the phone only when you send or share it, and only to where you choose: Mail, Messages, AirDrop, Files, a printer or another app. Goldbill hands the PDF or file to the iPhone&rsquo;s own share sheet or its Mail and Messages screens; from there it is handled by the app you chose. What you put on an invoice (your ABN, your payment details, your client&rsquo;s name) is on the PDF you send.</li>
+  <li><b>Pay links on your invoices.</b> If you add a PayPal name, the invoice carries a PayPal link and a code your client can scan. The code is drawn on your phone. PayPal is contacted only when your client opens the link, under PayPal&rsquo;s own privacy policy.</li>
+  <li><b>Plans and purchases.</b> If you look at or buy a plan, RevenueCat confirms it, as the next section explains.</li>
+  <li><b>Your own iCloud.</b> Described under Backups below. It goes to your Apple Account, not to Avodahsoft.</li>
+  <li><b>Links you open.</b> Terms, Privacy and &ldquo;Manage plan&rdquo; open in Safari or the App Store.</li>
+</ul>
+<p>Goldbill makes no other connection to the internet. It works with no signal.</p>
+
+<h2>Plus, Pro and purchases</h2>
+<p>Plus and Pro are auto-renewing subscriptions sold through Apple. Apple takes the payment, and neither Avodahsoft nor Goldbill sees your card details. To know whether a subscription is active, Goldbill uses RevenueCat. When the app opens, and when you buy or restore a plan, RevenueCat receives a random number its software made on your phone, your purchase records from Apple for Goldbill, and technical details such as the app&rsquo;s version and your iPhone&rsquo;s system version, and, as with any request over the internet, your phone&rsquo;s network address. The random number is not your Apple Account, and it is not linked to your name, your business or anything you keep in the app.</p>
+
+<h2>Backups</h2>
+<ul>
+  <li><b>iCloud, on by default.</b> While iCloud Drive is on for Goldbill, the app keeps one backup of your data, with your receipt photos and logo, in its own folder in your iCloud. It is brought up to date when you open the app and when you leave it. To stop it, turn the switch off in Settings &rsaquo; Backup. That stops new copies; the copy already there stays, even if you delete the app, until you remove it in your iPhone&rsquo;s Settings, under your name, iCloud and then the storage list, where Goldbill is named. It is under your Apple Account and its protection, and Avodahsoft never sees it.</li>
+  <li><b>Your iPhone&rsquo;s own backup.</b> The app&rsquo;s storage goes into your iPhone&rsquo;s iCloud or computer backup with the rest of the phone. These backups are under your account, and Avodahsoft never sees them.</li>
+  <li><b>A backup file.</b> You can save everything to one file and keep it wherever you choose. The file is not encrypted, so keep it somewhere private. Opening a backup file in Goldbill replaces what is on the phone only after you say yes.</li>
+  <li><b>Export.</b> You can export your records as spreadsheets and PDFs, for yourself or your accountant, on every plan. The export goes only to where you send it.</li>
+</ul>
+
+<h2>Permissions</h2>
+<ul>
+  <li><b>Camera.</b> Only to photograph a receipt, when you choose to.</li>
+  <li><b>Photos.</b> Only the photo you pick, through the iPhone&rsquo;s own picker, for a receipt or your logo. The app does not see the rest of your library.</li>
+  <li><b>Contacts.</b> Only the person you pick, through the iPhone&rsquo;s own picker, to add as a client. The app does not see the rest of your contacts and writes nothing to them.</li>
+  <li><b>Notifications.</b> For the reminder that a repeating invoice is ready. Reminders are scheduled on your phone; nothing is sent to them from a server. A reminder shows the client&rsquo;s name and the amount on your lock screen unless you turn previews off in your iPhone&rsquo;s Settings &rsaquo; Notifications.</li>
+  <li><b>Face ID, Touch ID or passcode.</b> To open the app when you turn on the lock in Settings &rsaquo; Privacy. Your iPhone does the check, and Goldbill only hears yes or no; it never receives biometric data. The lock keeps the app closed to others. It does not encrypt what is stored.</li>
+</ul>
+<p>Goldbill does not use your location or your microphone.</p>
+
+<h2>What we do not do</h2>
+<ul>
+  <li>No advertising and no advertising identifiers.</li>
+  <li>No analytics, crash reporting or tracking of any kind, in the app or across other apps and websites.</li>
+  <li>No account, and no profile of you.</li>
+  <li>No selling, renting or sharing of personal information.</li>
+  <li>No link to the ATO, to your bank or to any accounting service. A file you export for Xero is a file you send yourself.</li>
+</ul>
+
+<h2>Service providers</h2>
+<table><tr><th>Provider</th><th>Used for</th><th>What it receives</th></tr>
+<tr><td>Apple</td><td>The App Store, payments for Plus and Pro, iCloud</td><td>Handled under Apple&rsquo;s privacy policy; your backup is in your own iCloud</td></tr>
+<tr><td>RevenueCat</td><td>Confirming whether a subscription is active</td><td>A random number made on your phone, your purchase records for Goldbill, technical details such as the app&rsquo;s and iPhone&rsquo;s versions, and the network address</td></tr>
+<tr><td>Cloudflare</td><td>Hosting avodahsoft.com</td><td>Standard web request data when you open a page; no app data</td></tr></table>
+<p>Avodahsoft shares nothing with anyone beyond what is listed here. Apple and RevenueCat may handle these requests in the United States and other countries, under their own privacy policies.</p>
+
+<h2>Children</h2>
+<p>Goldbill is a tool for people who run a business and is not directed at children. It collects no personal information from anyone.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>Delete anything in the app, or delete the app, to remove what it kept on the phone.</li>
+  <li>Turn iCloud backup off in Settings &rsaquo; Backup, and remove the copy already in iCloud from your iPhone&rsquo;s Settings, under your name and iCloud. Copies in your iPhone&rsquo;s own backup are managed in the phone&rsquo;s settings.</li>
+  <li>Cancel or change a subscription in your App Store account settings. If a plan ends, everything you made stays yours and stays on your phone.</li>
+  <li>There is no account to delete, because we hold nothing that identifies you.</li>
+</ul>
+
+<h2>Your rights</h2>
+<p>Depending on where you live, you may have the right to ask what personal information we hold about you, and to have it corrected or deleted. In Australia these rights come from the Privacy Act 1988. For Goldbill we hold none that identifies you: your records are on your phone and in your own backups, where you can see, change, export and delete them yourself. Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a> with any request and we will answer within 30 days.</p>
+
+<h2>Changes and contact</h2>
+<p>If this page changes, the date at the top changes with it. Questions go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
+"""
+legal_page("/goldbill/privacy", "Goldbill", "privacy", "Goldbill keeps your invoices, quotes, clients and expenses on your iPhone and in your own backups. This page says what stays there, what leaves the phone and when, and how to remove what it kept.", GB_PRIVACY, "/img/goldbill/icon.png")
+
+# The app's Terms of Use link opens Apple's standard licence agreement, so this page points there and adds no terms of its own.
+APPLE_EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+GB_TERMS = f"""
+<p class="meta">Last updated {GOLDBILL_UPDATED} &middot; Goldbill for iPhone, in Australia &middot; Made by Avodahsoft, Australia</p>
+<div class="callout"><b>In one paragraph.</b> Goldbill is licensed to you under Apple&rsquo;s standard licence agreement for apps from the App Store, the same one the Terms of Use link in the app opens. There are no separate terms of our own. This page points to that agreement and sets out how the plans work.</div>
+
+<h2>The licence agreement</h2>
+<p>Your use of Goldbill is governed by Apple&rsquo;s <a href="{APPLE_EULA}" rel="noopener">Licensed Application End User License Agreement</a> (the &ldquo;standard EULA&rdquo;). Nothing on this page replaces or adds to it.</p>
+
+<h2>Plans and subscriptions</h2>
+<p>Goldbill is free to use, with 10 invoices and 10 quotes a month. Plus and Pro are auto-renewing subscriptions, monthly or yearly, sold through Apple. The price is shown in the app and on the App Store before you buy, and payment is charged to your Apple Account when you confirm. A subscription renews automatically unless it is cancelled at least 24 hours before the end of the period. Manage or cancel it in your App Store account settings; refunds are handled by Apple. If a plan ends, everything you made stays yours and stays on your phone.</p>
+
+<h2>Your records</h2>
+<p>What you make in Goldbill is yours and is kept on your iPhone and in your own backups, as the <a href="/goldbill/privacy">privacy policy</a> explains. Keep a backup of anything important: Goldbill can copy your data to your iCloud and save it to a file, but it cannot recover what is lost from your phone and your backups. The income and GST report is a helper for the BAS you lodge yourself, worked out from what you entered. It is not tax advice; check your figures with your accountant or the ATO if you are unsure.</p>
+
+<h2>Contact</h2>
+<p>Questions about Goldbill go to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
+"""
+legal_page("/goldbill/terms", "Goldbill", "terms", "Goldbill is licensed under Apple&rsquo;s standard licence agreement for App Store apps. This page points to it and says how the plans work, with no terms of our own added.", GB_TERMS, "/img/goldbill/icon.png")
+
 # ---------------------------------------------------------------- 404, robots, sitemap, favicon
 NOTFOUND = f'''
 <section class="page-head not-found">
@@ -1600,7 +1771,7 @@ NOTFOUND = f'''
 page("/404", "Page not found", "That page is not here.", NOTFOUND, out="/404.html")
 
 write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-paths = ["/", "/gigpal", "/kilojo", "/papersuite", "/lector", "/work", "/services", "/studio", "/contact", "/gigpal/privacy", "/gigpal/terms", "/kilojo/privacy", "/kilojo/terms", "/papersuite/privacy", "/papersuite/terms", "/innerroom", "/innerroom/privacy", "/innerroom/credits"]
+paths = ["/", "/gigpal", "/kilojo", "/papersuite", "/lector", "/work", "/services", "/studio", "/contact", "/gigpal/privacy", "/gigpal/terms", "/kilojo/privacy", "/kilojo/terms", "/papersuite/privacy", "/papersuite/terms", "/innerroom", "/innerroom/privacy", "/innerroom/credits", "/goldbill", "/goldbill/privacy", "/goldbill/terms"]
 write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in paths) + "</urlset>\n")
 write("/favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0B6650"/><path d="{MARK_A}" transform="{MARK_AT}" fill="none" stroke="{MINT}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="{MARK_B}" transform="{MARK_AT}" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 print("done")
