@@ -96,10 +96,9 @@ APPS = {
                    "tagline": "Every document, in one place.", "shot": ("/img/papersuite/03-notes.png", "PaperSuite notes: due today, pinned and today&rsquo;s reminders")},
     "lector": {"name": "Lector", "href": "/lector", "icon": "/img/lector/icon.png", "live": True, "where": "download", "dark": True,
                "tagline": "The church presenter that listens.", "screen": ("/img/lector/projector.png", "Romans 8:28 on the projector in Lector&rsquo;s Gold Leaf theme")},
-    # No screens yet: until there are, the app is shown by the verse it is named for.
     "innerroom": {"name": "Inner Room", "href": "/innerroom", "icon": "/img/innerroom/icon.png", "soon": "is coming to iPhone and Android", "live": False, "dark": True,
                     "tagline": "A quiet place to read, pray and listen.",
-                    "verse": ("But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret.", "Matthew 6:6, King James Version")},
+                    "shot": ("/img/innerroom/02-prayer.png", "Inner Room Build: prayer points, declarations, fasting, answered prayers and meditation")},
     # Australia only. Add "store_id" (the App Store Connect app id) and the page follows the store on its own.
     "goldbill": {"name": "Goldbill", "href": "/goldbill", "icon": "/img/goldbill/icon.png", "soon": "is coming to iPhone in Australia", "live": False, "dark": True,
                  "tagline": "Invoices and quotes, between jobs.", "shot": ("/img/goldbill/01-home.png", "Goldbill Home: what is owed to you, what is overdue and what is due this week")},
@@ -728,7 +727,7 @@ INNERROOM = f'''{app_hero("innerroom", "A quiet place to read, pray <em>and list
 
 <section>
   <div class="wrap">
-    {stage('<div class="emblem"><img src="/img/innerroom/icon.png" alt="" width="512" height="512">' + verse(*APPS["innerroom"]["verse"], "emblem-verse") + '</div>')}
+    {stage(phones(("/img/innerroom/01-bible.png", "Inner Room reading John 15 in the Berean Standard Bible, in the night theme"), ("/img/innerroom/02-prayer.png", "Inner Room Build: prayer points, declarations, fasting, answered prayers and meditation"), ("/img/innerroom/03-words.png", "Inner Room showing the Greek word behind &ldquo;fruit&rdquo; in John 15")), theme="t-innerroom")}
   </div>
 </section>
 
